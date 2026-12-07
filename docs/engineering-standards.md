@@ -194,7 +194,7 @@ Busted is for everyone, not only people who know crypto. Player-facing text desc
 
 ### Structure
 
-- Solidity `0.8.27`, `evmVersion: cancun`, optimizer on. Pragma `^0.8.24`.
+- Solidity `0.8.27`, `evmVersion: cancun`, optimizer on (800 runs; `Bluff` uses 50 to stay under the contract size limit). Contracts, interfaces and mocks declare `pragma solidity ^0.8.27`; the pure rule libraries in `contracts/libraries/` and their `RulesHarness` mock declare `^0.8.24`. Every file compiles with 0.8.27.
 - One contract per file. Layout inside a contract, in order: type declarations, constants, immutables, state, events, errors, modifiers, constructor, external, public, internal, private functions, views last within each group.
 - Never name a function after a JavaScript `Object.prototype` member (`valueOf`, `toString`, `constructor`, `hasOwnProperty`): ethers resolves those names to the built-in, not the contract function.
 - Names: contracts and libraries in PascalCase, functions and variables in camelCase, constants in UPPER_SNAKE_CASE, private and internal state prefixed with `_`, events in past tense (`BidPlaced`), errors describe the failure (`BidNotHigher`).
