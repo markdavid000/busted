@@ -58,10 +58,9 @@ To check the production build locally, run `pnpm build` and then `pnpm --filter 
 To deploy contracts to Sepolia, set the deployer's variables once:
 
 ```bash
-cd packages/contracts
-npx hardhat vars set MNEMONIC
-npx hardhat vars set SEPOLIA_RPC_URL
-npx hardhat vars set ETHERSCAN_API_KEY
+pnpm --filter @busted/contracts exec hardhat vars set MNEMONIC
+pnpm --filter @busted/contracts exec hardhat vars set SEPOLIA_RPC_URL
+pnpm --filter @busted/contracts exec hardhat vars set ETHERSCAN_API_KEY
 ```
 
 If the hooks are missing, run `pnpm exec lefthook install`.
@@ -273,7 +272,7 @@ Busted is for everyone, not only people who know crypto. Every word a player rea
 Before `staging` or `main` serves players, go through [the deploy checklist](docs/deploy-checklist.md): environment variables, allowed origins, Google sign-in, the computer service and the checks to do by hand.
 
 - **Web app:** Vercel deploys from GitHub. A merge to `main` deploys production; `staging` deploys to the staging URL; every pull request gets its own preview link. The Vercel project uses `apps/web` as its root directory and needs no secrets to build.
-- **Contracts:** `Bluff`, `BluffCashier`, `BluffInvites` and `ChipFaucet` are UUPS proxies; the deploy task links the cashier and the invites contract to `Bluff`. Every live task refuses to run without your own `MNEMONIC` (`npx hardhat vars set MNEMONIC`) and refuses the public test key. The repository owner deploys them once with `pnpm --filter @busted/contracts deploy:sepolia`, which writes `packages/contracts/deployments/sepolia.json` and verifies the implementations on Etherscan. Later changes are upgrades, never redeploys: bump `version()`, then run `pnpm --filter @busted/contracts upgrade:sepolia --contract <name>`, which refuses an unsafe storage layout. Commit `deployments/sepolia.json` and the `.openzeppelin/` manifest with every deploy or upgrade; the manifest is what the next upgrade is checked against.
+- **Contracts:** `Bluff`, `BluffCashier`, `BluffInvites` and `ChipFaucet` are UUPS proxies; the deploy task links the cashier and the invites contract to `Bluff`. Every live task refuses to run without your own `MNEMONIC` (`pnpm --filter @busted/contracts exec hardhat vars set MNEMONIC`) and refuses the public test key. The repository owner deploys them once with `pnpm --filter @busted/contracts deploy:sepolia`, which writes `packages/contracts/deployments/sepolia.json` and verifies the implementations on Etherscan. Later changes are upgrades, never redeploys: bump `version()`, then run `pnpm --filter @busted/contracts upgrade:sepolia --contract <name>`, which refuses an unsafe storage layout. Commit `deployments/sepolia.json` and the `.openzeppelin/` manifest with every deploy or upgrade; the manifest is what the next upgrade is checked against.
 
 - **Computer player:** one Fly.io machine, deployed by hand from a clean checkout of the branch being served (`dev` while testing, `main` once promoted). Run from the repository root:
 
