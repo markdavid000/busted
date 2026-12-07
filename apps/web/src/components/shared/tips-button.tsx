@@ -1,6 +1,6 @@
 "use client";
 
-import { showTips } from "@/hooks/use-tips-request";
+import { showTips } from "@/lib/tips-request";
 import { ActionButton } from "./action-button";
 import { sharedCopy } from "./copy";
 

@@ -12,19 +12,21 @@ import {
 import { tableCopy } from "../copy";
 import { useConfirm } from "../hooks/use-confirm";
 
+interface LeaveGameButtonProps {
+  paid: boolean;
+  leaving: boolean;
+  leavingLabel: string;
+  disabled: boolean;
+  onLeave: () => void;
+}
+
 export function LeaveGameButton({
   paid,
   leaving,
   leavingLabel,
   disabled,
   onLeave,
-}: {
-  paid: boolean;
-  leaving: boolean;
-  leavingLabel: string;
-  disabled: boolean;
-  onLeave: () => void;
-}) {
+}: LeaveGameButtonProps) {
   const leave = useConfirm(onLeave);
   return (
     <>

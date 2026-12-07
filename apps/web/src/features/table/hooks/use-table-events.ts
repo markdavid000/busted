@@ -5,6 +5,7 @@ import { getAddress } from "viem";
 import { usePublicClient, useWatchContractEvent } from "wagmi";
 import { contracts, gameChain } from "@/config/chain";
 import { usePageVisible } from "@/hooks/use-page-visible";
+import { sameAddress } from "@/lib/address";
 import { seeBlock } from "@/lib/block-clock";
 import { notify } from "@/lib/notify";
 import { plainName } from "@/lib/player-tag";
@@ -140,7 +141,7 @@ export function useTableEvents({
     const unknown = new Set<string>();
     for (const { event } of pending) {
       const named = event.args.player ?? event.args.host;
-      if (named && named.toLowerCase() !== me?.toLowerCase() && nameOf(named) === null) {
+      if (named && !sameAddress(named, me) && nameOf(named) === null) {
         unknown.add(named.toLowerCase());
       }
     }

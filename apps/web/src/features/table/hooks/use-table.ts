@@ -6,7 +6,8 @@ import { useEffect, useState } from "react";
 import { useReadContract } from "wagmi";
 import { contracts } from "@/config/chain";
 import { useBlockClock } from "@/hooks/use-block-clock";
-import { forgetLeftTable, useHasLeftTable } from "@/hooks/use-left-tables";
+import { useHasLeftTable } from "@/hooks/use-has-left-table";
+import { forgetLeftTable } from "@/lib/left-tables";
 import { type Table, toTable } from "@busted/game";
 
 const READ_ATTEMPTS = 4;

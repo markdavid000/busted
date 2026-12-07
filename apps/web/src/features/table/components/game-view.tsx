@@ -26,6 +26,9 @@ import { RoundBadge } from "./round-badge";
 import { RoundHistory, RoundHistoryList } from "./round-history";
 import { TurnBanner } from "./turn-banner";
 import { RevealCard } from "./reveal-card";
+import { sameAddress } from "@/lib/address";
+import { workingLabel } from "@/hooks/use-action";
+import { routes } from "@/config/routes";
 
 type Game = NonNullable<ReturnType<typeof useGame>["view"]>;
 
@@ -42,7 +45,11 @@ const SMALL = "(max-width: 23rem), (max-height: 44rem)";
 const PHONE = "(max-width: 40rem)";
 const OPPONENT_ORDER = ["left", "top", "right"] as const;
 
-export function GameView({ game }: { game: Game }) {
+interface GameViewProps {
+  game: Game;
+}
+
+export function GameView({ game }: GameViewProps) {
   const colors = useThemeColors();
   const { table, seats } = game;
   const wide = useMediaQuery(WIDE);
@@ -54,7 +61,7 @@ export function GameView({ game }: { game: Game }) {
   const history = game.history;
   useSoundOn("tick", game.myTurn && game.turnLow ? Math.ceil(game.turnLeft / 1000) : null);
   const nameOf = (player: string) => {
-    const seat = seats.find((each) => each.player.toLowerCase() === player.toLowerCase());
+    const seat = seats.find((each) => sameAddress(each.player, player));
     return seat?.isMe ? tableCopy.you : seat?.name || tableCopy.unnamed;
   };
   const layout = seatLayout(table.seatCount, Math.max(game.mySeat, 0));
@@ -147,7 +154,7 @@ export function GameView({ game }: { game: Game }) {
                   {tableCopy.watching}
                 </span>
               ) : null}
-              <TileLink href="/play" tone="quiet" size="small" icon="back">
+              <TileLink href={routes.play} tone="quiet" size="small" icon="back">
                 {tableCopy.backToLobby}
               </TileLink>
             </>
@@ -155,7 +162,7 @@ export function GameView({ game }: { game: Game }) {
             <LeaveGameButton
               paid={table.buyIn > 0n}
               leaving={game.leaving}
-              leavingLabel={game.confirm ? tableCopy.confirmInWallet : tableCopy.leaving}
+              leavingLabel={workingLabel(game.confirm, tableCopy.leaving)}
               disabled={game.busy && !game.leaving}
               onLeave={game.leave}
             />

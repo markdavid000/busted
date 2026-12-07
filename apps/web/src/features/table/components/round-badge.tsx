@@ -3,15 +3,13 @@ import { tableCopy } from "../copy";
 import { BADGE_LABEL, WOODEN_BADGE } from "./badge-styles";
 import { HiddenDie } from "./hidden-die";
 
-export function RoundBadge({
-  round,
-  diceInPlay,
-  onOpen,
-}: {
+interface RoundBadgeProps {
   round: number;
   diceInPlay: number;
   onOpen?: () => void;
-}) {
+}
+
+export function RoundBadge({ round, diceInPlay, onOpen }: RoundBadgeProps) {
   const inside = <BadgeInside round={round} diceInPlay={diceInPlay} />;
   if (onOpen) {
     return (
@@ -39,7 +37,12 @@ export function RoundBadge({
   );
 }
 
-function BadgeInside({ round, diceInPlay }: { round: number; diceInPlay: number }) {
+interface BadgeInsideProps {
+  round: number;
+  diceInPlay: number;
+}
+
+function BadgeInside({ round, diceInPlay }: BadgeInsideProps) {
   return (
     <>
       <span aria-hidden className="flex flex-col items-center leading-none">

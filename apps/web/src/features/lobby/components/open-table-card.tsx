@@ -8,17 +8,14 @@ import type { LobbyTable } from "../lib/tables";
 import { buyInLabel } from "./buy-in-picker";
 import { SeatDots } from "./seat-dots";
 
-export function OpenTableCard({
-  table,
-  problem,
-  disabled,
-  onJoin,
-}: {
+interface OpenTableCardProps {
   table: LobbyTable;
   problem: string | null;
   disabled: boolean;
   onJoin: () => void;
-}) {
+}
+
+export function OpenTableCard({ table, problem, disabled, onJoin }: OpenTableCardProps) {
   const name = lobbyCopy.tableName(table.id.toString());
   return (
     <li className="flex flex-col gap-3 rounded-2xl border-2 border-tile-edge/40 bg-card p-4 shadow-[0_5px_0_0_var(--color-tile-edge)]">

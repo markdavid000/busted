@@ -7,7 +7,11 @@ import { ResultsCard } from "./results-card";
 import { SCREEN_FRAME } from "./screen-frame";
 import { TableLoading } from "./table-loading";
 
-export function GameScreen({ id }: { id: bigint }) {
+interface GameScreenProps {
+  id: bigint;
+}
+
+export function GameScreen({ id }: GameScreenProps) {
   const { view } = useGame(id);
   const screen = !view ? "loading" : view.showResults ? "results" : "game";
   return (

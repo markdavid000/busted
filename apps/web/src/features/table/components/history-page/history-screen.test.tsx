@@ -7,6 +7,7 @@ import type { GameHistoryList } from "../../hooks/use-game-history-list";
 import type { HistoryGame } from "../../lib/game-log";
 import { NO_DICE, NO_GAME } from "@busted/game/testing";
 import { HistoryScreen } from "./history-screen";
+import { actionCopy } from "@/lib/copy";
 
 const ME = "0x0000000000000000000000000000000000001a2b";
 const ADA = "0x0000000000000000000000000000000000003c4d";
@@ -78,7 +79,7 @@ describe("HistoryScreen", () => {
     history = { status: "failed", retry };
     render(<HistoryScreen />);
     expect(screen.getByText(tableCopy.pastProblem)).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: tableCopy.tryAgain }));
+    fireEvent.click(screen.getByRole("button", { name: actionCopy.tryAgain }));
     expect(retry).toHaveBeenCalledOnce();
   });
 

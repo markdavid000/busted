@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { DEFAULT_SETTINGS, createSettingsStore } from "./settings-store";
+import { BOARD_CHOICES, DEFAULT_SETTINGS, createSettingsStore, isOneOf } from "./settings-store";
 
 function memoryStorage(): Storage {
   const data = new Map<string, string>();
@@ -112,5 +112,13 @@ describe("settings store", () => {
     expect(createSettingsStore(storage).get()).toEqual(DEFAULT_SETTINGS);
     expect(warn).toHaveBeenCalled();
     warn.mockRestore();
+  });
+});
+
+describe("isOneOf", () => {
+  it("accepts only one of the allowed choices", () => {
+    expect(isOneOf(BOARD_CHOICES, "flat")).toBe(true);
+    expect(isOneOf(BOARD_CHOICES, "auto")).toBe(false);
+    expect(isOneOf(BOARD_CHOICES, 3)).toBe(false);
   });
 });

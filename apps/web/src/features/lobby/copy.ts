@@ -45,8 +45,6 @@ export const lobbyCopy = {
   openingChips: "Opening your chips…",
   findingYourTable: "Finding your table…",
   yourTableProblem: "We could not check your table.",
-  tryAgain: "Try again",
-  confirmInWallet: "Confirm in your wallet",
   emptySeat: "Empty seat",
   takenSeat: "Taken seat",
 } as const;

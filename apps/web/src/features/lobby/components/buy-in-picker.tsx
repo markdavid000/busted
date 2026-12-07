@@ -11,15 +11,13 @@ export function buyInLabel(buyIn: bigint): string {
   return buyIn === 0n ? lobbyCopy.free : lobbyCopy.chips(formatChips(buyIn));
 }
 
-export function BuyInPicker({
-  value,
-  onChange,
-  disabled,
-}: {
+interface BuyInPickerProps {
   value: bigint;
   onChange: (buyIn: bigint) => void;
   disabled?: boolean;
-}) {
+}
+
+export function BuyInPicker({ value, onChange, disabled }: BuyInPickerProps) {
   const name = useId();
   return (
     <fieldset role="radiogroup" className="flex flex-col gap-2" disabled={disabled}>

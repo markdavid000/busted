@@ -3,17 +3,14 @@ import { Avatar } from "@/components/shared/avatar";
 import type { PresetAvatar } from "@/lib/avatar";
 import { accountCopy } from "../copy";
 
-export function FacePicker({
-  faces,
-  chosen,
-  onChoose,
-  disabled = false,
-}: {
+interface FacePickerProps {
   faces: readonly PresetAvatar[];
   chosen: number;
   onChoose: (face: PresetAvatar) => void;
   disabled?: boolean;
-}) {
+}
+
+export function FacePicker({ faces, chosen, onChoose, disabled = false }: FacePickerProps) {
   return (
     <div role="radiogroup" aria-label={accountCopy.faceLabel} className="grid grid-cols-6 gap-2">
       {faces.map((face) => {

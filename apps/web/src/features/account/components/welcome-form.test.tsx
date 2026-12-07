@@ -2,6 +2,7 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { accountCopy } from "../copy";
 import { WelcomeForm } from "./welcome-form";
+import { actionCopy } from "@/lib/copy";
 
 vi.mock("@/hooks/use-sound", () => ({ useSound: () => ({ play: vi.fn(), stop: vi.fn() }) }));
 
@@ -103,7 +104,7 @@ describe("WelcomeForm", () => {
     state = { ...welcome, working: true, confirmInWallet: true, canSave: false };
     render(<WelcomeForm />);
     expect(
-      await screen.findByRole("button", { name: accountCopy.confirmInWallet })
+      await screen.findByRole("button", { name: actionCopy.confirmInWallet })
     ).toBeInTheDocument();
   });
 });

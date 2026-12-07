@@ -175,7 +175,6 @@ export const tableCopy = {
   timeUp: "Time is up. Anyone here can close the table.",
   loading: "Setting up the table…",
   problem: "We could not load this table.",
-  tryAgain: "Try again",
   firstTips: {
     "wild-ones": "Ones count as every face. They help every bid.",
     "at-least":
@@ -216,7 +215,6 @@ export const tableCopy = {
   started: "This game has started",
   showChipsFirst: "Show your chips first to play for chips.",
   notEnough: (amount: string) => `You need ${amount} chips for this table.`,
-  confirmInWallet: "Confirm in your wallet",
   keeperProblem: "Your table is taking a while. It will keep trying.",
   keeperFromOwnWallet: "Your wallet will ask you to confirm a move that keeps this table going.",
   pastTitle: "Your games",

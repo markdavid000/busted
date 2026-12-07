@@ -29,17 +29,14 @@ const CALM = {
   transition: { duration: 0.18 },
 };
 
-function Shell({
-  children,
-  className,
-  inline,
-  pop,
-}: {
+interface ShellProps {
   children: ReactNode;
   className?: string;
   inline: boolean;
   pop: boolean;
-}) {
+}
+
+function Shell({ children, className, inline, pop }: ShellProps) {
   const present = useIsPresent();
   const motionSet = useCalmMotion() ? CALM : pop ? POPPING : MOVING;
   const Element = inline ? motion.span : motion.div;
@@ -57,6 +54,16 @@ function Shell({
   );
 }
 
+interface AppearProps {
+  show: boolean;
+  children: ReactNode;
+  className?: string;
+  inline?: boolean;
+  pop?: boolean;
+  swapKey?: string;
+  onMount?: boolean;
+}
+
 export function Appear({
   show,
   children,
@@ -65,15 +72,7 @@ export function Appear({
   pop = false,
   swapKey,
   onMount = false,
-}: {
-  show: boolean;
-  children: ReactNode;
-  className?: string;
-  inline?: boolean;
-  pop?: boolean;
-  swapKey?: string;
-  onMount?: boolean;
-}) {
+}: AppearProps) {
   return (
     <AnimatePresence initial={onMount} mode={swapKey === undefined ? "sync" : "wait"}>
       {show ? (

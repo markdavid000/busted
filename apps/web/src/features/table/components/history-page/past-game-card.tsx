@@ -6,15 +6,13 @@ import { tableCopy } from "../../copy";
 import type { HistoryGame } from "../../lib/game-log";
 import { chipsLabel, RESULT_TONE, startedLabel } from "./past-game-labels";
 
-export function PastGameCard({
-  game,
-  faceOf,
-  onOpen,
-}: {
+interface PastGameCardProps {
   game: HistoryGame;
   faceOf: (address: string) => string | undefined;
   onOpen: () => void;
-}) {
+}
+
+export function PastGameCard({ game, faceOf, onOpen }: PastGameCardProps) {
   const { table, outcome } = game;
   const name = tableCopy.tableName(table.id.toString());
   const chips = chipsLabel(outcome.chips);

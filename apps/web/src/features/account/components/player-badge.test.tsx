@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { errorCopy } from "@/lib/copy";
+import { errorCopy, actionCopy } from "@/lib/copy";
 import { type Notice, onNotice } from "@/lib/notify";
 import { accountCopy } from "../copy";
 import { PlayerBadge } from "./player-badge";
@@ -72,7 +72,7 @@ describe("PlayerBadge", () => {
     const refresh = vi.fn();
     player = { status: "failed", refresh };
     render(<PlayerBadge />);
-    fireEvent.click(screen.getByRole("button", { name: accountCopy.tryAgain }));
+    fireEvent.click(screen.getByRole("button", { name: actionCopy.tryAgain }));
     expect(refresh).toHaveBeenCalledOnce();
   });
 

@@ -4,11 +4,10 @@ import { cva } from "class-variance-authority";
 import { cn } from "cn";
 import { motion } from "motion/react";
 import { useCalmMotion } from "@/hooks/use-calm-motion";
+import type { NoticeKind } from "@/lib/notify";
 import type { ReactNode } from "react";
 import { GameIcon, type GameIconName } from "./game-icon";
 import { PatternBand } from "./pattern-band";
-
-export type ToastKind = "loading" | "success" | "info" | "error";
 
 const toneOf = cva("flex h-full w-2 shrink-0 rounded-l-xl", {
   variants: {
@@ -21,17 +20,14 @@ const toneOf = cva("flex h-full w-2 shrink-0 rounded-l-xl", {
   },
 });
 
-export function ToastTile({
-  kind,
-  title,
-  icon,
-  action,
-}: {
-  kind: ToastKind;
+interface ToastTileProps {
+  kind: NoticeKind;
   title: ReactNode;
   icon?: GameIconName;
   action?: ReactNode;
-}) {
+}
+
+export function ToastTile({ kind, title, icon, action }: ToastTileProps) {
   const calm = useCalmMotion();
   return (
     <motion.div

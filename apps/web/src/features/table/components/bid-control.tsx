@@ -7,11 +7,26 @@ import { DieFace } from "@/components/shared/die";
 import { BID_FACES, type Bid } from "@busted/game";
 import { tableCopy } from "../copy";
 import type { useBidChoice } from "../hooks/use-bid-choice";
+import { workingLabel } from "@/hooks/use-action";
 
 type Choice = ReturnType<typeof useBidChoice>;
 
 function plural(face: number) {
   return tableCopy.facePlurals[face - 1] ?? String(face);
+}
+
+interface BidControlProps {
+  choice: Choice;
+  bid: Bid | null;
+  bidderName: string | null;
+  placing: boolean;
+  calling: boolean;
+  confirm: boolean;
+  busy: boolean;
+  onRaise: (bid: Bid) => void;
+  onCall: () => void;
+  actionRef?: Ref<HTMLButtonElement>;
+  compact?: boolean;
 }
 
 export function BidControl({
@@ -26,21 +41,9 @@ export function BidControl({
   onCall,
   actionRef,
   compact = false,
-}: {
-  choice: Choice;
-  bid: Bid | null;
-  bidderName: string | null;
-  placing: boolean;
-  calling: boolean;
-  confirm: boolean;
-  busy: boolean;
-  onRaise: (bid: Bid) => void;
-  onCall: () => void;
-  actionRef?: Ref<HTMLButtonElement>;
-  compact?: boolean;
-}) {
+}: BidControlProps) {
   const chosen = choice.choice;
-  const label = (working: string) => (confirm ? tableCopy.confirmInWallet : working);
+  const label = (working: string) => workingLabel(confirm, working);
   const stepButton = cn(
     "rounded-lg bg-tile font-game text-xl text-tile-foreground disabled:opacity-35",
     compact ? "size-11" : "size-9 pointer-coarse:size-11"

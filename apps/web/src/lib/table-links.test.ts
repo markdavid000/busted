@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseInvite, readInviteCode, tableLink, tablePath } from "./table-links";
+import { parseInvite, parseTableParam, readInviteCode, tableLink, tablePath } from "./table-links";
 
 const CODE = 18_446_744_073_709_551_615n;
 const SMALL = 98_765n;
@@ -99,5 +99,18 @@ describe("table links", () => {
         expect(readInviteCode(hash)).toBeNull();
       }
     );
+  });
+});
+
+describe("parseTableParam", () => {
+  it("reads the table number in a table page's address", () => {
+    expect(parseTableParam("123456")).toBe(123456n);
+  });
+
+  it("refuses anything that is not a table number", () => {
+    expect(parseTableParam("not-a-table")).toBeNull();
+    expect(parseTableParam("#12")).toBeNull();
+    expect(parseTableParam("0")).toBeNull();
+    expect(parseTableParam("1234567890123456")).toBeNull();
   });
 });

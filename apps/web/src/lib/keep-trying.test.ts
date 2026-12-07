@@ -39,4 +39,14 @@ describe("keepTrying", () => {
     await expect(settled).resolves.toBe("still not");
     expect(attempt).toHaveBeenCalledTimes(4);
   });
+
+  it("reports each problem it is about to try again after", async () => {
+    const problem = new Error("not yet");
+    const attempt = vi.fn().mockRejectedValueOnce(problem).mockResolvedValue("done");
+    const onRetry = vi.fn();
+    const answer = keepTrying(attempt, { forMs: 30_000, everyMs: 2_000, onRetry });
+    await vi.advanceTimersByTimeAsync(2_000);
+    await expect(answer).resolves.toBe("done");
+    expect(onRetry).toHaveBeenCalledExactlyOnceWith(problem);
+  });
 });

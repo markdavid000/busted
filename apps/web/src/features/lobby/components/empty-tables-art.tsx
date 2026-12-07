@@ -9,7 +9,14 @@ const SLEEP = [
   { x: 242, y: 26, scale: 1.1, delay: 1.2 },
 ];
 
-function Stool({ x, y, colour, edge }: { x: number; y: number; colour: string; edge: string }) {
+interface StoolProps {
+  x: number;
+  y: number;
+  colour: string;
+  edge: string;
+}
+
+function Stool({ x, y, colour, edge }: StoolProps) {
   return (
     <g>
       <rect x={x - 16} y={y} width={32} height={26} rx={4} fill={`var(${edge})`} />
@@ -19,7 +26,13 @@ function Stool({ x, y, colour, edge }: { x: number; y: number; colour: string; e
   );
 }
 
-function Die({ x, y, pips }: { x: number; y: number; pips: [number, number][] }) {
+interface DieProps {
+  x: number;
+  y: number;
+  pips: [number, number][];
+}
+
+function Die({ x, y, pips }: DieProps) {
   return (
     <g transform={`translate(${x} ${y}) rotate(-12)`}>
       <rect width={20} height={20} rx={4} fill="var(--cowrie-shade)" y={3} />
@@ -31,7 +44,11 @@ function Die({ x, y, pips }: { x: number; y: number; pips: [number, number][] })
   );
 }
 
-export function EmptyTablesArt({ className }: { className?: string }) {
+interface EmptyTablesArtProps {
+  className?: string;
+}
+
+export function EmptyTablesArt({ className }: EmptyTablesArtProps) {
   const calm = useCalmMotion();
   return (
     <svg viewBox="0 0 320 210" aria-hidden className={className}>

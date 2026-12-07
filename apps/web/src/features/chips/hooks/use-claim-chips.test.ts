@@ -16,7 +16,7 @@ let nextClaimAt: bigint | undefined;
 let readFailed = false;
 
 vi.mock("@privy-io/react-auth", () => ({
-  usePrivy: () => ({ user: { wallet: { address: "0x1" } } }),
+  usePrivy: () => ({ user: { wallet: { address: "0x00000000000000000000000000000000000a11ce" } } }),
 }));
 vi.mock("wagmi", () => ({
   useReadContract: () => ({ data: nextClaimAt, isError: readFailed, refetch }),

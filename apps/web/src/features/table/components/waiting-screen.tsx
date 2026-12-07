@@ -8,7 +8,11 @@ import { VisitorView } from "./visitor-view";
 import { TableLoading } from "./table-loading";
 import { WaitingRoom } from "./waiting-room";
 
-export function WaitingScreen({ id }: { id: bigint }) {
+interface WaitingScreenProps {
+  id: bigint;
+}
+
+export function WaitingScreen({ id }: WaitingScreenProps) {
   const { view } = useWaitingRoom(id);
 
   if (!view) return <TableLoading />;

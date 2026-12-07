@@ -4,19 +4,15 @@ import { useId } from "react";
 import { ActionButton } from "@/components/shared/action-button";
 import { lobbyCopy } from "../copy";
 
-export function JoinLinkForm({
-  text,
-  invalid,
-  disabled,
-  onChange,
-  onSubmit,
-}: {
+interface JoinLinkFormProps {
   text: string;
   invalid: boolean;
   disabled: boolean;
   onChange: (text: string) => void;
   onSubmit: () => void;
-}) {
+}
+
+export function JoinLinkForm({ text, invalid, disabled, onChange, onSubmit }: JoinLinkFormProps) {
   const inputId = useId();
   return (
     <form

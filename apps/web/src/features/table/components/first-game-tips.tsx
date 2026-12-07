@@ -7,15 +7,24 @@ import { GameIcon } from "@/components/shared/game-icon";
 import { PatternFrame } from "@/components/shared/pattern-band";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { tableCopy } from "../copy";
-import { type Tip, useTipSteps, useTipsDialog } from "../hooks/use-tips-dialog";
+import { useTipSteps, useTipsDialog } from "../hooks/use-tips-dialog";
+import type { Tip } from "../lib/tips";
 
-function TipPicture({ tip }: { tip: Tip }) {
+interface TipPictureProps {
+  tip: Tip;
+}
+
+function TipPicture({ tip }: TipPictureProps) {
   if (tip === "call-bluff") return <GameIcon name="megaphone" size={56} />;
   const face = tip === "wild-ones" ? 1 : tip === "at-least" ? 4 : 5;
   return <DieFace face={face} className="size-14" />;
 }
 
-function TipCards({ onDone }: { onDone: () => void }) {
+interface TipCardsProps {
+  onDone: () => void;
+}
+
+function TipCards({ onDone }: TipCardsProps) {
   const tips = useTipSteps();
   return (
     <div className="flex flex-col items-center gap-5 text-center">

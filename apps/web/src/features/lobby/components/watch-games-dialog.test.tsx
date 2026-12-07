@@ -5,6 +5,7 @@ import type { GamesInPlay } from "../hooks/use-games-in-play";
 import type { LiveGame } from "../lib/live-games";
 import { WatchGamesButton } from "./watch-games-button";
 import { WatchGamesDialog } from "./watch-games-dialog";
+import { actionCopy } from "@/lib/copy";
 
 vi.mock("@/hooks/use-sound", () => ({ useSound: () => ({ play: vi.fn(), stop: vi.fn() }) }));
 
@@ -66,7 +67,7 @@ describe("WatchGamesDialog", () => {
     const retry = vi.fn();
     const dialog = show({ status: "failed", retry });
     expect(within(dialog).getByText(lobbyCopy.gamesInPlayProblem)).toBeInTheDocument();
-    fireEvent.click(within(dialog).getByRole("button", { name: lobbyCopy.tryAgain }));
+    fireEvent.click(within(dialog).getByRole("button", { name: actionCopy.tryAgain }));
     expect(retry).toHaveBeenCalledOnce();
   });
 });

@@ -81,7 +81,7 @@ vi.mock("./use-game-end", () => ({ useGameEnd: () => end }));
 let historyRounds: HistoryRound[] = [];
 const historyAsked: { table: Table | null; enabled: boolean }[] = [];
 vi.mock("./use-round-history", () => ({
-  useGameHistory: (table: Table | null, enabled: boolean) => {
+  useTableRoundHistory: (table: Table | null, enabled: boolean) => {
     historyAsked.push({ table, enabled });
     return { status: "ready", rounds: historyRounds };
   },

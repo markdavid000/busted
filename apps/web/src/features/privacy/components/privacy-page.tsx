@@ -3,8 +3,14 @@ import { PatternFrame } from "@/components/shared/pattern-band";
 import { RaisedCard } from "@/components/shared/raised-card";
 import { TileLink } from "@/components/shared/tile-link";
 import { privacyCopy } from "../copy";
+import { routes } from "@/config/routes";
 
-function Section({ title, children }: { title: string; children: ReactNode }) {
+interface SectionProps {
+  title: string;
+  children: ReactNode;
+}
+
+function Section({ title, children }: SectionProps) {
   return (
     <RaisedCard className="p-5">
       <section aria-label={title} className="flex flex-col gap-3">
@@ -15,7 +21,11 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
   );
 }
 
-function Points({ items }: { items: readonly string[] }) {
+interface PointsProps {
+  items: readonly string[];
+}
+
+function Points({ items }: PointsProps) {
   return (
     <ul className="flex list-disc flex-col gap-2 pl-5">
       {items.map((item) => (
@@ -69,10 +79,10 @@ export function PrivacyPage() {
           <p className="text-muted-foreground">{privacyCopy.updated}</p>
         </Section>
         <div className="flex flex-wrap justify-center gap-3 pt-2">
-          <TileLink href="/play" tone="red" icon="play">
+          <TileLink href={routes.play} tone="red" icon="play">
             {privacyCopy.play}
           </TileLink>
-          <TileLink href="/how-to-play" tone="yellow" icon="chat-bubble">
+          <TileLink href={routes.howToPlay} tone="yellow" icon="chat-bubble">
             {privacyCopy.howToPlay}
           </TileLink>
         </div>

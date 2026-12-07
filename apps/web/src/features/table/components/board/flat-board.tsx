@@ -43,17 +43,14 @@ function spot(seat: SeatPlacement, pull = 1) {
   };
 }
 
-function DiceRow({
-  faces,
-  counting,
-  seat,
-  attribute,
-}: {
+interface DiceRowProps {
   faces: readonly Face[];
   counting?: readonly boolean[];
   seat: SeatPlacement;
   attribute: "data-thrown" | "data-revealed";
-}) {
+}
+
+function DiceRow({ faces, counting, seat, attribute }: DiceRowProps) {
   const calm = useCalmMotion();
   return (
     <div
@@ -82,7 +79,12 @@ function DiceRow({
   );
 }
 
-function Cup({ seat, state }: { seat: SeatPlacement; state: "still" | "shaking" | "lifted" }) {
+interface CupProps {
+  seat: SeatPlacement;
+  state: "still" | "shaking" | "lifted";
+}
+
+function Cup({ seat, state }: CupProps) {
   const calm = useCalmMotion();
   return (
     <motion.div
@@ -111,7 +113,13 @@ function Cup({ seat, state }: { seat: SeatPlacement; state: "still" | "shaking" 
   );
 }
 
-function ChipStack({ color, count, place }: { color: SeatColor; count: number; place: string }) {
+interface ChipStackProps {
+  color: SeatColor;
+  count: number;
+  place: string;
+}
+
+function ChipStack({ color, count, place }: ChipStackProps) {
   return (
     <div
       data-chip-stack
@@ -128,6 +136,17 @@ function ChipStack({ color, count, place }: { color: SeatColor; count: number; p
   );
 }
 
+interface FlatBoardProps {
+  seats: SeatPlacement[];
+  throwState: ThrowState;
+  chipsEach: number;
+  revealed: boolean;
+  revealedDice?: readonly (RevealedSeat | null)[] | null;
+  ownSeat?: number | null;
+  othersShaking?: boolean;
+  label: string;
+}
+
 export function FlatBoard({
   seats,
   throwState,
@@ -137,16 +156,7 @@ export function FlatBoard({
   ownSeat = 0,
   othersShaking = false,
   label,
-}: {
-  seats: SeatPlacement[];
-  throwState: ThrowState;
-  chipsEach: number;
-  revealed: boolean;
-  revealedDice?: readonly (RevealedSeat | null)[] | null;
-  ownSeat?: number | null;
-  othersShaking?: boolean;
-  label: string;
-}) {
+}: FlatBoardProps) {
   const own = ownSeat === null ? undefined : seats[ownSeat];
   return (
     <div

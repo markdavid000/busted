@@ -5,15 +5,13 @@ import { Appear } from "@/components/shared/appear";
 import { lobbyCopy } from "../copy";
 import type { GamesInPlay } from "../hooks/use-games-in-play";
 
-export function WatchGamesButton({
-  games,
-  disabled = false,
-  onOpen,
-}: {
+interface WatchGamesButtonProps {
   games: GamesInPlay;
   disabled?: boolean;
   onOpen: () => void;
-}) {
+}
+
+export function WatchGamesButton({ games, disabled = false, onOpen }: WatchGamesButtonProps) {
   const count = games.status === "ready" ? games.games.length : null;
   return (
     <span className="relative inline-flex">

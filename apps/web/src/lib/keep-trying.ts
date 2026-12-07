@@ -1,10 +1,14 @@
-function pause(milliseconds: number) {
-  return new Promise((resolve) => window.setTimeout(resolve, milliseconds));
+import { pause } from "./pause";
+
+interface KeepTryingOptions {
+  forMs: number;
+  everyMs: number;
+  onRetry?: (error: unknown) => void;
 }
 
 export async function keepTrying<T>(
   attempt: () => Promise<T>,
-  { forMs, everyMs }: { forMs: number; everyMs: number }
+  { forMs, everyMs, onRetry }: KeepTryingOptions
 ): Promise<T> {
   const deadline = Date.now() + forMs;
   for (;;) {
@@ -12,6 +16,7 @@ export async function keepTrying<T>(
       return await attempt();
     } catch (error) {
       if (Date.now() + everyMs > deadline) throw error;
+      onRetry?.(error);
       await pause(everyMs);
     }
   }

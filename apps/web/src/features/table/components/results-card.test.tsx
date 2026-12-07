@@ -4,6 +4,7 @@ import { ONE_CHIP } from "@/lib/chips";
 import { tableCopy } from "../copy";
 import { aTable, gameView, ME } from "../lib/game-view.testing";
 import { ResultsCard } from "./results-card";
+import { actionCopy } from "@/lib/copy";
 
 const play = vi.fn();
 vi.mock("@/hooks/use-sound", () => ({ useSound: () => ({ play, stop: vi.fn() }) }));
@@ -177,7 +178,7 @@ describe("ResultsCard", () => {
       <ResultsCard game={gameView({ table: finished(), end: { status: "failed", retry } })} />
     );
     expect(screen.getByText(tableCopy.winnerProblem)).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: tableCopy.tryAgain }));
+    fireEvent.click(screen.getByRole("button", { name: actionCopy.tryAgain }));
     expect(retry).toHaveBeenCalledOnce();
   });
 

@@ -4,14 +4,11 @@ import { useEffect, useEffectEvent } from "react";
 import type { BidRisk, Bid } from "@busted/game";
 import { notify } from "@/lib/notify";
 import { tableCopy } from "../copy";
+import { bidWords } from "../lib/face-words";
 
 export const COACH_DELAY_MS = 600;
 export const COACH_STAYS_MS = 10_000;
 const COACH_ID = "coach";
-
-function words(bid: Bid) {
-  return tableCopy.bid(bid.quantity, tableCopy.faceWords[bid.face - 1] ?? String(bid.face));
-}
 
 export function useCoachTips({
   myTurn,
@@ -30,13 +27,13 @@ export function useCoachTips({
 
   const speak = useEffectEvent(() => {
     if (!choice || !risk) return;
-    notify.info(tableCopy.coachTip[risk](words(choice)), {
+    notify.info(tableCopy.coachTip[risk](bidWords(choice)), {
       id: COACH_ID,
       icon: "target",
       staysMs: COACH_STAYS_MS,
       action:
         risk !== "safe" && safer
-          ? { label: tableCopy.trySafer(words(safer)), onPress: () => onPick(safer) }
+          ? { label: tableCopy.trySafer(bidWords(safer)), onPress: () => onPick(safer) }
           : undefined,
     });
   });
