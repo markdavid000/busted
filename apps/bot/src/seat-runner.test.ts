@@ -1,6 +1,7 @@
 import type { Table } from "@busted/game";
 import { NO_DICE, NO_GAME } from "@busted/game/testing";
 import { describe, expect, it } from "vitest";
+import { MoveRefused } from "./chain-errors";
 import { createLog } from "./log";
 import { type BluffCall, type SeatChain, createSeatRunner } from "./seat-runner";
 
@@ -45,11 +46,15 @@ function harness({
   proofs = [{ clearValues: "0x01", proof: "0x02" }] as (
     { clearValues: `0x${string}`; proof: `0x${string}` } | Error
   )[],
+  head = 100n,
+  refuse = () => null,
 }: {
   tables: Table[];
   tableAt?: (block: bigint | undefined) => Table;
   dice?: (readonly unknown[] | Error)[];
   proofs?: ({ clearValues: `0x${string}`; proof: `0x${string}` } | Error)[];
+  head?: bigint;
+  refuse?: (call: BluffCall) => Error | null;
 }) {
   let clock = NOW;
   let block = 100n;
@@ -67,7 +72,10 @@ function harness({
       reads.push(atBlock);
       return tableAt ? tableAt(atBlock) : next(tables);
     },
+    blockNumber: async () => head,
     send: async (_index, call, atBlock) => {
+      const refusal = refuse(call);
+      if (refusal) throw refusal;
       sentAt.push(atBlock);
       sent.push(call);
       block += 1n;
@@ -313,6 +321,57 @@ describe("seat runner", () => {
     await Promise.all([h.runner.update(150n), h.runner.update(160n)]);
     expect(h.spent()).toBeLessThan(20_000);
     expect(h.sent.map((call) => call.functionName)).toEqual(["placeBid"]);
+  });
+
+  it("doesn't settle a reveal that was settled at a block newer than the one it last saw", async () => {
+    const revealing = table({
+      status: "revealing",
+      deadline: NOW + 9 * 60_000,
+      caller: 1,
+      turn: 0,
+    });
+    const settled = table({ round: 2, turn: 0, bid: null });
+    const h = harness({
+      tables: [],
+      tableAt: (block) => (block !== undefined && block >= 155n ? settled : revealing),
+      head: 155n,
+    });
+    await h.runner.update(150n);
+    expect(h.sent).toEqual([]);
+  });
+
+  it("says calmly that a reveal was already settled when the move check finds it so", async () => {
+    const revealing = table({
+      status: "revealing",
+      deadline: NOW + 9 * 60_000,
+      caller: 1,
+      turn: 0,
+    });
+    const h = harness({
+      tables: [revealing],
+      refuse: (call) =>
+        call.functionName === "settleReveal"
+          ? new MoveRefused("WrongStatus", new Error("execution reverted"))
+          : null,
+    });
+    await h.runner.update(150n);
+    const entries = h.lines.map((line) => JSON.parse(line));
+    expect(entries).toContainEqual(
+      expect.objectContaining({ level: "info", event: "already settled", action: "settleReveal" })
+    );
+    expect(entries.some((entry) => entry.event === "move failed")).toBe(false);
+  });
+
+  it("still warns when the move check refuses a keeper move for any other reason", async () => {
+    const h = harness({
+      tables: [table({ turn: 0, deadline: NOW - 60_000 })],
+      refuse: () => new MoveRefused("DeadlineNotPassed", new Error("execution reverted")),
+    });
+    await h.runner.update();
+    const entries = h.lines.map((line) => JSON.parse(line));
+    expect(entries).toContainEqual(
+      expect.objectContaining({ level: "warn", event: "move failed", action: "claimTimeout" })
+    );
   });
 
   it("claims the other player's timeout when it's due", async () => {

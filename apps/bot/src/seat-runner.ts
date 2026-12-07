@@ -1,5 +1,6 @@
 import { type KeeperAction, type Table, facesFrom, keeperDuty, sameAddress } from "@busted/game";
 import type { Address, Hex } from "viem";
+import { MoveRefused } from "./chain-errors";
 import type { Log } from "./log";
 import { type Sleep, retry } from "./retry";
 import { seatIntent } from "./seat-intent";
@@ -28,6 +29,7 @@ export type BluffCall =
   | { functionName: "settleReveal" | "confirmSeats"; args: readonly [bigint, Hex, Hex] };
 
 export interface SeatChain {
+  blockNumber(): Promise<bigint>;
   readTable(id: bigint, atBlock?: bigint): Promise<Table>;
   send(index: number, call: BluffCall, atBlock?: bigint): Promise<{ blockNumber: bigint }>;
   ownDice(
@@ -169,6 +171,7 @@ export function createSeatRunner({
   }
 
   async function stillDue(action: KeeperAction): Promise<boolean> {
+    notice(await chain.blockNumber());
     return keeperDuty(await read(), now(), address)?.action === action;
   }
 
@@ -194,19 +197,29 @@ export function createSeatRunner({
     );
   }
 
+  async function keeperMove(call: BluffCall) {
+    try {
+      await send(call);
+    } catch (error) {
+      if (!(error instanceof MoveRefused) || error.errorName !== "WrongStatus") throw error;
+      attempting = "";
+      log.info("already settled", { table, player: address, action: call.functionName });
+    }
+  }
+
   async function keep(current: Table) {
     const duty = keeperDuty(current, now(), address);
     if (!duty || duty.dueAt > now()) return;
     if (duty.action === "settleReveal" || duty.action === "confirmSeats") {
       const revealed = await revealProof(duty.action);
       if (revealed === null || !(await stillDue(duty.action))) return;
-      await send({
+      await keeperMove({
         functionName: duty.action,
         args: [tableId, revealed.clearValues, revealed.proof],
       });
       return;
     }
-    await send({ functionName: duty.action, args: [tableId] });
+    await keeperMove({ functionName: duty.action, args: [tableId] });
   }
 
   async function step() {
