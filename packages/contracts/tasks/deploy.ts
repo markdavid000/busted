@@ -3,7 +3,6 @@ import type { HardhatRuntimeEnvironment } from "hardhat/types";
 import { CHIP_ADDRESSES, type ChipAddresses } from "../config/networks";
 import { type DeploymentRecord, writeDeployment } from "./deployments";
 import { deployProxy, liveOwner } from "./chain";
-import { deployInvites, linkInvites } from "./invites";
 import { verifyImplementation } from "./verify";
 
 async function resolveChipAddresses(hre: HardhatRuntimeEnvironment): Promise<ChipAddresses> {
@@ -18,6 +17,15 @@ async function resolveChipAddresses(hre: HardhatRuntimeEnvironment): Promise<Chi
   return { chips: await chips.getAddress(), dollars: await dollars.getAddress() };
 }
 
+async function linkInvites(hre: HardhatRuntimeEnvironment, bluff: string, invites: string) {
+  const game = await hre.ethers.getContractAt("Bluff", bluff);
+  await (await game.setInvites(invites)).wait(hre.network.config.chainId === 31337 ? 1 : 2);
+  const linked = await game.invites();
+  if (linked.toLowerCase() !== invites.toLowerCase()) {
+    throw new Error(`Bluff links to ${linked}, not ${invites}.`);
+  }
+}
+
 task(
   "deploy",
   "Deploys Bluff, BluffCashier, BluffInvites and ChipFaucet behind UUPS proxies"
@@ -29,7 +37,7 @@ task(
   const game = await hre.ethers.getContractAt("Bluff", bluff.proxy);
   await (await game.setCashier(cashier.proxy)).wait();
   const faucet = await deployProxy(hre, "ChipFaucet", [deployer.address, chips, dollars]);
-  const invites = await deployInvites(hre, deployer.address, bluff.proxy);
+  const invites = await deployProxy(hre, "BluffInvites", [deployer.address, bluff.proxy]);
   await linkInvites(hre, bluff.proxy, invites.proxy);
 
   const record: DeploymentRecord = {

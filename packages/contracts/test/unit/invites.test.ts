@@ -3,17 +3,14 @@ import type { HardhatEthersSigner } from "@nomicfoundation/hardhat-ethers/signer
 import { expect } from "chai";
 import { ethers, fhevm, upgrades } from "hardhat";
 import type { BluffInvites } from "../../types";
+import { deployUups } from "../fixtures";
 
 const TABLE = 482915736201844n;
 const OTHER_TABLE = 7n;
 
 async function deployInvitesFixture() {
   const [owner, game, host, alice, bob, stranger] = await ethers.getSigners();
-  const invites = (await upgrades.deployProxy(
-    await ethers.getContractFactory("BluffInvites"),
-    [owner.address, game.address],
-    { kind: "uups" }
-  )) as unknown as BluffInvites;
+  const invites = await deployUups("BluffInvites", [owner.address, game.address]);
   return { owner, game, host, alice, bob, stranger, invites };
 }
 

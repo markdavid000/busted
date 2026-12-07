@@ -75,8 +75,11 @@ async function playRandomGame(seed: number, paid: boolean, playerCount: number) 
   const id = paid
     ? await startPaidGame(contracts, signers, BUY_IN)
     : await startFreeGame(bluff, signers);
-  const signerOf = (address: string) =>
-    signers.find((s) => s.address === address) as HardhatEthersSigner;
+  const signerOf = (address: string): HardhatEthersSigner => {
+    const signer = signers.find((s) => s.address === address);
+    if (!signer) throw new Error(`No signer for seat ${address}.`);
+    return signer;
+  };
   const anyone = () => signers[Math.floor(random() * signers.length)];
   let lastRound = (await bluff.getTable(id))[0].round;
 

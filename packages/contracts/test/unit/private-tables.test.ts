@@ -1,8 +1,8 @@
 import { FhevmType } from "@fhevm/hardhat-plugin";
 import { expect } from "chai";
 import { AbiCoder, keccak256, toBeHex, zeroPadValue } from "ethers";
-import { ethers, fhevm, network, upgrades } from "hardhat";
-import { deployGameFixture } from "../fixtures";
+import { ethers, fhevm, network } from "hardhat";
+import { deployGameFixture, deployUups } from "../fixtures";
 import { proveCode } from "../helpers/invites";
 import { tableIdFrom } from "../helpers/table-ids";
 import {
@@ -93,42 +93,28 @@ describe("private tables and table numbers", function () {
   describe("linking the invites contract", function () {
     it("lets only the owner link it, once, to a real address", async function () {
       const { owner, alice } = await deployGameFixture();
-      const bluff = await upgrades.deployProxy(
-        await ethers.getContractFactory("Bluff"),
-        [owner.address],
-        {
-          kind: "uups",
-        }
-      );
-      await expect(bluff.connect(alice).getFunction("setInvites")(alice.address))
+      const bluff = await deployUups("Bluff", [owner.address]);
+      await expect(bluff.connect(alice).setInvites(alice.address))
         .to.be.revertedWithCustomError(bluff, "OwnableUnauthorizedAccount")
         .withArgs(alice.address);
       await expect(
-        bluff.connect(owner).getFunction("setInvites")(ethers.ZeroAddress)
+        bluff.connect(owner).setInvites(ethers.ZeroAddress)
       ).to.be.revertedWithCustomError(bluff, "ZeroAddress");
-      await expect(bluff.connect(owner).getFunction("setInvites")(alice.address))
+      await expect(bluff.connect(owner).setInvites(alice.address))
         .to.emit(bluff, "InvitesSet")
         .withArgs(alice.address);
-      expect(await bluff.getFunction("invites")()).to.equal(alice.address);
-      await expect(
-        bluff.connect(owner).getFunction("setInvites")(owner.address)
-      ).to.be.revertedWithCustomError(bluff, "InvitesAlreadySet");
+      expect(await bluff.invites()).to.equal(alice.address);
+      await expect(bluff.connect(owner).setInvites(owner.address)).to.be.revertedWithCustomError(
+        bluff,
+        "InvitesAlreadySet"
+      );
     });
 
     it("can't make a private table until the invites contract is linked", async function () {
       const { owner, alice } = await deployGameFixture();
-      const bluff = await upgrades.deployProxy(
-        await ethers.getContractFactory("Bluff"),
-        [owner.address],
-        {
-          kind: "uups",
-        }
-      );
-      await expect(bluff.connect(alice).getFunction("createFreeTable")(2, true)).to.be.reverted;
-      await expect(bluff.connect(alice).getFunction("createFreeTable")(2, false)).to.emit(
-        bluff,
-        "TableCreated"
-      );
+      const bluff = await deployUups("Bluff", [owner.address]);
+      await expect(bluff.connect(alice).createFreeTable(2, true)).to.be.reverted;
+      await expect(bluff.connect(alice).createFreeTable(2, false)).to.emit(bluff, "TableCreated");
     });
   });
 

@@ -26,3 +26,5 @@ packages/contracts/exports/abis.ts
 packages/contracts/fhevmTemp/
 packages/contracts/deployments/hardhat.json
 packages/contracts/deployments/localhost.json
+
+.claude/worktrees/

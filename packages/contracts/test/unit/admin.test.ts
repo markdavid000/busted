@@ -1,6 +1,6 @@
 import { expect } from "chai";
 import { ethers, upgrades } from "hardhat";
-import { deployGameFixture } from "../fixtures";
+import { deployGameFixture, deployUups } from "../fixtures";
 
 describe("admin", function () {
   describe("initialisation", function () {
@@ -57,25 +57,20 @@ describe("admin", function () {
   describe("linking the cashier", function () {
     it("lets only the owner link it, once, to a real address", async function () {
       const { owner, alice } = await deployGameFixture();
-      const bluff = await upgrades.deployProxy(
-        await ethers.getContractFactory("Bluff"),
-        [owner.address],
-        {
-          kind: "uups",
-        }
-      );
-      await expect(bluff.connect(alice).getFunction("setCashier")(alice.address))
+      const bluff = await deployUups("Bluff", [owner.address]);
+      await expect(bluff.connect(alice).setCashier(alice.address))
         .to.be.revertedWithCustomError(bluff, "OwnableUnauthorizedAccount")
         .withArgs(alice.address);
       await expect(
-        bluff.connect(owner).getFunction("setCashier")(ethers.ZeroAddress)
+        bluff.connect(owner).setCashier(ethers.ZeroAddress)
       ).to.be.revertedWithCustomError(bluff, "ZeroAddress");
-      await expect(bluff.connect(owner).getFunction("setCashier")(alice.address))
+      await expect(bluff.connect(owner).setCashier(alice.address))
         .to.emit(bluff, "CashierSet")
         .withArgs(alice.address);
-      await expect(
-        bluff.connect(owner).getFunction("setCashier")(owner.address)
-      ).to.be.revertedWithCustomError(bluff, "CashierAlreadySet");
+      await expect(bluff.connect(owner).setCashier(owner.address)).to.be.revertedWithCustomError(
+        bluff,
+        "CashierAlreadySet"
+      );
     });
   });
 

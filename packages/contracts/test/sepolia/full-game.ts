@@ -3,7 +3,7 @@ import type { HardhatEthersSigner } from "@nomicfoundation/hardhat-ethers/signer
 import { expect } from "chai";
 import type { ContractTransactionResponse } from "ethers";
 import { ethers, fhevm } from "hardhat";
-import { readDeployment, recordedProxy } from "../../tasks/deployments";
+import { readDeployment } from "../../tasks/deployments";
 import type {
   Bluff,
   BluffCashier,
@@ -99,23 +99,11 @@ describe("a full game on Sepolia", function () {
     if (fhevm.isMock) this.skip();
     const record = readDeployment("sepolia");
     [host, guest] = await ethers.getSigners();
-    bluff = (await ethers.getContractAt("Bluff", record.contracts.Bluff.proxy)) as unknown as Bluff;
-    cashier = (await ethers.getContractAt(
-      "BluffCashier",
-      record.contracts.BluffCashier.proxy
-    )) as unknown as BluffCashier;
-    invites = (await ethers.getContractAt(
-      "BluffInvites",
-      recordedProxy(record, "BluffInvites").proxy
-    )) as unknown as BluffInvites;
-    faucet = (await ethers.getContractAt(
-      "ChipFaucet",
-      record.contracts.ChipFaucet.proxy
-    )) as unknown as ChipFaucet;
-    chips = (await ethers.getContractAt(
-      "MockConfidentialUSDT",
-      record.chips
-    )) as unknown as MockConfidentialUSDT;
+    bluff = await ethers.getContractAt("Bluff", record.contracts.Bluff.proxy);
+    cashier = await ethers.getContractAt("BluffCashier", record.contracts.BluffCashier.proxy);
+    invites = await ethers.getContractAt("BluffInvites", record.contracts.BluffInvites.proxy);
+    faucet = await ethers.getContractAt("ChipFaucet", record.contracts.ChipFaucet.proxy);
+    chips = await ethers.getContractAt("MockConfidentialUSDT", record.chips);
     lastBlock = await ethers.provider.getBlockNumber();
     if ((await ethers.provider.getBalance(guest.address)) < PLAYER_GAS) {
       await host.sendTransaction({ to: guest.address, value: PLAYER_GAS }).then((tx) => tx.wait());

@@ -191,9 +191,9 @@ packages/contracts/
 │   ├── interfaces/           external interfaces (IBluff, IBluffCashier, IBluffInvites, tokens)
 │   ├── libraries/            pure rule logic: BidRules, TableRules, NicknameRules
 │   └── mocks/                contracts that exist only for tests
-├── config/                   chip token addresses per network
+├── config/                   chip token addresses per network, optimizer runs per contract
 ├── deployments/              proxy and implementation addresses per network
-├── tasks/                    Hardhat tasks: deploy, deploy-invites, link-invites, upgrade, accounts
+├── tasks/                    Hardhat tasks: deploy, upgrade, validate-layout, accounts
 ├── scripts/                  checks for this package: coverage gate, Slither
 └── test/
     ├── fixtures.ts           deploys what each test needs
@@ -204,7 +204,7 @@ packages/contracts/
 - Every external function, event, error and encrypted value is listed in [`contracts.md`](contracts.md).
 - `Bluff` and `BluffCashier` only accept their linking calls from each other (see [ADR-2026-11-11-bluff-cashier](adr/ADR-2026-11-11-bluff-cashier.md)). A player pays and joins through the chip token, which calls the cashier; the cashier seats the player in `Bluff`; `Bluff` tells the cashier whom to refund or pay.
 - `BluffInvites` only accepts new codes from `Bluff`, and `Bluff` asks it whether a player is invited before seating anyone at a private table (see [ADR-2026-11-13-private-tables-and-table-ids](adr/ADR-2026-11-13-private-tables-and-table-ids.md)).
-- `Bluff` is compiled with 50 optimizer runs (a per-file override in `hardhat.config.ts`). `limits.test.ts` keeps at least 768 bytes under the 24,576-byte contract size limit for future fixes, a margin the maintainer lowered when private tables were added and again for clearing ready marks on reopen. Every other contract uses 800.
+- `Bluff` is compiled with 50 optimizer runs (a per-file override in `config/optimizer-runs.json`, which `hardhat.config.ts` and the Slither script both read, so Slither compiles each contract with the settings it is deployed with). `limits.test.ts` keeps at least 768 bytes under the 24,576-byte contract size limit for future fixes, a margin the maintainer lowered when private tables were added and again for clearing ready marks on reopen. Every other contract uses 800.
 - One contract per file, named after the contract.
 - Rule logic that does not touch storage goes in a library so it can be tested on its own.
 - The contract is the source of truth for every rule. The web app may check a bid early to give instant feedback, but the contract decides.

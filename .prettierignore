@@ -13,3 +13,4 @@ packages/contracts/fhevmTemp
 packages/contracts/deployments
 packages/contracts/.openzeppelin
 packages/contracts/exports/abis.ts
+.claude/worktrees

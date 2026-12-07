@@ -384,11 +384,10 @@ pnpm --filter @busted/web start --port 3002
 Not needed to play: the website uses the contracts already on Sepolia. To deploy your own copies:
 
 ```bash
-cd packages/contracts
-npx hardhat vars set MNEMONIC          # a deployer phrase with Sepolia ETH
-npx hardhat vars set SEPOLIA_RPC_URL
-npx hardhat vars set ETHERSCAN_API_KEY # optional, for source verification
-pnpm deploy:sepolia
+pnpm --filter @busted/contracts exec hardhat vars set MNEMONIC          # a deployer phrase with Sepolia ETH
+pnpm --filter @busted/contracts exec hardhat vars set SEPOLIA_RPC_URL
+pnpm --filter @busted/contracts exec hardhat vars set ETHERSCAN_API_KEY # optional, for source verification
+pnpm --filter @busted/contracts deploy:sepolia
 ```
 
 Deploying overwrites `packages/contracts/deployments/sepolia.json`, so the website then uses your contracts.

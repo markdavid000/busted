@@ -101,7 +101,7 @@ Errors: `UnauthorizedCallback`, `InvalidCallbackData`, `NotBluff`, `ZeroAddress`
 Also, from 1.2.0:
 
 - `isNicknameTaken(nickname, asker)` is true when someone other than `asker` holds the name, ignoring letter case. The app checks it while a player types.
-- `reserveExistingNicknames(players)` (owner) reserves nicknames set before 1.2.0, first holder first, and skips duplicates. Run it once after the upgrade with `pnpm --filter @busted/contracts exec hardhat reserve-nicknames --network sepolia`, which finds every player from `NicknameSet` events and lists the duplicates. It searches logs 5,000 blocks at a time, which free Alchemy and publicnode can't serve, so point that one run at an RPC that can, for example `HARDHAT_VAR_SEPOLIA_RPC_URL=https://sepolia.gateway.tenderly.co`. It ran on 2026-11-16 and reserved 3 nicknames, with no duplicates.
+- `reserveExistingNicknames(players)` (owner) reserves nicknames set before 1.2.0, first holder first, and skips duplicates. A one-off `reserve-nicknames` task ran it on Sepolia on 2026-11-16, after the upgrade, and reserved 3 nicknames with no duplicates; the task was then removed.
 
 Events: `ChipsClaimed`, `NicknameSet`, `NicknameReserved`, `AvatarSet`. Errors: `ClaimTooSoon`, `InvalidNickname`, `NicknameTaken`, `InvalidAvatar`, `InvalidAvatarImage`, `ZeroAddress`. Version 1.1.0 adds avatars and 1.2.0 adds unique nicknames ([ADR-2026-11-16-unique-nicknames](adr/ADR-2026-11-16-unique-nicknames.md)); both only append to `bluff.storage.ChipFaucet`.
 
@@ -168,7 +168,7 @@ Every proxy and implementation is verified on Etherscan, so its source is readab
 | `BluffInvites` | [`0x5bAC…F140`](https://sepolia.etherscan.io/address/0x5bACDa7BACa6f67754122F49b59B404471C3F140#code) | [`0x7a96…975B`](https://sepolia.etherscan.io/address/0x7a9637Be08c5E8002B38db785F3F4DE0F809975B#code) (1.0.0) |
 | `ChipFaucet`   | [`0xfdB7…A2DC`](https://sepolia.etherscan.io/address/0xfdB752Cc6cCaDc15fD858E8d8011B1dd75f2A2DC#code) | [`0x1E16…9C85`](https://sepolia.etherscan.io/address/0x1E16DD83Ac787FeB6F5998900EbB5E05907D9C85#code) (1.2.0) |
 
-The deploy and upgrade tasks verify each new implementation when `ETHERSCAN_API_KEY` is set (`npx hardhat vars set ETHERSCAN_API_KEY`). They name the contract explicitly because the bytecode carries no metadata hash (`bytecodeHash: "none"`), which leaves the verifier unable to match it on its own.
+The deploy and upgrade tasks verify each new implementation when `ETHERSCAN_API_KEY` is set (`pnpm --filter @busted/contracts exec hardhat vars set ETHERSCAN_API_KEY`). They name the contract explicitly because the bytecode carries no metadata hash (`bytecodeHash: "none"`), which leaves the verifier unable to match it on its own.
 
 Measured by `test/sepolia/full-game.ts` over the public RPC, in seconds per step, including confirmation:
 

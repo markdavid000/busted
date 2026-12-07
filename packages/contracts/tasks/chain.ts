@@ -15,7 +15,7 @@ export function safeOwner(address: string | undefined, network: string): string 
   }
   if (!address) {
     throw new Error(
-      `No key to send from on ${network}. Set your own MNEMONIC first: npx hardhat vars set MNEMONIC`
+      `No key to send from on ${network}. Set your own MNEMONIC first: pnpm --filter @busted/contracts exec hardhat vars set MNEMONIC`
     );
   }
   if (address.toLowerCase() === PUBLIC_TEST_ADDRESS.toLowerCase()) {
