@@ -27,17 +27,12 @@ vi.mock("@/hooks/use-take-seat", () => ({ useTakeSeat: () => takeSeat }));
 let arrive: () => void = () => undefined;
 let holdArrival = false;
 vi.mock("@/hooks/use-go-to-table", () => ({
-  useGoToTable: () => (id: bigint) =>
-    new Promise<void>((resolve) => {
-      arrive = () => {
-        push(`/table/${id}`);
-        resolve();
-      };
-      if (!holdArrival) arrive();
-    }),
+  useGoToNewSeat: () => (id: bigint) => {
+    arrive = () => push(`/table/${id}`);
+    if (!holdArrival) arrive();
+  },
 }));
 vi.mock("@/hooks/use-chip-balance", () => ({ useChipBalance: () => balance }));
-vi.mock("@zama-fhe/sdk/query", () => ({ invalidateBalanceQueries: vi.fn() }));
 const callComputer = vi.fn();
 vi.mock("@/hooks/use-computer-call", () => ({
   callComputer: (id: bigint) => callComputer(id),

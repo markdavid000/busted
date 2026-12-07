@@ -16,7 +16,11 @@ const POUR = [
   { x: -32, turn: -60 },
 ];
 
-export function CowriePour({ children }: { children: ReactNode }) {
+interface CowriePourProps {
+  children: ReactNode;
+}
+
+export function CowriePour({ children }: CowriePourProps) {
   const calm = useCalmMotion();
   return (
     <div className="relative">

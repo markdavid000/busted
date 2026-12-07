@@ -4,14 +4,18 @@ import { PatternFrame } from "@/components/shared/pattern-band";
 import { useSoundOn } from "@/hooks/use-sound-on";
 import { formatChips } from "@/lib/chips";
 import { tableCopy } from "../copy";
-import type { useGame } from "../hooks/use-game";
+import type { GameState } from "../hooks/use-game";
 import { usePlayAgain } from "../hooks/use-play-again";
 import { BackToLobby } from "./back-to-lobby";
 import { CowriePour } from "./cowrie-pour";
+import { RetryButton } from "@/components/shared/retry-button";
+import { workingLabel } from "@/hooks/use-action";
 
-type Game = NonNullable<ReturnType<typeof useGame>["view"]>;
+interface ResultsCardProps {
+  game: GameState;
+}
 
-export function ResultsCard({ game }: { game: Game }) {
+export function ResultsCard({ game }: ResultsCardProps) {
   const { end, winnerNames, myShare, table, iWon } = game;
   const again = usePlayAgain({
     last: {
@@ -24,7 +28,7 @@ export function ResultsCard({ game }: { game: Game }) {
     players: game.seats,
     watching: game.watching,
   });
-  const label = (working: string) => (again.confirm ? tableCopy.confirmInWallet : working);
+  const label = (working: string) => workingLabel(again.confirm, working);
   const offer = again.offer;
   const goesOn = game.left && table.status !== "finished";
   useSoundOn("celebration", !goesOn && end.status === "ready" && iWon ? 1 : null);
@@ -50,9 +54,7 @@ export function ResultsCard({ game }: { game: Game }) {
           {end.status === "failed" ? (
             <div className="flex flex-col items-center gap-3">
               <p className="text-base text-muted-foreground">{tableCopy.winnerProblem}</p>
-              <ActionButton tone="quiet" size="small" icon="target" onClick={end.retry}>
-                {tableCopy.tryAgain}
-              </ActionButton>
+              <RetryButton size="small" onClick={end.retry} />
             </div>
           ) : null}
         </Appear>

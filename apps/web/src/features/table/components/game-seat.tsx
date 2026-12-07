@@ -1,23 +1,42 @@
 "use client";
 
+import type { Bid } from "@busted/game";
 import { cn } from "cn";
-import { AnimatePresence, motion } from "motion/react";
-import { useState } from "react";
-import { ActionButton } from "@/components/shared/action-button";
+import { AnimatePresence } from "motion/react";
 import { Appear } from "@/components/shared/appear";
 import { Avatar } from "@/components/shared/avatar";
-import { DieFace } from "@/components/shared/die";
-import { useCalmMotion } from "@/hooks/use-calm-motion";
-import { useSoundOn } from "@/hooks/use-sound-on";
-import type { Bid, Face } from "@busted/game";
 import { tableCopy } from "../copy";
+import { useHeldDice } from "../hooks/use-held-dice";
 import type { OwnDice } from "../hooks/use-own-dice";
+import type { BidSide, SeatSize } from "../types";
+import { BidPill } from "./bid-pill";
 import { ComputerTag } from "./computer-tag";
-import { HiddenDie } from "./hidden-die";
+import { LostDie } from "./lost-die";
+import { SeatDice } from "./seat-dice";
 import { TurnRing } from "./turn-ring";
 
-function word(face: number) {
-  return tableCopy.faceWords[face - 1] ?? String(face);
+const AVATAR_SIZE: Record<SeatSize, number> = { full: 52, tight: 44, compact: 32 };
+const AVATAR_PLACEHOLDER: Record<SeatSize, string> = {
+  full: "size-13",
+  tight: "size-11",
+  compact: "size-8",
+};
+
+interface GameSeatProps {
+  name: string;
+  avatarSrc: string | undefined;
+  isMe: boolean;
+  isComputer: boolean;
+  dice: number;
+  isActive: boolean;
+  isTurn: boolean;
+  turnFraction: number;
+  lastBid: Bid | null;
+  ownDice: OwnDice | null;
+  matching: readonly boolean[] | null;
+  holdDice: boolean;
+  size?: SeatSize;
+  bidSide?: BidSide;
 }
 
 export function GameSeat({
@@ -33,37 +52,11 @@ export function GameSeat({
   ownDice,
   matching,
   holdDice,
-  compact = false,
-  tight = false,
-  bidOnLeft = false,
-}: {
-  name: string;
-  avatarSrc: string | undefined;
-  isMe: boolean;
-  isComputer: boolean;
-  dice: number;
-  isActive: boolean;
-  isTurn: boolean;
-  turnFraction: number;
-  lastBid: Bid | null;
-  ownDice: OwnDice | null;
-  matching: readonly boolean[] | null;
-  holdDice: boolean;
-  compact?: boolean;
-  tight?: boolean;
-  bidOnLeft?: boolean;
-}) {
-  const [diceShown, setDiceShown] = useState(dice);
-  const [lost, setLost] = useState(0);
-  if (!holdDice && diceShown !== dice) {
-    if (dice < diceShown) setLost((count) => count + 1);
-    setDiceShown(dice);
-  }
-  const liveFaces = ownDice?.status === "ready" ? ownDice.faces : null;
-  const [heldFaces, setHeldFaces] = useState(liveFaces);
-  if (!holdDice && heldFaces?.join() !== liveFaces?.join()) setHeldFaces(liveFaces);
-  const ownShown: OwnDice | null =
-    holdDice && heldFaces !== null ? { status: "ready", faces: heldFaces } : ownDice;
+  size = "full",
+  bidSide = "right",
+}: GameSeatProps) {
+  const { diceShown, ownShown, lost, lostSeen } = useHeldDice(dice, ownDice, holdDice);
+  const compact = size === "compact";
   const shown = isMe ? tableCopy.you : name;
   const state = !isActive ? tableCopy.out : tableCopy.diceLeft(diceShown);
   const bidAppear = (className?: string) => (
@@ -112,7 +105,7 @@ export function GameSeat({
             {avatarSrc ? (
               <Avatar
                 src={avatarSrc}
-                size={compact ? 32 : tight ? 44 : 52}
+                size={AVATAR_SIZE[size]}
                 className={cn(isMe && "ring-2 ring-seat-yellow")}
               />
             ) : (
@@ -120,7 +113,7 @@ export function GameSeat({
                 aria-hidden
                 className={cn(
                   "block animate-pulse rounded-full bg-muted calm:animate-none",
-                  compact ? "size-8" : tight ? "size-11" : "size-13"
+                  AVATAR_PLACEHOLDER[size]
                 )}
               />
             )}
@@ -135,7 +128,7 @@ export function GameSeat({
             : bidAppear(
                 cn(
                   "absolute top-1/2 z-10 -translate-y-1/2",
-                  bidOnLeft ? "right-full mr-1.5" : "left-full ml-1.5"
+                  bidSide === "left" ? "right-full mr-1.5" : "left-full ml-1.5"
                 )
               )}
         </span>
@@ -158,151 +151,13 @@ export function GameSeat({
       <span className={cn(compact && "flex h-7 items-center")}>
         <span className="relative">
           {isActive ? (
-            <SeatDice
-              dice={diceShown}
-              ownDice={ownShown}
-              matching={matching}
-              compact={compact}
-              tight={tight}
-            />
+            <SeatDice dice={diceShown} ownDice={ownShown} matching={matching} size={size} />
           ) : null}
           <AnimatePresence>
-            {lost > 0 ? <LostDie key={lost} onDone={() => setLost(0)} /> : null}
+            {lost > 0 ? <LostDie key={lost} onDone={lostSeen} /> : null}
           </AnimatePresence>
         </span>
       </span>
     </figure>
-  );
-}
-
-function BidPill({ bid, owner, compact }: { bid: Bid; owner: string; compact: boolean }) {
-  return (
-    <span
-      aria-label={tableCopy.lastBidOf(owner, tableCopy.bid(bid.quantity, word(bid.face)))}
-      className={cn(
-        "flex items-center rounded-full border-2 border-seat-yellow-edge bg-seat-yellow font-game leading-none whitespace-nowrap text-seat-yellow-foreground shadow-[0_3px_0_0_var(--color-seat-yellow-edge)]",
-        compact ? "gap-0.5 py-0.5 pr-0.5 pl-1 text-[0.7rem]" : "gap-1.5 py-1 pr-1.5 pl-2.5 text-lg"
-      )}
-    >
-      {tableCopy.timesMark(bid.quantity)}
-      <DieFace face={bid.face} className={compact ? "size-4" : "size-7"} />
-    </span>
-  );
-}
-
-function LostDie({ onDone }: { onDone: () => void }) {
-  const calm = useCalmMotion();
-  useSoundOn("thud", 1);
-  return (
-    <motion.span
-      aria-hidden
-      data-lost-die
-      initial={{ opacity: 1, scale: 1.4, x: 0, y: 0, rotate: 0 }}
-      animate={
-        calm
-          ? { opacity: [1, 1, 0], scale: [1.4, 1.2, 0.6] }
-          : { x: [0, 60, 150], y: [0, -40, 70], rotate: [0, 200, 520], opacity: [1, 1, 0] }
-      }
-      transition={calm ? { duration: 1.1 } : { duration: 1.2, ease: "easeIn" }}
-      onAnimationComplete={onDone}
-      className="pointer-events-none absolute top-1/2 left-1/2 z-20 -mt-4 -ml-4"
-    >
-      <HiddenDie className="size-8 text-sm" />
-    </motion.span>
-  );
-}
-
-function SeatDice({
-  dice,
-  ownDice,
-  matching,
-  compact,
-  tight,
-}: {
-  dice: number;
-  ownDice: OwnDice | null;
-  matching: readonly boolean[] | null;
-  compact: boolean;
-  tight: boolean;
-}) {
-  if (ownDice === null && compact) {
-    return (
-      <span
-        role="img"
-        aria-label={tableCopy.hiddenDice(dice)}
-        className="flex items-center gap-1 font-game text-sm leading-none"
-      >
-        <HiddenDie className="size-5 text-[0.55rem]" />
-        {dice}
-      </span>
-    );
-  }
-  if (ownDice === null) {
-    return (
-      <span role="img" aria-label={tableCopy.hiddenDice(dice)} className="flex gap-1">
-        {Array.from({ length: dice }, (_, index) => (
-          <HiddenDie key={index} className="size-6 text-xs" />
-        ))}
-      </span>
-    );
-  }
-  if (ownDice.status === "ready") {
-    return (
-      <span className="flex gap-1.5">
-        {ownDice.faces.map((face: Face, index) => (
-          <span
-            key={index}
-            role="img"
-            aria-label={tableCopy.faceWords[face - 1]}
-            className={cn(
-              "rounded-[24%] transition-transform",
-              matching?.[index] && "-translate-y-1 ring-3 ring-seat-green"
-            )}
-          >
-            <DieFace face={face} className={tight ? "size-8" : "size-9"} />
-          </span>
-        ))}
-      </span>
-    );
-  }
-  if (ownDice.status === "locked") {
-    return (
-      <ActionButton
-        tone="yellow"
-        size="small"
-        icon="lock"
-        title={tableCopy.diceLocked}
-        working={ownDice.unlocking}
-        workingLabel={tableCopy.unlockingDice}
-        onClick={ownDice.unlock}
-      >
-        {tableCopy.showMyDice}
-      </ActionButton>
-    );
-  }
-  if (ownDice.status === "failed") {
-    return (
-      <ActionButton
-        tone="quiet"
-        size="small"
-        icon="target"
-        title={tableCopy.diceProblem}
-        onClick={ownDice.retry}
-      >
-        {tableCopy.tryAgain}
-      </ActionButton>
-    );
-  }
-  return (
-    <span role="status" className="flex gap-1.5">
-      <span className="sr-only">{tableCopy.rolling}</span>
-      {Array.from({ length: dice }, (_, index) => (
-        <span
-          key={index}
-          aria-hidden
-          className="size-9 animate-pulse rounded-lg bg-muted calm:animate-none"
-        />
-      ))}
-    </span>
   );
 }

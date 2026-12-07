@@ -1,10 +1,11 @@
 import { act, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { MyTableId } from "@/hooks/use-my-table-id";
-import { forgetGoneSeats, markLeftTable, markSeatGone } from "@/hooks/use-left-tables";
+import { forgetGoneSeats, markLeftTable, markSeatGone } from "@/lib/left-tables";
 import { arriveAtTable, headToTable } from "@/hooks/use-go-to-table";
 import { accountCopy } from "../copy";
 import { WelcomeGate } from "./welcome-gate";
+import { actionCopy } from "@/lib/copy";
 
 vi.mock("@/config/env", () => ({
   publicEnv: { privyAppId: "test-app", sepoliaRpcUrl: "http://127.0.0.1:8545" },
@@ -142,7 +143,7 @@ describe("WelcomeGate", () => {
     player = { status: "failed", refresh };
     show();
     expect(screen.queryByText("the page")).not.toBeInTheDocument();
-    screen.getByRole("button", { name: accountCopy.tryAgain }).click();
+    screen.getByRole("button", { name: actionCopy.tryAgain }).click();
     expect(refresh).toHaveBeenCalledOnce();
   });
 
@@ -162,7 +163,7 @@ describe("WelcomeGate", () => {
     closeSession.mockRejectedValueOnce(new Error("offline"));
     player = { status: "signed-out" };
     show();
-    const retry = await screen.findByRole("button", { name: accountCopy.tryAgain });
+    const retry = await screen.findByRole("button", { name: actionCopy.tryAgain });
     expect(replace).not.toHaveBeenCalled();
     retry.click();
     await waitFor(() => expect(replace).toHaveBeenCalledWith("/sign-in?next=%2Fplay"));

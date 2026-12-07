@@ -4,15 +4,13 @@ const RING_START_HUE = 130;
 const RADIUS = 46;
 const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
 
-export function TurnRing({
-  active,
-  fraction,
-  children,
-}: {
+interface TurnRingProps {
   active: boolean;
   fraction: number;
   children: ReactNode;
-}) {
+}
+
+export function TurnRing({ active, fraction, children }: TurnRingProps) {
   const left = Math.min(Math.max(fraction, 0), 1);
   const hue = Math.round(RING_START_HUE * left);
   return (

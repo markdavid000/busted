@@ -11,8 +11,13 @@ import { formatChips } from "@/lib/chips";
 import { chipsCopy } from "../copy";
 import type { useChipsPanel } from "../hooks/use-chips-panel";
 import { CashOutDialog } from "./cash-out-dialog";
+import { ErrorState } from "@/components/shared/error-state";
 
-export function ChipsPanel({ panel }: { panel: ReturnType<typeof useChipsPanel> }) {
+interface ChipsPanelProps {
+  panel: ReturnType<typeof useChipsPanel>;
+}
+
+export function ChipsPanel({ panel }: ChipsPanelProps) {
   const { balance, claim, cashOut } = panel;
 
   return (
@@ -45,12 +50,7 @@ export function ChipsPanel({ panel }: { panel: ReturnType<typeof useChipsPanel> 
                 ) : null}
               </span>
             ) : balance.status === "failed" ? (
-              <p className="flex items-center gap-3 text-base">
-                {chipsCopy.balanceProblem}
-                <ActionButton tone="quiet" size="small" icon="target" onClick={balance.retry}>
-                  {chipsCopy.tryAgain}
-                </ActionButton>
-              </p>
+              <ErrorState message={chipsCopy.balanceProblem} onRetry={balance.retry} />
             ) : (
               <span
                 role="status"
@@ -87,12 +87,11 @@ export function ChipsPanel({ panel }: { panel: ReturnType<typeof useChipsPanel> 
         ) : null}
         <Appear show={panel.pendingRetry !== null}>
           {panel.pendingRetry ? (
-            <div className="flex flex-wrap items-center gap-3">
-              <p className="text-sm text-muted-foreground">{chipsCopy.pendingProblem}</p>
-              <ActionButton tone="quiet" size="small" icon="target" onClick={panel.pendingRetry}>
-                {chipsCopy.tryAgain}
-              </ActionButton>
-            </div>
+            <ErrorState
+              className="text-sm text-muted-foreground"
+              message={chipsCopy.pendingProblem}
+              onRetry={panel.pendingRetry}
+            />
           ) : null}
         </Appear>
         <Appear show={panel.resume !== null}>
@@ -118,9 +117,7 @@ export function ChipsPanel({ panel }: { panel: ReturnType<typeof useChipsPanel> 
               icon="cowrie"
               sound="cowries"
               working={claim.working}
-              workingLabel={
-                claim.confirmInWallet ? chipsCopy.confirmInWallet : chipsCopy.claimWorking
-              }
+              workingLabel={claim.label}
               onClick={claim.claim}
             >
               {chipsCopy.claim}
@@ -132,12 +129,11 @@ export function ChipsPanel({ panel }: { panel: ReturnType<typeof useChipsPanel> 
               icon={<Cowrie size={30} />}
             />
           ) : claim.status === "failed" ? (
-            <span className="flex flex-wrap items-center gap-3">
-              <span className="text-sm text-muted-foreground">{chipsCopy.claimProblem}</span>
-              <ActionButton tone="quiet" size="small" icon="target" onClick={claim.retry}>
-                {chipsCopy.tryAgain}
-              </ActionButton>
-            </span>
+            <ErrorState
+              className="text-sm text-muted-foreground"
+              message={chipsCopy.claimProblem}
+              onRetry={claim.retry}
+            />
           ) : (
             <span
               aria-hidden

@@ -28,9 +28,9 @@ describe("revealNotice", () => {
   });
 
   it("matches the player whatever the letter case", () => {
-    expect(revealNotice({ bidder: ME.toUpperCase(), caller: ADA }, ME, nameOf)).toBe(
-      tableCopy.calledYourBluff("Ada")
-    );
+    expect(
+      revealNotice({ bidder: ME.toUpperCase().replace("0X", "0x"), caller: ADA }, ME, nameOf)
+    ).toBe(tableCopy.calledYourBluff("Ada"));
   });
 
   it("just says the dice are being revealed when it can't tell who called", () => {

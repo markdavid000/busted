@@ -6,6 +6,7 @@ import type { GameIconName } from "@/components/shared/game-icon";
 import { PatternFrame } from "@/components/shared/pattern-band";
 import { accountCopy } from "../copy";
 import { type SignInMethod, useSignIn } from "../hooks/use-sign-in";
+import { routes } from "@/config/routes";
 
 const METHODS: {
   method: SignInMethod;
@@ -17,7 +18,11 @@ const METHODS: {
   { method: "email", label: accountCopy.email, tone: "blue", icon: "chat-bubble" },
 ];
 
-export function SignInPanel({ next }: { next: string | undefined }) {
+interface SignInPanelProps {
+  next: string | undefined;
+}
+
+export function SignInPanel({ next }: SignInPanelProps) {
   const { ready, state, signIn } = useSignIn(next);
   const busy = !ready || state.kind === "working";
 
@@ -54,7 +59,7 @@ export function SignInPanel({ next }: { next: string | undefined }) {
           </button>
         </div>
         <Link
-          href="/privacy"
+          href={routes.privacy}
           className="self-center rounded-md px-2 py-1 text-sm font-bold text-muted-foreground underline underline-offset-4 hover:text-foreground focus-visible:ring-4 focus-visible:ring-ring/60 focus-visible:outline-none"
         >
           {accountCopy.privacy}

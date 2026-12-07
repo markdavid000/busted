@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { seatLayout } from "./seat-layout";
+import { bottomSeat, opponentSeats, seatLayout } from "./seat-layout";
 
 describe("seatLayout", () => {
   it("always puts you at the bottom", () => {
@@ -26,5 +26,20 @@ describe("seatLayout", () => {
 
   it("keeps each seat's colour whichever seat is yours", () => {
     expect(seatLayout(4, 3).map((seat) => seat.color)).toEqual(["red", "green", "yellow", "blue"]);
+  });
+});
+
+describe("opponentSeats", () => {
+  it("lists the other seats from left, across the top, to right", () => {
+    expect(opponentSeats(seatLayout(4, 2))).toEqual([3, 0, 1]);
+    expect(opponentSeats(seatLayout(3, 0))).toEqual([1, 2]);
+    expect(opponentSeats(seatLayout(2, 1))).toEqual([0]);
+  });
+});
+
+describe("bottomSeat", () => {
+  it("finds the seat at the bottom, which is yours", () => {
+    expect(bottomSeat(seatLayout(4, 2))).toBe(2);
+    expect(bottomSeat(seatLayout(2, 0))).toBe(0);
   });
 });

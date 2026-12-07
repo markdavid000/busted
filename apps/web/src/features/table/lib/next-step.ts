@@ -1,7 +1,5 @@
 import { tableCopy } from "../copy";
-import { type Table, notReady } from "@busted/game";
-
-const MIN_PLAYERS = 2;
+import { MIN_PLAYERS, type Table, notReady, sameAddress } from "@busted/game";
 
 export type Role = "host" | "guest" | "visitor";
 
@@ -25,7 +23,7 @@ export function nextStep(
   const waiting = notReady(table);
   if (waiting.length > 0) {
     const names = waiting.map((seat) =>
-      seat.player.toLowerCase() === me?.toLowerCase() ? tableCopy.youInLine : nameOf(seat.player)
+      sameAddress(seat.player, me) ? tableCopy.youInLine : nameOf(seat.player)
     );
     return tableCopy.waitingOn(joinNames(names));
   }

@@ -1,25 +1,21 @@
 "use client";
 
 import { bluffInvitesAbi } from "@busted/contracts";
-import { usePrivy } from "@privy-io/react-auth";
-import { useDecryptPublicValues, useEncrypt } from "@zama-fhe/react-sdk";
-import { type Address, isAddressEqual, parseEventLogs, zeroHash } from "viem";
+import { useEncrypt } from "@zama-fhe/react-sdk";
+import { isAddressEqual, parseEventLogs, zeroHash } from "viem";
 import { usePublicClient } from "wagmi";
 import { contracts, gameChain } from "@/config/chain";
 import { InviteNotWorkingError, MoveNotReadyError } from "@/lib/errors";
-import { keepTrying } from "@/lib/keep-trying";
+import { usePublicReveal } from "./use-public-reveal";
 import { type MoveStep, useSendMove } from "./use-send-move";
-
-const REVEAL_DEADLINE_MS = 30_000;
-const REVEAL_RETRY_MS = 3_000;
+import { useMyAddress } from "./use-my-address";
 
 export function useProveInvite() {
-  const { user } = usePrivy();
-  const account = user?.wallet?.address as Address | undefined;
+  const account = useMyAddress();
   const publicClient = usePublicClient({ chainId: gameChain.id });
   const sendMove = useSendMove();
   const { mutateAsync: encrypt } = useEncrypt();
-  const { mutateAsync: decryptPublic } = useDecryptPublicValues();
+  const reveal = usePublicReveal();
 
   return async function proveInvite(
     id: bigint,
@@ -62,10 +58,7 @@ export function useProveInvite() {
       });
     }
 
-    const answer = await keepTrying(() => decryptPublic([attempt]), {
-      forMs: REVEAL_DEADLINE_MS,
-      everyMs: REVEAL_RETRY_MS,
-    });
+    const answer = await reveal([attempt]);
     const confirmed = await sendMove(
       {
         ...read,

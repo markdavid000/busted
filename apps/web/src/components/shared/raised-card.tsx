@@ -7,7 +7,12 @@ import type { ReactNode } from "react";
 
 const MAX_TILT_DEGREES = 6;
 
-export function RaisedCard({ children, className }: { children: ReactNode; className?: string }) {
+interface RaisedCardProps {
+  children: ReactNode;
+  className?: string;
+}
+
+export function RaisedCard({ children, className }: RaisedCardProps) {
   const calm = useCalmMotion();
   const pointerX = useMotionValue(0.5);
   const pointerY = useMotionValue(0.5);

@@ -2,9 +2,9 @@ import { act, renderHook } from "@testing-library/react";
 import { ContractFunctionExecutionError, UserRejectedRequestError, encodeErrorResult } from "viem";
 import { bluffAbi } from "@busted/contracts";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { errorCopy } from "@/lib/copy";
+import { actionCopy, errorCopy } from "@/lib/copy";
 import { type Notice, onNotice } from "@/lib/notify";
-import { BUSY_AFTER_MS, MIN_SHOWN_MS, SHOW_AFTER_MS, useAction } from "./use-action";
+import { BUSY_AFTER_MS, MIN_SHOWN_MS, SHOW_AFTER_MS, useAction, workingLabel } from "./use-action";
 
 let notices: (Notice | { dismissed: string })[] = [];
 let stop: () => void;
@@ -34,7 +34,35 @@ function deferred() {
   return { promise, resolve, reject };
 }
 
+describe("workingLabel", () => {
+  it("asks the player to confirm in their wallet, or names the work", () => {
+    expect(workingLabel(true, "Placing your bid…")).toBe(actionCopy.confirmInWallet);
+    expect(workingLabel(false, "Placing your bid…")).toBe("Placing your bid…");
+  });
+});
+
 describe("useAction", () => {
+  it("labels the work, and asks for the wallet only while it waits for it", async () => {
+    const wallet = deferred();
+    const { result } = renderHook(() =>
+      useAction({
+        id: "bid",
+        working: "Placing your bid…",
+        quiet: true,
+        run: async (report) => {
+          report("confirming");
+          await wallet.promise;
+          report("sending");
+        },
+      })
+    );
+    expect(result.current.label).toBe("Placing your bid…");
+    act(() => result.current.start());
+    await vi.waitFor(() => expect(result.current.label).toBe(actionCopy.confirmInWallet));
+    await act(async () => wallet.resolve());
+    expect(result.current.label).toBe("Placing your bid…");
+  });
+
   it("is working the instant it starts, before any message", () => {
     const move = deferred();
     const { result } = renderHook(() =>
@@ -184,7 +212,7 @@ describe("useAction", () => {
     expect(result.current.status).toEqual({ kind: "failed", reason: errorCopy.generic });
     const failure = notices.at(-1) as Notice;
     expect(failure.kind).toBe("error");
-    expect(failure.action?.label).toBe(errorCopy.tryAgain);
+    expect(failure.action?.label).toBe(actionCopy.tryAgain);
     await act(async () => failure.action?.onPress());
     await act(async () => vi.advanceTimersByTime(MIN_SHOWN_MS));
     expect(run).toHaveBeenCalledTimes(2);

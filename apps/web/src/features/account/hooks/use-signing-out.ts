@@ -1,33 +1,20 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useStore } from "@/hooks/use-store";
+import { createStore } from "@/lib/create-store";
 
-let signingOut = false;
-const listeners = new Set<() => void>();
-
-function subscribe(listener: () => void) {
-  listeners.add(listener);
-  return () => listeners.delete(listener);
-}
-
-function setSigningOut(value: boolean) {
-  if (signingOut === value) return;
-  signingOut = value;
-  listeners.forEach((listener) => listener());
-}
+const signingOut = createStore(false);
 
 export function startSigningOut() {
-  setSigningOut(true);
+  signingOut.set(true);
 }
 
 export function stopSigningOut() {
-  setSigningOut(false);
+  signingOut.set(false);
 }
 
-export function isSigningOut(): boolean {
-  return signingOut;
-}
+export const isSigningOut = signingOut.get;
 
 export function useSigningOut(): boolean {
-  return useSyncExternalStore(subscribe, isSigningOut, () => false);
+  return useStore(signingOut, false);
 }

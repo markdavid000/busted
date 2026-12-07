@@ -2,11 +2,11 @@
 
 import { bluffAbi } from "@busted/contracts";
 import { toTable } from "@busted/game";
-import { usePrivy } from "@privy-io/react-auth";
 import { useQuery } from "@tanstack/react-query";
 import { getAbiItem } from "viem";
 import { contracts, gameClient, historyClient } from "@/config/chain";
 import { type LiveGame, liveGames } from "../lib/live-games";
+import { useMyAddress } from "@/hooks/use-my-address";
 
 const LOOK_BACK_BLOCKS = 600n;
 const WATCHING_REFRESH_MS = 10_000;
@@ -49,7 +49,7 @@ async function readGamesInPlay() {
 }
 
 export function useGamesInPlay(watching: boolean): { games: GamesInPlay; refresh: () => void } {
-  const { user } = usePrivy();
+  const me = useMyAddress();
   const read = useQuery({
     queryKey: ["lobby", "games-in-play"],
     refetchInterval: watching ? WATCHING_REFRESH_MS : COUNT_REFRESH_MS,
@@ -59,7 +59,7 @@ export function useGamesInPlay(watching: boolean): { games: GamesInPlay; refresh
 
   if (read.data) {
     return {
-      games: { status: "ready", games: liveGames(read.data, user?.wallet?.address) },
+      games: { status: "ready", games: liveGames(read.data, me) },
       refresh,
     };
   }

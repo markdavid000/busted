@@ -9,7 +9,7 @@ import { NO_GAME } from "@busted/game/testing";
 import type { GameEnding } from "../lib/game-end";
 import type { HistoryRound } from "../lib/round-history";
 import type { Table } from "@busted/game";
-import type { PlacedBid, RoundResult } from "./use-table-events";
+import type { PlacedBid, RoundResult } from "../lib/table-events";
 import { useGame } from "./use-game";
 
 vi.mock("@/config/env", () => ({
@@ -56,7 +56,6 @@ vi.mock("./use-table", () => ({
     tableAsked.push(options);
     return tableRead;
   },
-  isNotTableRead: () => true,
 }));
 vi.mock("./use-table-events", () => ({
   useTableEvents: ({
@@ -81,7 +80,7 @@ vi.mock("./use-game-end", () => ({ useGameEnd: () => end }));
 let historyRounds: HistoryRound[] = [];
 const historyAsked: { table: Table | null; enabled: boolean }[] = [];
 vi.mock("./use-round-history", () => ({
-  useGameHistory: (table: Table | null, enabled: boolean) => {
+  useTableRoundHistory: (table: Table | null, enabled: boolean) => {
     historyAsked.push({ table, enabled });
     return { status: "ready", rounds: historyRounds };
   },

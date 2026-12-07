@@ -15,6 +15,16 @@ import { chipsCopy } from "../copy";
 import type { CashOutAmount } from "../hooks/use-cash-out";
 import { useCashOutForm } from "../hooks/use-cash-out-form";
 import { holdOpenWhile } from "@/lib/hold-open";
+import { workingLabel } from "@/hooks/use-action";
+
+interface CashOutDialogProps {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  balance: bigint;
+  working: boolean;
+  confirmInWallet: boolean;
+  cashOut: (amount: CashOutAmount) => void;
+}
 
 export function CashOutDialog({
   open,
@@ -23,23 +33,16 @@ export function CashOutDialog({
   working,
   confirmInWallet,
   cashOut,
-}: {
-  open: boolean;
-  onOpenChange: (open: boolean) => void;
-  balance: bigint;
-  working: boolean;
-  confirmInWallet: boolean;
-  cashOut: (amount: CashOutAmount) => void;
-}) {
+}: CashOutDialogProps) {
   const form = useCashOutForm(balance);
   const inputId = useId();
   const helpId = useId();
-  const workingLabel = confirmInWallet ? chipsCopy.confirmInWallet : chipsCopy.cashOutWorking;
+  const label = workingLabel(confirmInWallet, chipsCopy.cashOutWorking);
 
   return (
     <Dialog
       open={open}
-      onOpenChange={holdOpenWhile(working, workingLabel, (next) => {
+      onOpenChange={holdOpenWhile(working, label, (next) => {
         if (!next) form.reset();
         onOpenChange(next);
       })}
@@ -83,7 +86,7 @@ export function CashOutDialog({
                 icon="dollar"
                 sound="cowries"
                 working={working}
-                workingLabel={workingLabel}
+                workingLabel={label}
               >
                 {chipsCopy.cashOutSome}
               </ActionButton>

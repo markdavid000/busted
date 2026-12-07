@@ -15,8 +15,6 @@
     "deploy:sepolia": "hardhat deploy --network sepolia",
     "coverage:check": "node scripts/check-coverage.mjs",
     "deploy:local": "hardhat deploy --network localhost",
-    "deploy-invites:sepolia": "hardhat deploy-invites --network sepolia",
-    "link-invites:sepolia": "hardhat link-invites --network sepolia",
     "upgrade:sepolia": "hardhat upgrade --network sepolia",
     "slither": "./scripts/slither.sh",
     "validate-layout:sepolia": "hardhat validate-layout --network sepolia"
@@ -29,7 +27,6 @@
     "encrypted-types": "0.0.4"
   },
   "devDependencies": {
-    "@eslint/js": "9.39.5",
     "@fhevm/hardhat-plugin": "0.4.2",
     "@fhevm/mock-utils": "0.4.2",
     "@nomicfoundation/hardhat-chai-matchers": "2.1.2",
@@ -46,9 +43,7 @@
     "chai": "4.5.0",
     "cross-env": "10.1.0",
     "eslint": "9.39.5",
-    "eslint-config-prettier": "10.1.8",
     "ethers": "6.17.0",
-    "globals": "17.14.0",
     "hardhat": "2.29.1",
     "hardhat-gas-reporter": "2.3.0",
     "rimraf": "6.1.4",
@@ -56,8 +51,7 @@
     "solidity-coverage": "0.8.17",
     "ts-node": "10.9.2",
     "typechain": "8.3.2",
-    "typescript": "5.9.3",
-    "typescript-eslint": "8.74.0"
+    "typescript": "5.9.3"
   },
   "exports": {
     ".": "./exports/index.ts"

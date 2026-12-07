@@ -1,17 +1,19 @@
 "use client";
 
 import { bluffAbi } from "@busted/contracts";
-import { usePrivy } from "@privy-io/react-auth";
 import { usePathname } from "next/navigation";
 import { type Query, useQueryClient } from "@tanstack/react-query";
-import { type Address, isAddressEqual } from "viem";
+import { sameAddress } from "@busted/game";
+import type { Address } from "viem";
 import { useReadContract } from "wagmi";
 import { contracts } from "@/config/chain";
+import { CONTRACT_READS, contractReadOf } from "@/lib/contract-reads";
+import { markSeatGone } from "@/lib/left-tables";
 import { ACCOUNT_READ } from "@/lib/query-client";
-import { markSeatGone } from "./use-left-tables";
+import { useMyAddress } from "./use-my-address";
+import { routes } from "@/config/routes";
 
 const REFRESH_MS = 30_000;
-const TABLE_PAGE = "/table/";
 
 export type MyTableId =
   | { status: "loading" }
@@ -19,9 +21,8 @@ export type MyTableId =
   | { status: "ready"; id: bigint | null };
 
 export function useMyTableId(): MyTableId {
-  const { user } = usePrivy();
-  const account = user?.wallet?.address as Address | undefined;
-  const onTablePage = (usePathname() ?? "").startsWith(TABLE_PAGE);
+  const account = useMyAddress();
+  const onTablePage = (usePathname() ?? "").startsWith(`${routes.table}/`);
   const read = useReadContract({
     address: contracts.bluff,
     abi: bluffAbi,
@@ -41,28 +42,25 @@ export function useMyTableId(): MyTableId {
 
 function isSeatOf(account: Address, tableId: bigint) {
   return (query: Query) => {
-    const request = query.queryKey[1];
-    if (typeof request !== "object" || request === null) return false;
-    if (!("functionName" in request) || request.functionName !== "tableOf") return false;
-    if (!("args" in request) || !Array.isArray(request.args)) return false;
-    const [player] = request.args as unknown[];
+    const read = contractReadOf(query.queryKey);
+    const [player] = read?.args ?? [];
     return (
+      read?.functionName === "tableOf" &&
       typeof player === "string" &&
-      isAddressEqual(player as Address, account) &&
+      sameAddress(player, account) &&
       query.state.data === tableId
     );
   };
 }
 
 export function useForgetMyTable() {
-  const { user } = usePrivy();
-  const account = user?.wallet?.address as Address | undefined;
+  const account = useMyAddress();
   const queryClient = useQueryClient();
   return (tableId: bigint) => {
     markSeatGone(tableId);
     if (!account) return;
     queryClient.setQueriesData(
-      { queryKey: ["readContract"], predicate: isSeatOf(account, tableId) },
+      { queryKey: CONTRACT_READS, predicate: isSeatOf(account, tableId) },
       0n
     );
   };

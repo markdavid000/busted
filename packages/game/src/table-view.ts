@@ -1,6 +1,8 @@
 import type { bluffAbi } from "@busted/contracts";
 import type { Address, ContractFunctionReturnType } from "viem";
+import { sameAddress } from "./address";
 import { type Bid, isValidFace } from "./bid-rules";
+import { MAX_PLAYERS, MIN_PLAYERS } from "./limits";
 
 type TableRead = ContractFunctionReturnType<typeof bluffAbi, "view", "getTable">;
 
@@ -54,7 +56,7 @@ export interface Table {
 export type TableSize = 2 | 3 | 4;
 
 function isTableSize(value: number): value is TableSize {
-  return value === 2 || value === 3 || value === 4;
+  return Number.isInteger(value) && value >= MIN_PLAYERS && value <= MAX_PLAYERS;
 }
 
 function bidOf(view: TableView): TableBid | null {
@@ -93,7 +95,7 @@ export function toTable(view: TableView, seats: readonly SeatView[]): Table {
     seats: seats.map((seat) => ({
       player: seat.player,
       ready: seat.ready,
-      isHost: seat.player.toLowerCase() === view.host.toLowerCase(),
+      isHost: sameAddress(seat.player, view.host),
       isActive: seat.isActive,
       dice: seat.dice,
       missedTurns: seat.missedTurns,

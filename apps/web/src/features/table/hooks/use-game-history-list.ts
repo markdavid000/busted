@@ -1,7 +1,6 @@
 "use client";
 
 import { bluffAbi } from "@busted/contracts";
-import { usePrivy } from "@privy-io/react-auth";
 import { skipToken, useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { hashFn } from "wagmi/query";
@@ -10,6 +9,7 @@ import { bluffDeployBlock, contracts, gameClient, logsClient } from "@/config/ch
 import { ACCOUNT_READ } from "@/lib/query-client";
 import { usePlayerProfiles } from "@/hooks/use-player-profiles";
 import { tableCopy } from "../copy";
+import { gameHistoryPlayer, tableKeys } from "../queries";
 import { type GameEnding, toGameEnding } from "../lib/game-end";
 import {
   type FoundGame,
@@ -20,6 +20,7 @@ import {
 } from "../lib/game-log";
 import { type GameLogMemory, rememberGames, rememberedGames } from "../lib/remembered-games";
 import { toTable } from "@busted/game";
+import { useMyAddress } from "@/hooks/use-my-address";
 
 const PAGE = 20;
 const SPAN = 50_000n;
@@ -145,21 +146,20 @@ export type GameHistoryList =
     };
 
 export function useGameHistoryList(): GameHistoryList {
-  const { user } = usePrivy();
-  const me = user?.wallet?.address as Address | undefined;
+  const me = useMyAddress();
   const [shown, setShown] = useState(PAGE);
   const log = useQuery({
     ...ACCOUNT_READ,
-    queryKey: ["game-log", me],
+    queryKey: tableKeys.gameLog(me),
     queryFn: me ? () => searchLog(me) : skipToken,
   });
   const memory = log.data;
   const games = useQuery({
-    queryKey: ["game-history", me, memory, shown],
+    queryKey: tableKeys.gameHistory(me, memory, shown),
     queryKeyHashFn: hashFn,
     queryFn: me && memory ? () => readGames(me, memory, shown) : skipToken,
     placeholderData: (previous, previousQuery) =>
-      previousQuery?.queryKey[1] === me ? previous : undefined,
+      previousQuery && gameHistoryPlayer(previousQuery.queryKey) === me ? previous : undefined,
   });
   const players = [
     ...new Set((games.data ?? []).flatMap((game) => game.table.seats.map((seat) => seat.player))),

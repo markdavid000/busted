@@ -1,15 +1,13 @@
 import { ActionButton } from "@/components/shared/action-button";
 import { tableCopy } from "../copy";
 
-export function InviteSeat({
-  onInvite,
-  waiting,
-  compact = false,
-}: {
+interface InviteSeatProps {
   onInvite: () => void;
   waiting: boolean;
   compact?: boolean;
-}) {
+}
+
+export function InviteSeat({ onInvite, waiting, compact = false }: InviteSeatProps) {
   if (compact) {
     return (
       <span className="flex flex-col items-center gap-1.5">

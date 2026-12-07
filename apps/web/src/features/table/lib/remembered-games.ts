@@ -1,3 +1,4 @@
+import { browserStorage, readJson, writeJson } from "@/lib/browser-storage";
 import type { FoundGame } from "./game-log";
 
 export interface GameLogMemory {
@@ -24,19 +25,21 @@ function gamesFrom(value: unknown): FoundGame[] | null {
   return games;
 }
 
+function memoryFrom(saved: unknown): GameLogMemory | null {
+  if (typeof saved !== "object" || saved === null) return null;
+  if (!("searchedTo" in saved && "joins" in saved && "lefts" in saved)) return null;
+  const joined = gamesFrom(saved.joins);
+  const left = gamesFrom(saved.lefts);
+  if (!isDigits(saved.searchedTo) || joined === null || left === null) return null;
+  return { searchedTo: BigInt(saved.searchedTo), joins: joined, lefts: left };
+}
+
 export function rememberedGames(account: string): GameLogMemory | null {
-  try {
-    const saved: unknown = JSON.parse(window.localStorage.getItem(keyFor(account)) ?? "null");
-    if (typeof saved !== "object" || saved === null) return null;
-    const { searchedTo, joins, lefts } = saved as Record<string, unknown>;
-    const joined = gamesFrom(joins);
-    const left = gamesFrom(lefts);
-    if (!isDigits(searchedTo) || joined === null || left === null) return null;
-    return { searchedTo: BigInt(searchedTo), joins: joined, lefts: left };
-  } catch (error) {
-    console.warn("Saved games could not be read, so they'll be found again.", error);
-    return null;
-  }
+  return readJson(browserStorage("local"), keyFor(account), {
+    parse: memoryFrom,
+    fallback: null,
+    problem: "Saved games could not be read, so they'll be found again.",
+  });
 }
 
 function plain(games: readonly FoundGame[]): string[][] {
@@ -44,16 +47,14 @@ function plain(games: readonly FoundGame[]): string[][] {
 }
 
 export function rememberGames(account: string, memory: GameLogMemory) {
-  try {
-    window.localStorage.setItem(
-      keyFor(account),
-      JSON.stringify({
-        searchedTo: memory.searchedTo.toString(),
-        joins: plain(memory.joins),
-        lefts: plain(memory.lefts),
-      })
-    );
-  } catch (error) {
-    console.warn("Your games could not be saved for next time.", error);
-  }
+  writeJson(
+    browserStorage("local"),
+    keyFor(account),
+    {
+      searchedTo: memory.searchedTo.toString(),
+      joins: plain(memory.joins),
+      lefts: plain(memory.lefts),
+    },
+    "Your games could not be saved for next time."
+  );
 }

@@ -5,7 +5,11 @@ import { TumblingDie } from "@/components/shared/tumbling-die";
 import { accountCopy } from "../copy";
 import { SignInPanel } from "./sign-in-panel";
 
-export function SignInScene({ next }: { next: string | undefined }) {
+interface SignInSceneProps {
+  next: string | undefined;
+}
+
+export function SignInScene({ next }: SignInSceneProps) {
   return (
     <div className="relative isolate flex min-h-0 w-full flex-1 items-center justify-center overflow-hidden px-4 py-6">
       <div aria-hidden className="absolute inset-0 -z-20 glow-backdrop" />

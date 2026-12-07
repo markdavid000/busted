@@ -1,7 +1,5 @@
-export interface HistoryEvent {
-  eventName: string;
-  args: unknown;
-}
+import { sameAddress } from "@busted/game";
+import type { BluffEvent } from "./table-events";
 
 export interface HistoryBid {
   player: string;
@@ -18,53 +16,32 @@ export interface HistoryRound {
   end: RoundEnd | null;
 }
 
-function field(args: unknown, name: string): unknown {
-  return typeof args === "object" && args !== null && name in args
-    ? (args as Record<string, unknown>)[name]
-    : undefined;
-}
-
-function count(args: unknown, name: string): number | undefined {
-  const value = field(args, name);
-  return typeof value === "number" ? value : undefined;
-}
-
-function text(args: unknown, name: string): string | undefined {
-  const value = field(args, name);
-  return typeof value === "string" ? value : undefined;
-}
-
-export function roundHistory(events: readonly HistoryEvent[]): HistoryRound[] {
+export function roundHistory(events: readonly BluffEvent[]): HistoryRound[] {
   let rounds: HistoryRound[] = [];
-  for (const { eventName, args } of events) {
-    if (eventName === "GameStarted") {
+  for (const event of events) {
+    if (event.eventName === "GameStarted") {
       rounds = [];
       continue;
     }
     const current = rounds.at(-1);
-    if (eventName === "RoundStarted") {
-      const round = count(args, "round");
+    if (event.eventName === "RoundStarted") {
+      const { round } = event.args;
       if (round !== undefined) rounds.push({ round, bids: [], end: null });
       continue;
     }
     if (!current || current.end) continue;
-    if (eventName === "BidPlaced") {
-      const round = count(args, "round");
-      const player = text(args, "player");
-      const quantity = count(args, "quantity");
-      const face = count(args, "face");
+    if (event.eventName === "BidPlaced") {
+      const { round, player, quantity, face } = event.args;
       if (round === current.round && player && quantity !== undefined && face !== undefined) {
         current.bids.push({ player, quantity, face });
       }
-    } else if (eventName === "RoundSettled") {
-      const quantity = count(args, "quantity");
-      const matched = count(args, "count");
-      const loser = text(args, "loser");
-      if (quantity !== undefined && matched !== undefined && loser) {
-        current.end = { kind: "called", holds: matched >= quantity, loser };
+    } else if (event.eventName === "RoundSettled") {
+      const { quantity, count, loser } = event.args;
+      if (quantity !== undefined && count !== undefined && loser) {
+        current.end = { kind: "called", holds: count >= quantity, loser };
       }
-    } else if (eventName === "TurnTimedOut") {
-      const player = text(args, "player");
+    } else if (event.eventName === "TurnTimedOut") {
+      const { player } = event.args;
       if (player) current.end = { kind: "timeout", player };
     }
   }
@@ -72,11 +49,7 @@ export function roundHistory(events: readonly HistoryEvent[]): HistoryRound[] {
 }
 
 function sameBid(a: HistoryBid, b: HistoryBid): boolean {
-  return (
-    a.player.toLowerCase() === b.player.toLowerCase() &&
-    a.quantity === b.quantity &&
-    a.face === b.face
-  );
+  return sameAddress(a.player, b.player) && a.quantity === b.quantity && a.face === b.face;
 }
 
 export function withCurrentBid(

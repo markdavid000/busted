@@ -1,9 +1,9 @@
 "use client";
 
 import { bluffAbi } from "@busted/contracts";
-import { usePrivy } from "@privy-io/react-auth";
 import { usePublicClient, useReadContract } from "wagmi";
 import { contracts, gameChain } from "@/config/chain";
+import { useMyAddress } from "@/hooks/use-my-address";
 import { useNow } from "@/hooks/use-now";
 import { MoveNotReadyError } from "@/lib/errors";
 import { type LobbyTable, joinable, othersTables, peopleTables, toLobbyTable } from "../lib/tables";
@@ -27,14 +27,14 @@ function stillOpen(listed: Parameters<typeof toLobbyTable>[0][], now: number): L
 }
 
 export function useOpenTables(): OpenTables {
-  const { user } = usePrivy();
+  const me = useMyAddress();
   const listed = useReadContract({ ...OPEN_TABLES, query: { refetchInterval: REFRESH_MS } });
   const now = useNow(REFRESH_MS);
 
   if (listed.data) {
     return {
       status: "ready",
-      tables: othersTables(stillOpen([...listed.data], now), user?.wallet?.address),
+      tables: othersTables(stillOpen([...listed.data], now), me),
     };
   }
   if (listed.isError) return { status: "failed", retry: () => void listed.refetch() };

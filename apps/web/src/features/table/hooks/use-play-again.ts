@@ -1,19 +1,17 @@
 "use client";
 
 import { bluffAbi } from "@busted/contracts";
-import { useQueryClient } from "@tanstack/react-query";
-import { invalidateBalanceQueries } from "@zama-fhe/sdk/query";
 import { useState } from "react";
 import { type Address, isAddressEqual } from "viem";
 import { useReadContracts } from "wagmi";
 import { contracts } from "@/config/chain";
-import { useAction } from "@/hooks/use-action";
+import { anyConfirming, anyWorking, useAction } from "@/hooks/use-action";
 import { useChipBalance } from "@/hooks/use-chip-balance";
 import { callComputer } from "@/hooks/use-computer-call";
-import { useGoToTable } from "@/hooks/use-go-to-table";
+import { useGoToNewSeat } from "@/hooks/use-go-to-table";
 import { useNow } from "@/hooks/use-now";
 import { useTakeSeat } from "@/hooks/use-take-seat";
-import { type KnownBalance, formatChips, whyUnaffordable } from "@/lib/chips";
+import { formatChips, toKnownBalance, whyUnaffordable } from "@/lib/chips";
 import { isComputerPlayer } from "@/lib/computer-players";
 import { notify } from "@/lib/notify";
 import { tableCopy } from "../copy";
@@ -46,8 +44,7 @@ export function usePlayAgain({
   players: readonly Player[];
   watching: boolean;
 }) {
-  const goToTable = useGoToTable();
-  const queryClient = useQueryClient();
+  const goToNewSeat = useGoToNewSeat();
   const takeSeat = useTakeSeat();
   const balance = useChipBalance({ working: tableCopy.gettingReady });
   const [since] = useState(() => Date.now());
@@ -112,11 +109,6 @@ export function usePlayAgain({
 
   const [goingTo, setGoingTo] = useState<"new" | "offer" | null>(null);
 
-  function seated(id: bigint) {
-    invalidateBalanceQueries(queryClient, contracts.chips);
-    void goToTable(id).then(() => queryClient.invalidateQueries({ queryKey: ["readContract"] }));
-  }
-
   const create = useAction({
     id: "play-again",
     working: tableCopy.playingAgain,
@@ -130,7 +122,7 @@ export function usePlayAgain({
     },
     onDone: (id) => {
       setGoingTo("new");
-      seated(id);
+      goToNewSeat(id);
     },
   });
   const join = useAction({
@@ -140,16 +132,11 @@ export function usePlayAgain({
       takeSeat({ kind: "join", tableId, buyIn }, report),
     onDone: (id) => {
       setGoingTo("offer");
-      seated(id);
+      goToNewSeat(id);
     },
   });
 
-  const known: KnownBalance =
-    balance.status === "ready"
-      ? { status: "ready", amount: balance.amount }
-      : balance.status === "loading"
-        ? { status: "loading" }
-        : { status: "unknown" };
+  const known = toKnownBalance(balance);
   function affordable(buyIn: bigint): boolean {
     const problem = whyUnaffordable(buyIn, known);
     if (problem === null) return true;
@@ -176,7 +163,7 @@ export function usePlayAgain({
     },
     playing: create.working || goingTo === "new",
     joining: join.working || goingTo === "offer",
-    busy: create.working || join.working || goingTo !== null,
-    confirm: create.confirmInWallet || join.confirmInWallet,
+    busy: anyWorking(create, join) || goingTo !== null,
+    confirm: anyConfirming(create, join),
   };
 }

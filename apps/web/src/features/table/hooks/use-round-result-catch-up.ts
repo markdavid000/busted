@@ -3,7 +3,8 @@
 import { bluffAbi } from "@busted/contracts";
 import { useQuery } from "@tanstack/react-query";
 import { contracts, gameClient } from "@/config/chain";
-import { type RoundResult, toRoundResult } from "./use-table-events";
+import { type RoundResult, toRoundResult } from "../lib/table-events";
+import { tableKeys } from "../queries";
 
 const CHECK_EVERY_MS = 5_000;
 
@@ -19,7 +20,7 @@ export function useRoundResultCatchUp({
   wanted: boolean;
 }): RoundResult | null {
   const read = useQuery({
-    queryKey: ["table", "round-result", id.toString(), round, fromBlock.toString()],
+    queryKey: tableKeys.roundResult(id, round, fromBlock),
     enabled: wanted && fromBlock > 0n,
     refetchInterval: (query) => (query.state.data ? false : CHECK_EVERY_MS),
     queryFn: async () => {

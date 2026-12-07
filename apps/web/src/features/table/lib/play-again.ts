@@ -1,4 +1,4 @@
-import type { TableStatus } from "@busted/game";
+import { type TableStatus, sameAddress } from "@busted/game";
 
 export interface NewTable {
   id: bigint;
@@ -26,10 +26,6 @@ export interface NewTableOffer {
   isPrivate: boolean;
 }
 
-function same(a: string, b: string): boolean {
-  return a.toLowerCase() === b.toLowerCase();
-}
-
 export function newTableOffer(tables: readonly NewTable[], last: LastGame): NewTableOffer | null {
   const match = tables.find(
     (table) =>
@@ -39,7 +35,7 @@ export function newTableOffer(tables: readonly NewTable[], last: LastGame): NewT
       table.buyIn === last.buyIn &&
       table.seatsTaken < table.seatCount &&
       table.createdAt > last.startedAt &&
-      last.players.some((player) => same(player, table.host))
+      last.players.some((player) => sameAddress(player, table.host))
   );
   return match
     ? { id: match.id, host: match.host, buyIn: match.buyIn, isPrivate: match.isPrivate }
