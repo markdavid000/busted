@@ -1,4 +1,11 @@
-import { type KeeperAction, type Table, facesFrom, keeperDuty, sameAddress } from "@busted/game";
+import {
+  type KeeperAction,
+  type KeeperDuty,
+  type Table,
+  facesFrom,
+  keeperDuty,
+  sameAddress,
+} from "@busted/game";
 import type { Address, Hex } from "viem";
 import { MoveRefused } from "./chain-errors";
 import type { Log } from "./log";
@@ -207,12 +214,25 @@ export function createSeatRunner({
     }
   }
 
+  function keeperStagger(current: Table, duty: KeeperDuty): number {
+    const at = now();
+    const earliest = Math.min(
+      ...current.seats.map((seat) => keeperDuty(current, at, seat.player)?.dueAt ?? duty.dueAt)
+    );
+    return duty.dueAt - earliest;
+  }
+
   async function keep(current: Table) {
     const duty = keeperDuty(current, now(), address);
     if (!duty || duty.dueAt > now()) return;
     if (duty.action === "settleReveal" || duty.action === "confirmSeats") {
       const revealed = await revealProof(duty.action);
-      if (revealed === null || !(await stillDue(duty.action))) return;
+      if (revealed === null) return;
+      await sleep(keeperStagger(current, duty));
+      if (!(await stillDue(duty.action))) {
+        log.info("already settled", { table, player: address, action: duty.action });
+        return;
+      }
       await keeperMove({
         functionName: duty.action,
         args: [tableId, revealed.clearValues, revealed.proof],
