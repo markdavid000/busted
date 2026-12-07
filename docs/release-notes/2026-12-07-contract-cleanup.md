@@ -36,7 +36,6 @@ Players notice nothing. The chips contract loses two functions nobody uses, and 
   - `Bluff`: no change.
   - `ChipFaucet`: exactly `setAvatarImage`, `reserveExistingNicknames`, `InvalidAvatarImage` and `NicknameReserved` removed.
 - **Storage layout:** `validate-layout:sepolia` reports a safe upgrade for all four deployed proxies.
-- **Sepolia:** to be recorded after the upgrade:
-  - the implementation addresses and `version()` results;
-  - a full game against the computer on the live site;
-  - a chip claim and a face change.
+- **Sepolia, upgraded on 2026-12-07 and verified on Etherscan:**
+  - `ChipFaucet` proxy `0xfdB7…A2DC` now runs implementation `0x5498634644a6dfd32Cbd210f02cD51F256033444`, and `version()` returns 1.3.0.
+  - `Bluff` proxy `0x46B6…E23e` now runs implementation `0xe403BcE4e154E903D7D7f6Cd7E8c99D24cd13237`, and `version()` returns 1.6.0.
