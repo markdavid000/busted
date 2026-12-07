@@ -24,18 +24,14 @@ const MENU =
 const ITEM =
   "cursor-pointer rounded-lg py-2.5 pr-4 pl-11 font-game text-lg tracking-wide focus:bg-accent focus:text-accent-foreground [&>span:first-child]:left-3";
 
-function ControlTile({
-  icon,
-  on,
-  label,
-  onPress,
-  ...props
-}: {
+interface ControlTileProps {
   icon: GameIconName;
   on: boolean;
   label: string;
   onPress?: () => void;
-}) {
+}
+
+function ControlTile({ icon, on, label, onPress, ...props }: ControlTileProps) {
   return (
     <ActionButton
       {...props}
@@ -74,7 +70,11 @@ function BoardChoice() {
   );
 }
 
-export function ScreenControls({ className }: { className?: string }) {
+interface ScreenControlsProps {
+  className?: string;
+}
+
+export function ScreenControls({ className }: ScreenControlsProps) {
   const controls = useScreenControls();
   return (
     <div

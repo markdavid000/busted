@@ -17,7 +17,11 @@ import { WatchGamesDialog } from "./watch-games-dialog";
 import { ErrorState } from "@/components/shared/error-state";
 import { workingLabel } from "@/hooks/use-action";
 
-export function Lobby({ greeting }: { greeting: ReactNode }) {
+interface LobbyProps {
+  greeting: ReactNode;
+}
+
+export function Lobby({ greeting }: LobbyProps) {
   const lobby = useLobby();
   const { sitDown } = lobby;
   const label = (working: string) => workingLabel(sitDown.confirmInWallet, working);

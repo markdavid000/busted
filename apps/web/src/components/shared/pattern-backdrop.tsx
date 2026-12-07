@@ -2,7 +2,11 @@ import { cn } from "cn";
 
 const BACKDROP_PATTERN_ID = "busted-pattern-backdrop";
 
-export function PatternBackdrop({ className }: { className?: string }) {
+interface PatternBackdropProps {
+  className?: string;
+}
+
+export function PatternBackdrop({ className }: PatternBackdropProps) {
   const id = BACKDROP_PATTERN_ID;
   return (
     <svg aria-hidden className={cn("pointer-events-none absolute inset-0 size-full", className)}>

@@ -4,15 +4,13 @@ import { cn } from "cn";
 import { useCountingAmount } from "@/hooks/use-counting-amount";
 import { formatChips } from "@/lib/chips";
 
-export function CountingAmount({
-  amount,
-  format = formatChips,
-  className,
-}: {
+interface CountingAmountProps {
   amount: bigint;
   format?: (amount: bigint) => string;
   className?: string;
-}) {
+}
+
+export function CountingAmount({ amount, format = formatChips, className }: CountingAmountProps) {
   const { shown, direction } = useCountingAmount(amount);
   return (
     <>

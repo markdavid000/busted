@@ -18,6 +18,24 @@ import { TurnRing } from "./turn-ring";
 import { RetryButton } from "@/components/shared/retry-button";
 import { bidWords, faceWord } from "../lib/face-words";
 
+interface GameSeatProps {
+  name: string;
+  avatarSrc: string | undefined;
+  isMe: boolean;
+  isComputer: boolean;
+  dice: number;
+  isActive: boolean;
+  isTurn: boolean;
+  turnFraction: number;
+  lastBid: Bid | null;
+  ownDice: OwnDice | null;
+  matching: readonly boolean[] | null;
+  holdDice: boolean;
+  compact?: boolean;
+  tight?: boolean;
+  bidOnLeft?: boolean;
+}
+
 export function GameSeat({
   name,
   avatarSrc,
@@ -34,23 +52,7 @@ export function GameSeat({
   compact = false,
   tight = false,
   bidOnLeft = false,
-}: {
-  name: string;
-  avatarSrc: string | undefined;
-  isMe: boolean;
-  isComputer: boolean;
-  dice: number;
-  isActive: boolean;
-  isTurn: boolean;
-  turnFraction: number;
-  lastBid: Bid | null;
-  ownDice: OwnDice | null;
-  matching: readonly boolean[] | null;
-  holdDice: boolean;
-  compact?: boolean;
-  tight?: boolean;
-  bidOnLeft?: boolean;
-}) {
+}: GameSeatProps) {
   const [diceShown, setDiceShown] = useState(dice);
   const [lost, setLost] = useState(0);
   if (!holdDice && diceShown !== dice) {
@@ -173,7 +175,13 @@ export function GameSeat({
   );
 }
 
-function BidPill({ bid, owner, compact }: { bid: Bid; owner: string; compact: boolean }) {
+interface BidPillProps {
+  bid: Bid;
+  owner: string;
+  compact: boolean;
+}
+
+function BidPill({ bid, owner, compact }: BidPillProps) {
   return (
     <span
       aria-label={tableCopy.lastBidOf(owner, bidWords(bid))}
@@ -188,7 +196,11 @@ function BidPill({ bid, owner, compact }: { bid: Bid; owner: string; compact: bo
   );
 }
 
-function LostDie({ onDone }: { onDone: () => void }) {
+interface LostDieProps {
+  onDone: () => void;
+}
+
+function LostDie({ onDone }: LostDieProps) {
   const calm = useCalmMotion();
   useSoundOn("thud", 1);
   return (
@@ -210,19 +222,15 @@ function LostDie({ onDone }: { onDone: () => void }) {
   );
 }
 
-function SeatDice({
-  dice,
-  ownDice,
-  matching,
-  compact,
-  tight,
-}: {
+interface SeatDiceProps {
   dice: number;
   ownDice: OwnDice | null;
   matching: readonly boolean[] | null;
   compact: boolean;
   tight: boolean;
-}) {
+}
+
+function SeatDice({ dice, ownDice, matching, compact, tight }: SeatDiceProps) {
   if (ownDice === null && compact) {
     return (
       <span

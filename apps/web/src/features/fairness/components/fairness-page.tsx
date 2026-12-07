@@ -6,7 +6,11 @@ import { fairnessCopy } from "../copy";
 import { type CheckLink, codeLinks, contractLinks } from "../lib/check-links";
 import { routes } from "@/config/routes";
 
-function OutsideLinks({ links }: { links: readonly CheckLink[] }) {
+interface OutsideLinksProps {
+  links: readonly CheckLink[];
+}
+
+function OutsideLinks({ links }: OutsideLinksProps) {
   return (
     <ul className="flex flex-col gap-2">
       {links.map((link) => (

@@ -17,6 +17,15 @@ import { useCashOutForm } from "../hooks/use-cash-out-form";
 import { holdOpenWhile } from "@/lib/hold-open";
 import { workingLabel } from "@/hooks/use-action";
 
+interface CashOutDialogProps {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  balance: bigint;
+  working: boolean;
+  confirmInWallet: boolean;
+  cashOut: (amount: CashOutAmount) => void;
+}
+
 export function CashOutDialog({
   open,
   onOpenChange,
@@ -24,14 +33,7 @@ export function CashOutDialog({
   working,
   confirmInWallet,
   cashOut,
-}: {
-  open: boolean;
-  onOpenChange: (open: boolean) => void;
-  balance: bigint;
-  working: boolean;
-  confirmInWallet: boolean;
-  cashOut: (amount: CashOutAmount) => void;
-}) {
+}: CashOutDialogProps) {
   const form = useCashOutForm(balance);
   const inputId = useId();
   const helpId = useId();

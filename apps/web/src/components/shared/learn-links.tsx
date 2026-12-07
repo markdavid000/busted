@@ -4,7 +4,11 @@ import { sharedCopy } from "./copy";
 import { TileLink } from "./tile-link";
 import { routes } from "@/config/routes";
 
-export function LearnLinks({ className }: { className?: string }) {
+interface LearnLinksProps {
+  className?: string;
+}
+
+export function LearnLinks({ className }: LearnLinksProps) {
   return (
     <nav
       aria-label={sharedCopy.learnMore}

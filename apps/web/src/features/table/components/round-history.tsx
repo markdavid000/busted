@@ -24,7 +24,13 @@ function endLine(end: RoundEnd, nameOf: NameOf): string {
 const SLIP =
   "rounded-xl bg-cowrie/10 px-3 py-2 shadow-[inset_0_1px_0_rgb(255_255_255/0.08),0_2px_0_0_rgb(0_0_0/0.25)]";
 
-function BidLine({ bid, nameOf, latest }: { bid: HistoryBid; nameOf: NameOf; latest: boolean }) {
+interface BidLineProps {
+  bid: HistoryBid;
+  nameOf: NameOf;
+  latest: boolean;
+}
+
+function BidLine({ bid, nameOf, latest }: BidLineProps) {
   const calm = useCalmMotion();
   return (
     <motion.li
@@ -47,13 +53,12 @@ function BidLine({ bid, nameOf, latest }: { bid: HistoryBid; nameOf: NameOf; lat
   );
 }
 
-export function RoundHistoryList({
-  history,
-  nameOf,
-}: {
+interface RoundHistoryListProps {
   history: RoundHistoryState;
   nameOf: NameOf;
-}) {
+}
+
+export function RoundHistoryList({ history, nameOf }: RoundHistoryListProps) {
   if (history.status === "loading") {
     return (
       <span
@@ -111,7 +116,12 @@ export function RoundHistoryList({
   );
 }
 
-export function RoundHistory({ history, nameOf }: { history: RoundHistoryState; nameOf: NameOf }) {
+interface RoundHistoryProps {
+  history: RoundHistoryState;
+  nameOf: NameOf;
+}
+
+export function RoundHistory({ history, nameOf }: RoundHistoryProps) {
   return (
     <div className="[perspective:900px]">
       <details

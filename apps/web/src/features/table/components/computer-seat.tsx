@@ -2,7 +2,11 @@ import { cn } from "cn";
 import { tableCopy } from "../copy";
 import { ComputerTag } from "./computer-tag";
 
-export function ComputerSeat({ compact = false }: { compact?: boolean }) {
+interface ComputerSeatProps {
+  compact?: boolean;
+}
+
+export function ComputerSeat({ compact = false }: ComputerSeatProps) {
   return (
     <figure aria-label={tableCopy.computerJoining} className="flex flex-col items-center gap-1.5">
       <span

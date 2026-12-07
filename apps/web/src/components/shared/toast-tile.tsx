@@ -21,17 +21,14 @@ const toneOf = cva("flex h-full w-2 shrink-0 rounded-l-xl", {
   },
 });
 
-export function ToastTile({
-  kind,
-  title,
-  icon,
-  action,
-}: {
+interface ToastTileProps {
   kind: ToastKind;
   title: ReactNode;
   icon?: GameIconName;
   action?: ReactNode;
-}) {
+}
+
+export function ToastTile({ kind, title, icon, action }: ToastTileProps) {
   const calm = useCalmMotion();
   return (
     <motion.div

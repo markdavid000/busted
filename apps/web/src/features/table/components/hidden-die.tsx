@@ -1,7 +1,11 @@
 import { cn } from "cn";
 import { tableCopy } from "../copy";
 
-export function HiddenDie({ className }: { className?: string }) {
+interface HiddenDieProps {
+  className?: string;
+}
+
+export function HiddenDie({ className }: HiddenDieProps) {
   return (
     <span
       aria-hidden

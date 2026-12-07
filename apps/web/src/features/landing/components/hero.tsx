@@ -42,7 +42,11 @@ const ART: readonly ReactNode[] = [
   <CallArt key="call" />,
 ];
 
-export function Hero({ table }: { table: ReactNode }) {
+interface HeroProps {
+  table: ReactNode;
+}
+
+export function Hero({ table }: HeroProps) {
   return (
     <section
       aria-labelledby="hero-title"

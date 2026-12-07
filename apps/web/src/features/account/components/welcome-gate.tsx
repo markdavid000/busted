@@ -6,7 +6,11 @@ import { accountCopy } from "../copy";
 import { useWelcomeGate } from "../hooks/use-welcome-gate";
 import { ErrorState } from "@/components/shared/error-state";
 
-export function WelcomeGate({ children }: { children: ReactNode }) {
+interface WelcomeGateProps {
+  children: ReactNode;
+}
+
+export function WelcomeGate({ children }: WelcomeGateProps) {
   const { view, retry } = useWelcomeGate();
   if (view === "page") return children;
   if (view === "failed") {

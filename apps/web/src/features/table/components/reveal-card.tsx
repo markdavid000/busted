@@ -30,15 +30,13 @@ export interface Reveal {
   rows: readonly RevealRow[];
 }
 
-export function RevealCard({
-  reveal,
-  onContinue,
-  onGone,
-}: {
+interface RevealCardProps {
   reveal: Reveal | null;
   onContinue: () => void;
   onGone?: (event: Event) => void;
-}) {
+}
+
+export function RevealCard({ reveal, onContinue, onGone }: RevealCardProps) {
   const [last, setLast] = useState(reveal);
   if (reveal !== null && reveal !== last) setLast(reveal);
   const shown = reveal ?? last;

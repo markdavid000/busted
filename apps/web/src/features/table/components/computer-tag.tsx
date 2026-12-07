@@ -1,7 +1,11 @@
 import { cn } from "cn";
 import { tableCopy } from "../copy";
 
-export function ComputerTag({ small = false }: { small?: boolean }) {
+interface ComputerTagProps {
+  small?: boolean;
+}
+
+export function ComputerTag({ small = false }: ComputerTagProps) {
   return (
     <span
       className={cn(

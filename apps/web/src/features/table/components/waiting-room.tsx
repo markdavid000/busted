@@ -31,7 +31,11 @@ const POT_STACKS = 6;
 const PHONE = "(max-width: 40rem)";
 const OPPONENT_ORDER = ["left", "top", "right"] as const;
 
-export function WaitingRoom({ room }: { room: Room }) {
+interface WaitingRoomProps {
+  room: Room;
+}
+
+export function WaitingRoom({ room }: WaitingRoomProps) {
   useTipsOnFirstVisit();
   const colors = useThemeColors();
   const phone = useMediaQuery(PHONE);

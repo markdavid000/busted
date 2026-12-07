@@ -12,7 +12,12 @@ import { bidWords } from "../lib/face-words";
 const RAISED =
   "shadow-[inset_0_1px_0_rgb(255_255_255/0.4),0_4px_0_0_var(--color-seat-yellow-edge),0_8px_14px_-6px_rgb(0_0_0/0.4)]";
 
-export function CurrentBid({ bid, bidderName }: { bid: Bid | null; bidderName: string | null }) {
+interface CurrentBidProps {
+  bid: Bid | null;
+  bidderName: string | null;
+}
+
+export function CurrentBid({ bid, bidderName }: CurrentBidProps) {
   return (
     <>
       <span data-strip-bid className="inline-flex max-[40rem]:hidden">
@@ -35,7 +40,12 @@ function NoBid() {
   );
 }
 
-function PlacedBid({ bid, bidderName }: { bid: Bid; bidderName: string | null }) {
+interface PlacedBidProps {
+  bid: Bid;
+  bidderName: string | null;
+}
+
+function PlacedBid({ bid, bidderName }: PlacedBidProps) {
   const calm = useCalmMotion();
   return (
     <span className="relative inline-flex">

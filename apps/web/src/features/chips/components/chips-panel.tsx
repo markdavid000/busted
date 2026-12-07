@@ -13,7 +13,11 @@ import type { useChipsPanel } from "../hooks/use-chips-panel";
 import { CashOutDialog } from "./cash-out-dialog";
 import { ErrorState } from "@/components/shared/error-state";
 
-export function ChipsPanel({ panel }: { panel: ReturnType<typeof useChipsPanel> }) {
+interface ChipsPanelProps {
+  panel: ReturnType<typeof useChipsPanel>;
+}
+
+export function ChipsPanel({ panel }: ChipsPanelProps) {
   const { balance, claim, cashOut } = panel;
 
   return (

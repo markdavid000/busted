@@ -15,6 +15,20 @@ function plural(face: number) {
   return tableCopy.facePlurals[face - 1] ?? String(face);
 }
 
+interface BidControlProps {
+  choice: Choice;
+  bid: Bid | null;
+  bidderName: string | null;
+  placing: boolean;
+  calling: boolean;
+  confirm: boolean;
+  busy: boolean;
+  onRaise: (bid: Bid) => void;
+  onCall: () => void;
+  actionRef?: Ref<HTMLButtonElement>;
+  compact?: boolean;
+}
+
 export function BidControl({
   choice,
   bid,
@@ -27,19 +41,7 @@ export function BidControl({
   onCall,
   actionRef,
   compact = false,
-}: {
-  choice: Choice;
-  bid: Bid | null;
-  bidderName: string | null;
-  placing: boolean;
-  calling: boolean;
-  confirm: boolean;
-  busy: boolean;
-  onRaise: (bid: Bid) => void;
-  onCall: () => void;
-  actionRef?: Ref<HTMLButtonElement>;
-  compact?: boolean;
-}) {
+}: BidControlProps) {
   const chosen = choice.choice;
   const label = (working: string) => workingLabel(confirm, working);
   const stepButton = cn(

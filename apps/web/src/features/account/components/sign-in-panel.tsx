@@ -18,7 +18,11 @@ const METHODS: {
   { method: "email", label: accountCopy.email, tone: "blue", icon: "chat-bubble" },
 ];
 
-export function SignInPanel({ next }: { next: string | undefined }) {
+interface SignInPanelProps {
+  next: string | undefined;
+}
+
+export function SignInPanel({ next }: SignInPanelProps) {
   const { ready, state, signIn } = useSignIn(next);
   const busy = !ready || state.kind === "working";
 

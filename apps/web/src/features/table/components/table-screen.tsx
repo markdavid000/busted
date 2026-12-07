@@ -12,7 +12,11 @@ import { ErrorState } from "@/components/shared/error-state";
 
 const IN_GAME = new Set(["playing", "revealing", "finished"]);
 
-export function TableScreen({ id }: { id: bigint }) {
+interface TableScreenProps {
+  id: bigint;
+}
+
+export function TableScreen({ id }: TableScreenProps) {
   const read = useTable(id);
 
   if (read.status === "not-found") notFound();

@@ -5,7 +5,12 @@ import { TileLink } from "@/components/shared/tile-link";
 import { privacyCopy } from "../copy";
 import { routes } from "@/config/routes";
 
-function Section({ title, children }: { title: string; children: ReactNode }) {
+interface SectionProps {
+  title: string;
+  children: ReactNode;
+}
+
+function Section({ title, children }: SectionProps) {
   return (
     <RaisedCard className="p-5">
       <section aria-label={title} className="flex flex-col gap-3">
@@ -16,7 +21,11 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
   );
 }
 
-function Points({ items }: { items: readonly string[] }) {
+interface PointsProps {
+  items: readonly string[];
+}
+
+function Points({ items }: PointsProps) {
   return (
     <ul className="flex list-disc flex-col gap-2 pl-5">
       {items.map((item) => (

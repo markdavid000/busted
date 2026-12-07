@@ -13,7 +13,11 @@ import { workingLabel } from "@/hooks/use-action";
 
 type Room = NonNullable<ReturnType<typeof useWaitingRoom>["view"]>;
 
-export function VisitorView({ room }: { room: Room }) {
+interface VisitorViewProps {
+  room: Room;
+}
+
+export function VisitorView({ room }: VisitorViewProps) {
   const { table, seats } = room;
   const paid = table.buyIn > 0n;
   const label = (working: string) => workingLabel(room.confirm, working);

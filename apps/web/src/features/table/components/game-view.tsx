@@ -45,7 +45,11 @@ const SMALL = "(max-width: 23rem), (max-height: 44rem)";
 const PHONE = "(max-width: 40rem)";
 const OPPONENT_ORDER = ["left", "top", "right"] as const;
 
-export function GameView({ game }: { game: Game }) {
+interface GameViewProps {
+  game: Game;
+}
+
+export function GameView({ game }: GameViewProps) {
   const colors = useThemeColors();
   const { table, seats } = game;
   const wide = useMediaQuery(WIDE);

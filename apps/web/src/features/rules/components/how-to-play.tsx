@@ -21,7 +21,12 @@ const WILD_EXAMPLE: readonly { face: Face; counts: boolean }[] = [
   { face: 4, counts: true },
 ];
 
-function Section({ title, children }: { title: string; children: ReactNode }) {
+interface SectionProps {
+  title: string;
+  children: ReactNode;
+}
+
+function Section({ title, children }: SectionProps) {
   return (
     <RaisedCard className="p-5">
       <section aria-label={title} className="flex flex-col gap-3">
@@ -32,7 +37,12 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
   );
 }
 
-function Points({ items, ordered = false }: { items: readonly string[]; ordered?: boolean }) {
+interface PointsProps {
+  items: readonly string[];
+  ordered?: boolean;
+}
+
+function Points({ items, ordered = false }: PointsProps) {
   const List = ordered ? "ol" : "ul";
   return (
     <List className={cn("flex flex-col gap-2 pl-5", ordered ? "list-decimal" : "list-disc")}>

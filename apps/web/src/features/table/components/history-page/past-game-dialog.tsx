@@ -10,17 +10,14 @@ import { potOf, shareOf } from "../../lib/payout";
 import { ComputerTag } from "../computer-tag";
 import { chipsLabel, startedLabel } from "./past-game-labels";
 
-export function PastGameDialog({
-  game,
-  nameOf,
-  faceOf,
-  onClose,
-}: {
+interface PastGameDialogProps {
   game: HistoryGame | null;
   nameOf: (address: string) => string;
   faceOf: (address: string) => string | undefined;
   onClose: () => void;
-}) {
+}
+
+export function PastGameDialog({ game, nameOf, faceOf, onClose }: PastGameDialogProps) {
   return (
     <Dialog open={game !== null} onOpenChange={(open) => (open ? null : onClose())}>
       <DialogContent aria-describedby={undefined} className="sm:max-w-2xl">
@@ -30,15 +27,13 @@ export function PastGameDialog({
   );
 }
 
-function Details({
-  game,
-  nameOf,
-  faceOf,
-}: {
+interface DetailsProps {
   game: HistoryGame;
   nameOf: (address: string) => string;
   faceOf: (address: string) => string | undefined;
-}) {
+}
+
+function Details({ game, nameOf, faceOf }: DetailsProps) {
   const { table, outcome, reason } = game;
   const pot = potOf(table.buyIn, table.seats.length);
   const winners = outcome.winners;

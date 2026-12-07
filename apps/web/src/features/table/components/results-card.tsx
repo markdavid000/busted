@@ -13,7 +13,11 @@ import { workingLabel } from "@/hooks/use-action";
 
 type Game = NonNullable<ReturnType<typeof useGame>["view"]>;
 
-export function ResultsCard({ game }: { game: Game }) {
+interface ResultsCardProps {
+  game: Game;
+}
+
+export function ResultsCard({ game }: ResultsCardProps) {
   const { end, winnerNames, myShare, table, iWon } = game;
   const again = usePlayAgain({
     last: {

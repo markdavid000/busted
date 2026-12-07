@@ -11,6 +11,18 @@ import { OpenTableCard } from "./open-table-card";
 import { holdOpenWhile } from "@/lib/hold-open";
 import { ErrorState } from "@/components/shared/error-state";
 
+interface OpenTablesDialogProps {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  openTables: OpenTables;
+  problemFor: (buyIn: bigint) => string | null;
+  busy: boolean;
+  busyLabel: string;
+  onJoin: (table: LobbyTable) => void;
+  onQuickPlay: () => void;
+  onCreate: () => void;
+}
+
 export function OpenTablesDialog({
   open,
   onOpenChange,
@@ -21,17 +33,7 @@ export function OpenTablesDialog({
   onJoin,
   onQuickPlay,
   onCreate,
-}: {
-  open: boolean;
-  onOpenChange: (open: boolean) => void;
-  openTables: OpenTables;
-  problemFor: (buyIn: bigint) => string | null;
-  busy: boolean;
-  busyLabel: string;
-  onJoin: (table: LobbyTable) => void;
-  onQuickPlay: () => void;
-  onCreate: () => void;
-}) {
+}: OpenTablesDialogProps) {
   return (
     <Dialog open={open} onOpenChange={holdOpenWhile(busy, busyLabel, onOpenChange)}>
       <DialogContent aria-describedby={undefined} className="sm:max-w-6xl">

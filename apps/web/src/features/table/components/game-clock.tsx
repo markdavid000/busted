@@ -5,7 +5,11 @@ import { BADGE_LABEL, URGENT_BADGE, WOODEN_BADGE } from "./badge-styles";
 
 const URGENT_MS = 60_000;
 
-export function GameClock({ leftMs }: { leftMs: number }) {
+interface GameClockProps {
+  leftMs: number;
+}
+
+export function GameClock({ leftMs }: GameClockProps) {
   const clock = formatCountdown(leftMs).replace(/^00:/, "");
   const urgent = leftMs <= URGENT_MS;
   return (

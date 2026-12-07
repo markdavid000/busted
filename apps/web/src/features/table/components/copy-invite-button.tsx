@@ -5,15 +5,13 @@ import { tableCopy } from "../copy";
 import type { InviteCode } from "../hooks/use-invite-code";
 import { RetryButton } from "@/components/shared/retry-button";
 
-export function CopyInviteButton({
-  invite,
-  unlocking,
-  onPress,
-}: {
+interface CopyInviteButtonProps {
   invite: InviteCode["status"];
   unlocking: boolean;
   onPress: () => void;
-}) {
+}
+
+export function CopyInviteButton({ invite, unlocking, onPress }: CopyInviteButtonProps) {
   if (invite === "locked") {
     return (
       <ActionButton

@@ -6,7 +6,11 @@ import { buyInLabel } from "./buy-in-picker";
 import { SeatDots } from "./seat-dots";
 import { tablePath } from "@/lib/table-links";
 
-export function LiveGameCard({ game }: { game: LiveGame }) {
+interface LiveGameCardProps {
+  game: LiveGame;
+}
+
+export function LiveGameCard({ game }: LiveGameCardProps) {
   const name = lobbyCopy.tableName(game.id.toString());
   return (
     <li className="flex flex-col gap-3 rounded-2xl border-2 border-tile-edge/40 bg-card p-4 shadow-[0_5px_0_0_var(--color-tile-edge)]">
