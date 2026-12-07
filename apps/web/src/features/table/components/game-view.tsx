@@ -12,6 +12,7 @@ import { useSoundOn } from "@/hooks/use-sound-on";
 import { useThemeColors } from "@/hooks/use-theme-colors";
 import { formatChips } from "@/lib/chips";
 import { tableCopy } from "../copy";
+import type { BidSide, SeatSize } from "../types";
 import type { GameState } from "../hooks/use-game";
 import { useGameBoard } from "../hooks/use-game-board";
 import { useTurnFocus } from "../hooks/use-turn-focus";
@@ -72,7 +73,7 @@ export function GameView({ game }: GameViewProps) {
     game.myTurn &&
     !(waitingForDice && (game.dice.status === "loading" || game.dice.status === "ready"));
   const { actionRef, headingRef, focusAfterReveal } = useTurnFocus(controlsShown);
-  const seatAt = (index: number, compact: boolean, tight = false, bidOnLeft = false) => {
+  const seatAt = (index: number, size: SeatSize, bidSide: BidSide = "right") => {
     const seat = seats[index];
     if (!seat) return null;
     return (
@@ -89,9 +90,8 @@ export function GameView({ game }: GameViewProps) {
         ownDice={seat.isMe ? game.dice : null}
         matching={seat.isMe ? game.matching : null}
         holdDice={game.boardRevealed || cardUp}
-        compact={compact}
-        tight={tight}
-        bidOnLeft={bidOnLeft}
+        size={size}
+        bidSide={bidSide}
       />
     );
   };
@@ -171,19 +171,19 @@ export function GameView({ game }: GameViewProps) {
           <div data-opponents className="flex w-full items-start justify-center gap-1">
             {opponents.map((index) => (
               <div key={index} className="flex max-w-32 flex-1 basis-0 justify-center">
-                {seatAt(index, true)}
+                {seatAt(index, "compact")}
               </div>
             ))}
           </div>
           {board}
-          {bottomIndex >= 0 ? seatAt(bottomIndex, false, true) : null}
+          {bottomIndex >= 0 ? seatAt(bottomIndex, "tight") : null}
         </div>
       ) : (
         <div className="grid min-h-0 w-full max-w-5xl flex-1 grid-cols-[minmax(4.5rem,auto)_minmax(0,1fr)_minmax(4.5rem,auto)] grid-rows-[auto_minmax(0,1fr)_auto] items-center gap-x-2 gap-y-1">
           {layout.map((placement, index) =>
             seats[index] ? (
               <div key={placement.side} className={seatSlotVariants({ side: placement.side })}>
-                {seatAt(index, false, false, placement.side === "right")}
+                {seatAt(index, "full", placement.side === "right" ? "left" : "right")}
               </div>
             ) : null
           )}

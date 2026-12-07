@@ -1,7 +1,6 @@
 "use client";
 
 import type { Bid, Face } from "@busted/game";
-import { cn } from "cn";
 import { AnimatePresence, motion } from "motion/react";
 import { useCalmMotion } from "@/hooks/use-calm-motion";
 import { useThemeColors } from "@/hooks/use-theme-colors";
@@ -13,13 +12,7 @@ import { seatLayout } from "../lib/seat-layout";
 import { BoardPlaceholder, GameBoard } from "./board/game-board";
 import { CurrentBid } from "./current-bid";
 import { GameSeat } from "./game-seat";
-
-const SLOT: Record<"top" | "left" | "right" | "bottom", string> = {
-  top: "col-start-2 row-start-1 justify-self-center",
-  left: "col-start-1 row-start-2 justify-self-end",
-  right: "col-start-3 row-start-2 justify-self-start",
-  bottom: "col-start-2 row-start-3 justify-self-center",
-};
+import { seatSlotVariants } from "./seat-slot-variants";
 
 const FIVES = 5;
 const LAYOUT = seatLayout(4, 0);
@@ -95,7 +88,10 @@ export function DemoGame() {
           const bid = [...placed].reverse().find((entry) => entry.seat === seat);
           const calling = step === "call" && seat === 0;
           return (
-            <div key={placement.side} className={cn("relative", SLOT[placement.side])}>
+            <div
+              key={placement.side}
+              className={seatSlotVariants({ side: placement.side, className: "relative" })}
+            >
               <GameSeat
                 name={tableCopy.demoNames[placement.side]}
                 avatarSrc={`/avatars/${PLAYERS[seat]?.avatar ?? 1}.svg`}
