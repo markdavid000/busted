@@ -4,17 +4,15 @@ import { PatternFrame } from "@/components/shared/pattern-band";
 import { useSoundOn } from "@/hooks/use-sound-on";
 import { formatChips } from "@/lib/chips";
 import { tableCopy } from "../copy";
-import type { useGame } from "../hooks/use-game";
+import type { GameState } from "../hooks/use-game";
 import { usePlayAgain } from "../hooks/use-play-again";
 import { BackToLobby } from "./back-to-lobby";
 import { CowriePour } from "./cowrie-pour";
 import { RetryButton } from "@/components/shared/retry-button";
 import { workingLabel } from "@/hooks/use-action";
 
-type Game = NonNullable<ReturnType<typeof useGame>["view"]>;
-
 interface ResultsCardProps {
-  game: Game;
+  game: GameState;
 }
 
 export function ResultsCard({ game }: ResultsCardProps) {

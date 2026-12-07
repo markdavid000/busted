@@ -4,9 +4,10 @@ import { bluffAbi } from "@busted/contracts";
 import { useQuery } from "@tanstack/react-query";
 import { getAbiItem } from "viem";
 import { contracts, historyClient } from "@/config/chain";
+import { recentFromBlock } from "@/lib/recent-blocks";
 import { type GameEnding, toGameEnding } from "../lib/game-end";
+import { tableKeys } from "../queries";
 
-const RECENT_BLOCKS = 9_000n;
 const CATCH_UP_ATTEMPTS = 20;
 const CATCH_UP_DELAY_MS = 1_500;
 const gameEnded = getAbiItem({ abi: bluffAbi, name: "GameEnded" });
@@ -26,7 +27,7 @@ async function readEnd(id: bigint, seenAt: bigint): Promise<GameEnding | null> {
     address: contracts.bluff,
     event: gameEnded,
     args: { id },
-    fromBlock: head > RECENT_BLOCKS ? head - RECENT_BLOCKS : 0n,
+    fromBlock: recentFromBlock(head),
     toBlock: head,
   });
   const last = logs.at(-1);
@@ -45,7 +46,7 @@ export function useGameEnd({
   seenAt: bigint;
 }): GameEnd {
   const read = useQuery({
-    queryKey: ["game-end", id.toString(), seenAt.toString()],
+    queryKey: tableKeys.gameEnd(id, seenAt),
     enabled: finished && live === null && seenAt > 0n,
     queryFn: () => readEnd(id, seenAt),
     retry: (failures, error) => error instanceof HistoryBehind && failures < CATCH_UP_ATTEMPTS,

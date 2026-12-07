@@ -12,10 +12,17 @@ import { useSoundOn } from "@/hooks/use-sound-on";
 import { useThemeColors } from "@/hooks/use-theme-colors";
 import { formatChips } from "@/lib/chips";
 import { tableCopy } from "../copy";
-import type { useGame } from "../hooks/use-game";
+import type { BidSide, SeatSize } from "../types";
+import type { GameState } from "../hooks/use-game";
 import { useGameBoard } from "../hooks/use-game-board";
 import { useTurnFocus } from "../hooks/use-turn-focus";
-import { seatLayout } from "../lib/seat-layout";
+import {
+  PHONE_LAYOUT_QUERY,
+  POT_STACKS,
+  bottomSeat,
+  opponentSeats,
+  seatLayout,
+} from "../lib/seat-layout";
 import { BidControl } from "./bid-control";
 import { GameBoard } from "./board/game-board";
 import { CurrentBid } from "./current-bid";
@@ -23,30 +30,20 @@ import { GameSeat } from "./game-seat";
 import { GameClock } from "./game-clock";
 import { LeaveGameButton } from "./leave-game-button";
 import { RoundBadge } from "./round-badge";
-import { RoundHistory, RoundHistoryList } from "./round-history";
+import { RoundHistory } from "./round-history";
+import { RoundHistoryList } from "./round-history-list";
 import { TurnBanner } from "./turn-banner";
 import { RevealCard } from "./reveal-card";
-import { sameAddress } from "@/lib/address";
+import { seatSlotVariants } from "./table-variants";
+import { sameAddress } from "@busted/game";
 import { workingLabel } from "@/hooks/use-action";
 import { routes } from "@/config/routes";
 
-type Game = NonNullable<ReturnType<typeof useGame>["view"]>;
-
-const SLOT: Record<"top" | "left" | "right" | "bottom", string> = {
-  top: "col-start-2 row-start-1 justify-self-center",
-  left: "col-start-1 row-start-2 justify-self-end",
-  right: "col-start-3 row-start-2 justify-self-start",
-  bottom: "col-start-2 row-start-3 justify-self-center",
-};
-
-const POT_STACKS = 6;
 const WIDE = "(min-width: 64rem)";
 const SMALL = "(max-width: 23rem), (max-height: 44rem)";
-const PHONE = "(max-width: 40rem)";
-const OPPONENT_ORDER = ["left", "top", "right"] as const;
 
 interface GameViewProps {
-  game: Game;
+  game: GameState;
 }
 
 export function GameView({ game }: GameViewProps) {
@@ -54,7 +51,7 @@ export function GameView({ game }: GameViewProps) {
   const { table, seats } = game;
   const wide = useMediaQuery(WIDE);
   const small = useMediaQuery(SMALL);
-  const phone = useMediaQuery(PHONE);
+  const phone = useMediaQuery(PHONE_LAYOUT_QUERY);
   const [historyOpen, setHistoryOpen] = useState(false);
   const [cardUp, setCardUp] = useState(false);
   if (game.reveal !== null && !cardUp) setCardUp(true);
@@ -76,7 +73,7 @@ export function GameView({ game }: GameViewProps) {
     game.myTurn &&
     !(waitingForDice && (game.dice.status === "loading" || game.dice.status === "ready"));
   const { actionRef, headingRef, focusAfterReveal } = useTurnFocus(controlsShown);
-  const seatAt = (index: number, compact: boolean, tight = false, bidOnLeft = false) => {
+  const seatAt = (index: number, size: SeatSize, bidSide: BidSide = "right") => {
     const seat = seats[index];
     if (!seat) return null;
     return (
@@ -93,17 +90,13 @@ export function GameView({ game }: GameViewProps) {
         ownDice={seat.isMe ? game.dice : null}
         matching={seat.isMe ? game.matching : null}
         holdDice={game.boardRevealed || cardUp}
-        compact={compact}
-        tight={tight}
-        bidOnLeft={bidOnLeft}
+        size={size}
+        bidSide={bidSide}
       />
     );
   };
-  const opponents = OPPONENT_ORDER.flatMap((side) => {
-    const index = layout.findIndex((placement) => placement.side === side);
-    return index >= 0 && seats[index] ? [{ index }] : [];
-  });
-  const bottomIndex = layout.findIndex((placement) => placement.side === "bottom");
+  const opponents = opponentSeats(layout).filter((index) => seats[index] !== undefined);
+  const bottomIndex = bottomSeat(layout);
   const board = (
     <div className="[container-type:size] flex h-full min-h-0 w-full flex-1 items-center justify-center">
       <div className="relative aspect-square w-[min(100cqw,100cqh)]">
@@ -176,21 +169,21 @@ export function GameView({ game }: GameViewProps) {
       {phone ? (
         <div className="flex min-h-0 w-full flex-1 flex-col items-center gap-2">
           <div data-opponents className="flex w-full items-start justify-center gap-1">
-            {opponents.map(({ index }) => (
+            {opponents.map((index) => (
               <div key={index} className="flex max-w-32 flex-1 basis-0 justify-center">
-                {seatAt(index, true)}
+                {seatAt(index, "compact")}
               </div>
             ))}
           </div>
           {board}
-          {bottomIndex >= 0 ? seatAt(bottomIndex, false, true) : null}
+          {bottomIndex >= 0 ? seatAt(bottomIndex, "tight") : null}
         </div>
       ) : (
         <div className="grid min-h-0 w-full max-w-5xl flex-1 grid-cols-[minmax(4.5rem,auto)_minmax(0,1fr)_minmax(4.5rem,auto)] grid-rows-[auto_minmax(0,1fr)_auto] items-center gap-x-2 gap-y-1">
           {layout.map((placement, index) =>
             seats[index] ? (
-              <div key={placement.side} className={SLOT[placement.side]}>
-                {seatAt(index, false, false, placement.side === "right")}
+              <div key={placement.side} className={seatSlotVariants({ side: placement.side })}>
+                {seatAt(index, "full", placement.side === "right" ? "left" : "right")}
               </div>
             ) : null
           )}

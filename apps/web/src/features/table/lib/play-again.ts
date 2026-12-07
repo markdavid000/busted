@@ -1,5 +1,4 @@
-import type { TableStatus } from "@busted/game";
-import { sameAddress } from "@/lib/address";
+import { type TableStatus, sameAddress } from "@busted/game";
 
 export interface NewTable {
   id: bigint;

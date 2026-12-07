@@ -1,4 +1,4 @@
-import { sameAddress } from "@/lib/address";
+import { sameAddress } from "@busted/game";
 
 export function potOf(buyIn: bigint, seats: number): bigint {
   return buyIn * BigInt(seats);

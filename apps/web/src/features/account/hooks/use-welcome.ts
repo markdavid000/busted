@@ -4,7 +4,7 @@ import { chipFaucetAbi } from "@busted/contracts";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { useReadContract } from "wagmi";
 import { contracts } from "@/config/chain";
-import { useAction } from "@/hooks/use-action";
+import { anyConfirming, anyWorking, useAction } from "@/hooks/use-action";
 import { useNow } from "@/hooks/use-now";
 import { useSendMove } from "@/hooks/use-send-move";
 import { PRESET_AVATARS, type PresetAvatar, defaultAvatarFor, isPresetAvatar } from "@/lib/avatar";
@@ -122,7 +122,7 @@ export function useWelcome() {
   useEffect(() => {
     if (takenName !== null) notify.error(accountCopy.nicknameTaken, { id: "nickname" });
   }, [takenName]);
-  const working = saveAndClaim.working || saveOnly.working;
+  const working = anyWorking(saveAndClaim, saveOnly);
 
   return {
     ready: player.status === "ready",
@@ -131,7 +131,7 @@ export function useWelcome() {
     avatar,
     faces: PRESET_AVATARS,
     working,
-    confirmInWallet: saveAndClaim.confirmInWallet || saveOnly.confirmInWallet,
+    confirmInWallet: anyConfirming(saveAndClaim, saveOnly),
     canSave: player.status === "ready" && claimKnown && !working && !taken,
     submitLabel: canClaim ? accountCopy.welcomeSubmit : accountCopy.welcomeSave,
     workingLabel: canClaim ? accountCopy.welcomeWorking : accountCopy.welcomeSaveWorking,

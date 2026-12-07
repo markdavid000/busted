@@ -2,7 +2,7 @@ import { render } from "@testing-library/react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { tokensUsedIn, undefinedTokensIn } from "@/lib/page-tokens.testing";
-import { PatternBand } from "./pattern-band";
+import { PatternBand } from "../pattern-band";
 import { StreetBackdrop } from "./street-backdrop";
 
 describe("StreetBackdrop", () => {

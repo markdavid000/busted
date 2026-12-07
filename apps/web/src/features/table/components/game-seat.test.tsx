@@ -228,7 +228,7 @@ describe("GameSeat", () => {
   });
 
   it("fits a phone's opponents row: one dice count instead of a tile each, with the bid beside the picture", () => {
-    const { container } = show({ compact: true, dice: 4, lastBid: { quantity: 3, face: 4 } });
+    const { container } = show({ size: "compact", dice: 4, lastBid: { quantity: 3, face: 4 } });
     const dice = screen.getByRole("img", { name: tableCopy.hiddenDice(4) });
     expect(dice).toHaveTextContent("4");
     expect(within(dice).getAllByText("?")).toHaveLength(1);
@@ -238,7 +238,7 @@ describe("GameSeat", () => {
   });
 
   it("draws the player's own seat a little smaller on a phone", () => {
-    show({ isMe: true, tight: true, ownDice: { status: "ready", faces: [5, 2] } });
+    show({ isMe: true, size: "tight", ownDice: { status: "ready", faces: [5, 2] } });
     expect(screen.getByRole("img", { name: tableCopy.faceWords[4] }).firstElementChild).toHaveClass(
       "size-8"
     );

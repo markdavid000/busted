@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import { DieFace } from "@/components/shared/die";
 import { GameIcon } from "@/components/shared/game-icon";
 import { LearnLinks } from "@/components/shared/learn-links";
 import { RaisedCard } from "@/components/shared/raised-card";
@@ -8,39 +7,7 @@ import { TumblingDie } from "@/components/shared/tumbling-die";
 import { siteConfig } from "@/config/site";
 import { landingCopy } from "../copy";
 import { routes } from "@/config/routes";
-
-function RollArt() {
-  return (
-    <span aria-hidden className="flex gap-1.5">
-      <DieFace face={2} className="size-8" />
-      <DieFace face={5} className="size-8" />
-      <DieFace face={3} className="size-8" />
-    </span>
-  );
-}
-
-function BidArt() {
-  return (
-    <span
-      role="img"
-      aria-label={landingCopy.bidExample}
-      className="flex w-fit items-center gap-1.5 rounded-full border-2 border-seat-yellow-edge bg-seat-yellow py-1 pr-1.5 pl-3 font-game text-lg leading-none text-seat-yellow-foreground shadow-[0_3px_0_0_var(--color-seat-yellow-edge)]"
-    >
-      <span aria-hidden>{landingCopy.bidQuantity}</span>
-      <DieFace face={5} className="size-7" />
-    </span>
-  );
-}
-
-function CallArt() {
-  return <GameIcon name="megaphone" size={40} />;
-}
-
-const ART: readonly ReactNode[] = [
-  <RollArt key="roll" />,
-  <BidArt key="bid" />,
-  <CallArt key="call" />,
-];
+import { MOVE_ART } from "./move-art";
 
 interface HeroProps {
   table: ReactNode;
@@ -75,7 +42,7 @@ export function Hero({ table }: HeroProps) {
         {landingCopy.moves.map((move, index) => (
           <li key={move.title}>
             <RaisedCard className="flex h-full flex-col items-start gap-3 p-5 text-left">
-              <span className="flex h-10 items-center">{ART[index]}</span>
+              <span className="flex h-10 items-center">{MOVE_ART[index]}</span>
               <h2 className="font-game text-2xl">{move.title}</h2>
               <p className="text-muted-foreground">{move.body}</p>
             </RaisedCard>

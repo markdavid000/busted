@@ -8,20 +8,8 @@ import { useReadContract } from "wagmi";
 import { contracts } from "@/config/chain";
 import { useBlockClock } from "@/hooks/use-block-clock";
 import { usePermit } from "@/hooks/use-permit";
-import type { Face } from "@busted/game";
+import { type Face, facesFrom } from "@busted/game";
 import { tableCopy } from "../copy";
-
-const LAST_DIE_VALUE = 5;
-
-function dieValue(value: unknown): number | null {
-  const number = typeof value === "bigint" ? Number(value) : value;
-  return typeof number === "number" &&
-    Number.isInteger(number) &&
-    number >= 0 &&
-    number <= LAST_DIE_VALUE
-    ? number
-    : null;
-}
 
 export type OwnDice =
   | { status: "none" }
@@ -86,14 +74,10 @@ export function useOwnDice({
       ? { status: "failed", retry: () => void decrypted.refetch() }
       : { status: "loading" };
   }
-  const faces: Face[] = [];
-  for (const value of values) {
-    const die = dieValue(value);
-    if (die === null) {
-      console.error("A die came back as something other than 0 to 5.", value);
-      return { status: "failed", retry: () => void decrypted.refetch() };
-    }
-    faces.push((die + 1) as Face);
+  try {
+    return { status: "ready", faces: facesFrom(values) };
+  } catch (error) {
+    console.error("A die came back as something other than 0 to 5.", error);
+    return { status: "failed", retry: () => void decrypted.refetch() };
   }
-  return { status: "ready", faces };
 }

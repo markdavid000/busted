@@ -7,7 +7,7 @@ import { grantPermitMutationOptions, zamaQueryKeys } from "@zama-fhe/sdk/query";
 import { useEffect, useEffectEvent, useRef } from "react";
 import { useConnection } from "wagmi";
 import { contracts } from "@/config/chain";
-import { sameAddress } from "@/lib/address";
+import { sameAddress } from "@busted/game";
 import { MoveNotReadyError } from "@/lib/errors";
 import { useAction } from "./use-action";
 import { useEnsureGameChain } from "./use-ensure-game-chain";

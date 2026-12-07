@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import { useChainId, useConfig } from "wagmi";
 import { hashFn, readContractQueryOptions } from "wagmi/query";
 import { contracts } from "@/config/chain";
+import { invalidateSeatReads } from "@/lib/contract-reads";
 import { createStore } from "@/lib/create-store";
 import { tablePath } from "@/lib/table-links";
 import { useStore } from "./use-store";
@@ -74,6 +75,6 @@ export function useGoToNewSeat() {
   const goToTable = useGoToTable();
   return (id: bigint) => {
     invalidateBalanceQueries(queryClient, contracts.chips);
-    void goToTable(id).then(() => queryClient.invalidateQueries({ queryKey: ["readContract"] }));
+    void goToTable(id).then(() => invalidateSeatReads(queryClient));
   };
 }

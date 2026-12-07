@@ -3,9 +3,11 @@
 import { bluffAbi } from "@busted/contracts";
 import { usePathname } from "next/navigation";
 import { type Query, useQueryClient } from "@tanstack/react-query";
-import { type Address, isAddressEqual } from "viem";
+import { sameAddress } from "@busted/game";
+import type { Address } from "viem";
 import { useReadContract } from "wagmi";
 import { contracts } from "@/config/chain";
+import { CONTRACT_READS, contractReadOf } from "@/lib/contract-reads";
 import { markSeatGone } from "@/lib/left-tables";
 import { ACCOUNT_READ } from "@/lib/query-client";
 import { useMyAddress } from "./use-my-address";
@@ -40,14 +42,12 @@ export function useMyTableId(): MyTableId {
 
 function isSeatOf(account: Address, tableId: bigint) {
   return (query: Query) => {
-    const request = query.queryKey[1];
-    if (typeof request !== "object" || request === null) return false;
-    if (!("functionName" in request) || request.functionName !== "tableOf") return false;
-    if (!("args" in request) || !Array.isArray(request.args)) return false;
-    const [player] = request.args as unknown[];
+    const read = contractReadOf(query.queryKey);
+    const [player] = read?.args ?? [];
     return (
+      read?.functionName === "tableOf" &&
       typeof player === "string" &&
-      isAddressEqual(player as Address, account) &&
+      sameAddress(player, account) &&
       query.state.data === tableId
     );
   };
@@ -60,7 +60,7 @@ export function useForgetMyTable() {
     markSeatGone(tableId);
     if (!account) return;
     queryClient.setQueriesData(
-      { queryKey: ["readContract"], predicate: isSeatOf(account, tableId) },
+      { queryKey: CONTRACT_READS, predicate: isSeatOf(account, tableId) },
       0n
     );
   };

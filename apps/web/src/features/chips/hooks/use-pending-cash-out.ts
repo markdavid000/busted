@@ -4,18 +4,14 @@ import { chipTokenAbi } from "@busted/contracts";
 import { useQuery } from "@tanstack/react-query";
 import { type Address, type Hex, type PublicClient, getAbiItem, isAddressEqual } from "viem";
 import { contracts, historyClient } from "@/config/chain";
+import { recentFromBlock } from "@/lib/recent-blocks";
 import { MoveNotReadyError } from "@/lib/errors";
 import { ACCOUNT_READ } from "@/lib/query-client";
 import { forgetCashOut, rememberedCashOuts } from "../lib/pending-cash-outs";
+import { chipsKeys } from "../queries";
 import { useMyAddress } from "@/hooks/use-my-address";
 
-const RECENT_BLOCKS = 9_000n;
-
 const unwrapRequested = getAbiItem({ abi: chipTokenAbi, name: "UnwrapRequested" });
-
-export function pendingCashOutKey(account: Address | undefined) {
-  return ["pending-cash-out", account] as const;
-}
 
 async function recentCashOuts(account: Address): Promise<Hex[]> {
   const head = await historyClient.getBlockNumber();
@@ -23,7 +19,7 @@ async function recentCashOuts(account: Address): Promise<Hex[]> {
     address: contracts.chips,
     event: unwrapRequested,
     args: { receiver: account },
-    fromBlock: head > RECENT_BLOCKS ? head - RECENT_BLOCKS : 0n,
+    fromBlock: recentFromBlock(head),
     toBlock: head,
   });
   return logs.flatMap((log) => (log.args.unwrapRequestId ? [log.args.unwrapRequestId] : []));
@@ -53,7 +49,7 @@ export function usePendingCashOut() {
 
   return useQuery({
     ...ACCOUNT_READ,
-    queryKey: pendingCashOutKey(account),
+    queryKey: chipsKeys.pendingCashOut(account),
     enabled: Boolean(account),
     queryFn: async () => {
       if (!account) throw new MoveNotReadyError();

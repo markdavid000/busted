@@ -9,6 +9,7 @@ import { bluffDeployBlock, contracts, gameClient, logsClient } from "@/config/ch
 import { ACCOUNT_READ } from "@/lib/query-client";
 import { usePlayerProfiles } from "@/hooks/use-player-profiles";
 import { tableCopy } from "../copy";
+import { gameHistoryPlayer, tableKeys } from "../queries";
 import { type GameEnding, toGameEnding } from "../lib/game-end";
 import {
   type FoundGame,
@@ -149,16 +150,16 @@ export function useGameHistoryList(): GameHistoryList {
   const [shown, setShown] = useState(PAGE);
   const log = useQuery({
     ...ACCOUNT_READ,
-    queryKey: ["game-log", me],
+    queryKey: tableKeys.gameLog(me),
     queryFn: me ? () => searchLog(me) : skipToken,
   });
   const memory = log.data;
   const games = useQuery({
-    queryKey: ["game-history", me, memory, shown],
+    queryKey: tableKeys.gameHistory(me, memory, shown),
     queryKeyHashFn: hashFn,
     queryFn: me && memory ? () => readGames(me, memory, shown) : skipToken,
     placeholderData: (previous, previousQuery) =>
-      previousQuery?.queryKey[1] === me ? previous : undefined,
+      previousQuery && gameHistoryPlayer(previousQuery.queryKey) === me ? previous : undefined,
   });
   const players = [
     ...new Set((games.data ?? []).flatMap((game) => game.table.seats.map((seat) => seat.player))),

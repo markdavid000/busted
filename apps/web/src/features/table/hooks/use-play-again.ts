@@ -5,7 +5,7 @@ import { useState } from "react";
 import { type Address, isAddressEqual } from "viem";
 import { useReadContracts } from "wagmi";
 import { contracts } from "@/config/chain";
-import { useAction } from "@/hooks/use-action";
+import { anyConfirming, anyWorking, useAction } from "@/hooks/use-action";
 import { useChipBalance } from "@/hooks/use-chip-balance";
 import { callComputer } from "@/hooks/use-computer-call";
 import { useGoToNewSeat } from "@/hooks/use-go-to-table";
@@ -163,7 +163,7 @@ export function usePlayAgain({
     },
     playing: create.working || goingTo === "new",
     joining: join.working || goingTo === "offer",
-    busy: create.working || join.working || goingTo !== null,
-    confirm: create.confirmInWallet || join.confirmInWallet,
+    busy: anyWorking(create, join) || goingTo !== null,
+    confirm: anyConfirming(create, join),
   };
 }

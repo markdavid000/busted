@@ -8,7 +8,7 @@ import {
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { forgetBlocks, seeBlock } from "@/lib/block-clock";
 import { markLeftTable } from "@/lib/left-tables";
-import { isNotTableRead, useTable } from "./use-table";
+import { useTable } from "./use-table";
 
 vi.mock("@/config/env", () => ({
   publicEnv: { privyAppId: "test-app", sepoliaRpcUrl: "http://127.0.0.1:8545" },
@@ -75,16 +75,6 @@ afterEach(() => {
   readAtBlock = null;
   requests.length = 0;
   vi.clearAllMocks();
-});
-
-describe("isNotTableRead", () => {
-  it("picks every chain read except the table itself, for refreshing after leaving", () => {
-    expect(isNotTableRead({ queryKey: ["readContract", { functionName: "getTable" }] })).toBe(
-      false
-    );
-    expect(isNotTableRead({ queryKey: ["readContract", { functionName: "tableOf" }] })).toBe(true);
-    expect(isNotTableRead({ queryKey: ["readContract"] })).toBe(true);
-  });
 });
 
 describe("useTable", () => {

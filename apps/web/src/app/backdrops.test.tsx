@@ -9,7 +9,7 @@ vi.mock("@/components/layout/app-header", () => ({ AppHeader: () => null }));
 vi.mock("@/features/account", () => ({
   WelcomeGate: ({ children }: { children: ReactNode }) => children,
 }));
-vi.mock("@/components/shared/street-backdrop", () => ({
+vi.mock("@/components/shared/street-backdrop/street-backdrop", () => ({
   StreetBackdrop: () => <div data-testid="street" />,
 }));
 

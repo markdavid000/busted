@@ -3,7 +3,7 @@ import type { Address, ContractFunctionReturnType } from "viem";
 import { type KnownBalance, ONE_CHIP, formatChips, whyUnaffordable } from "@/lib/chips";
 import { isComputerPlayer } from "@/lib/computer-players";
 import { lobbyCopy } from "../copy";
-import { sameAddress } from "@/lib/address";
+import { sameAddress } from "@busted/game";
 
 export type TableView = ContractFunctionReturnType<typeof bluffAbi, "view", "openTables">[number];
 

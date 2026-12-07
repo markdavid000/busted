@@ -3,7 +3,7 @@
 import { chipFaucetAbi } from "@busted/contracts";
 import { useEffect, useState } from "react";
 import { contracts } from "@/config/chain";
-import { useAction } from "@/hooks/use-action";
+import { anyConfirming, anyWorking, useAction } from "@/hooks/use-action";
 import { useSendMove } from "@/hooks/use-send-move";
 import { PRESET_AVATARS, type PresetAvatar } from "@/lib/avatar";
 import { isValidNickname } from "@/lib/nickname";
@@ -63,7 +63,7 @@ export function useProfileEdit() {
     onDone: finish,
   });
 
-  const saving = saveNickname.working || saveFace.working;
+  const saving = anyWorking(saveNickname, saveFace);
 
   return {
     panel,
@@ -74,7 +74,7 @@ export function useProfileEdit() {
     saving,
     savingName: saveNickname.working,
     savingFace: saveFace.working,
-    confirmInWallet: saveNickname.confirmInWallet || saveFace.confirmInWallet,
+    confirmInWallet: anyConfirming(saveNickname, saveFace),
     canSaveName: ready && !saving && !taken,
     editName: () => {
       setNickname(current);

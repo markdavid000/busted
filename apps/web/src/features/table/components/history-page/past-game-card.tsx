@@ -4,7 +4,8 @@ import { formatChips } from "@/lib/chips";
 import { cn } from "cn";
 import { tableCopy } from "../../copy";
 import type { HistoryGame } from "../../lib/game-log";
-import { chipsLabel, RESULT_TONE, startedLabel } from "./past-game-labels";
+import { chipsLabel, startedLabel } from "../../lib/past-game-labels";
+import { resultToneVariants } from "../table-variants";
 
 interface PastGameCardProps {
   game: HistoryGame;
@@ -29,7 +30,7 @@ export function PastGameCard({ game, faceOf, onOpen }: PastGameCardProps) {
           <span
             className={cn(
               "rounded-full px-3 py-0.5 font-game text-sm",
-              RESULT_TONE[outcome.result]
+              resultToneVariants({ result: outcome.result })
             )}
           >
             {tableCopy.pastResult[outcome.result]}

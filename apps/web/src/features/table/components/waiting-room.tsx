@@ -7,8 +7,14 @@ import { CountdownBadge } from "@/components/shared/countdown-badge";
 import { useMediaQuery } from "@/hooks/use-media-query";
 import { useThemeColors } from "@/hooks/use-theme-colors";
 import { tableCopy } from "../copy";
-import type { useWaitingRoom } from "../hooks/use-waiting-room";
-import { seatLayout } from "../lib/seat-layout";
+import type { WaitingRoomState } from "../hooks/use-waiting-room";
+import {
+  PHONE_LAYOUT_QUERY,
+  POT_STACKS,
+  bottomSeat,
+  opponentSeats,
+  seatLayout,
+} from "../lib/seat-layout";
 import { useTipsOnFirstVisit } from "../hooks/use-tips-dialog";
 import { GameBoard } from "./board/game-board";
 import { ComputerSeat } from "./computer-seat";
@@ -16,29 +22,17 @@ import { RemoveGuestButton } from "./remove-guest-button";
 import { CopyInviteButton } from "./copy-invite-button";
 import { InviteSeat } from "./invite-seat";
 import { SeatBadge } from "./seat-badge";
+import { seatSlotVariants } from "./table-variants";
 import { workingLabel } from "@/hooks/use-action";
 
-type Room = NonNullable<ReturnType<typeof useWaitingRoom>["view"]>;
-
-const SLOT: Record<"top" | "left" | "right" | "bottom", string> = {
-  top: "col-start-2 row-start-1 justify-self-center",
-  left: "col-start-1 row-start-2 justify-self-end",
-  right: "col-start-3 row-start-2 justify-self-start",
-  bottom: "col-start-2 row-start-3 justify-self-center",
-};
-
-const POT_STACKS = 6;
-const PHONE = "(max-width: 40rem)";
-const OPPONENT_ORDER = ["left", "top", "right"] as const;
-
 interface WaitingRoomProps {
-  room: Room;
+  room: WaitingRoomState;
 }
 
 export function WaitingRoom({ room }: WaitingRoomProps) {
   useTipsOnFirstVisit();
   const colors = useThemeColors();
-  const phone = useMediaQuery(PHONE);
+  const phone = useMediaQuery(PHONE_LAYOUT_QUERY);
   const { table, seats } = room;
   const seatCount = table.seatCount;
   const mySeat = Math.max(
@@ -49,11 +43,8 @@ export function WaitingRoom({ room }: WaitingRoomProps) {
   const taken = layout.slice(0, seats.length);
   const waiting = table.status === "waiting";
   const label = (working: string) => workingLabel(room.confirm, working);
-  const opponents = OPPONENT_ORDER.flatMap((side) => {
-    const index = layout.findIndex((placement) => placement.side === side);
-    return index >= 0 ? [index] : [];
-  });
-  const bottomIndex = layout.findIndex((placement) => placement.side === "bottom");
+  const opponents = opponentSeats(layout);
+  const bottomIndex = bottomSeat(layout);
   const seatAt = (index: number, compact: boolean) => {
     const seat = seats[index];
     return (
@@ -141,7 +132,7 @@ export function WaitingRoom({ room }: WaitingRoomProps) {
       ) : (
         <div className="grid min-h-0 w-full flex-1 grid-cols-[minmax(5rem,auto)_minmax(0,1fr)_minmax(5rem,auto)] grid-rows-[auto_minmax(0,1fr)_auto] items-center gap-3">
           {layout.map((placement, index) => (
-            <div key={placement.side} className={SLOT[placement.side]}>
+            <div key={placement.side} className={seatSlotVariants({ side: placement.side })}>
               {seatAt(index, false)}
             </div>
           ))}

@@ -7,14 +7,12 @@ import { Cowrie } from "@/components/shared/cowrie";
 import { PatternFrame } from "@/components/shared/pattern-band";
 import { formatChips } from "@/lib/chips";
 import { tableCopy } from "../copy";
-import type { useWaitingRoom } from "../hooks/use-waiting-room";
+import type { WaitingRoomState } from "../hooks/use-waiting-room";
 import { BackToLobby } from "./back-to-lobby";
 import { workingLabel } from "@/hooks/use-action";
 
-type Room = NonNullable<ReturnType<typeof useWaitingRoom>["view"]>;
-
 interface VisitorViewProps {
-  room: Room;
+  room: WaitingRoomState;
 }
 
 export function VisitorView({ room }: VisitorViewProps) {

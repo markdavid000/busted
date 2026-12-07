@@ -1,124 +1,14 @@
 "use client";
 
 import { cn } from "cn";
-import { motion } from "motion/react";
-import { useCalmMotion } from "@/hooks/use-calm-motion";
-import { DieFace } from "@/components/shared/die";
 import { PatternBand } from "@/components/shared/pattern-band";
-import { isValidFace } from "@busted/game";
 import { tableCopy } from "../copy";
 import type { RoundHistoryState } from "../hooks/use-round-history";
-import type { HistoryBid, RoundEnd } from "../lib/round-history";
-import { RetryButton } from "@/components/shared/retry-button";
-import { bidWords } from "../lib/face-words";
-
-type NameOf = (player: string) => string;
-
-function endLine(end: RoundEnd, nameOf: NameOf): string {
-  if (end.kind === "timeout") return tableCopy.historyTimedOut(nameOf(end.player));
-  return end.holds
-    ? tableCopy.historyHeld(nameOf(end.loser))
-    : tableCopy.historyCaught(nameOf(end.loser));
-}
-
-const SLIP =
-  "rounded-xl bg-cowrie/10 px-3 py-2 shadow-[inset_0_1px_0_rgb(255_255_255/0.08),0_2px_0_0_rgb(0_0_0/0.25)]";
-
-interface BidLineProps {
-  bid: HistoryBid;
-  nameOf: NameOf;
-  latest: boolean;
-}
-
-function BidLine({ bid, nameOf, latest }: BidLineProps) {
-  const calm = useCalmMotion();
-  return (
-    <motion.li
-      initial={calm ? false : { opacity: 0, x: -14, scale: 0.9 }}
-      animate={{ opacity: 1, x: 0, scale: 1 }}
-      transition={{ type: "spring", stiffness: 420, damping: 22 }}
-      className={cn(
-        "flex items-center gap-2",
-        SLIP,
-        latest && "bg-seat-yellow text-seat-yellow-foreground"
-      )}
-    >
-      <span className="min-w-0 truncate">{tableCopy.historyBidder(nameOf(bid.player))}</span>
-      <span className="sr-only">{bidWords(bid)}</span>
-      <span aria-hidden className="ml-auto flex shrink-0 items-center gap-1.5 font-game">
-        {tableCopy.timesMark(bid.quantity)}
-        {isValidFace(bid.face) ? <DieFace face={bid.face} className="size-6" /> : null}
-      </span>
-    </motion.li>
-  );
-}
-
-interface RoundHistoryListProps {
-  history: RoundHistoryState;
-  nameOf: NameOf;
-}
-
-export function RoundHistoryList({ history, nameOf }: RoundHistoryListProps) {
-  if (history.status === "loading") {
-    return (
-      <span
-        role="status"
-        className="block h-8 w-full animate-pulse rounded-xl bg-cowrie/15 calm:animate-none"
-      >
-        <span className="sr-only">{tableCopy.loading}</span>
-      </span>
-    );
-  }
-  if (history.status === "failed") {
-    return (
-      <div className="flex flex-col items-start gap-2">
-        <p className="text-cowrie/80">{tableCopy.historyProblem}</p>
-        <RetryButton size="small" onClick={history.retry} />
-      </div>
-    );
-  }
-  return (
-    <div className="flex flex-col gap-4">
-      {history.rounds.map((round, index) => (
-        <section key={round.round} className="flex flex-col gap-1.5">
-          <h3 className="font-game text-xs tracking-wider text-cowrie/70 uppercase">
-            {tableCopy.historyRound(round.round)}
-          </h3>
-          {index === 0 ? (
-            round.bids.length > 0 ? (
-              <ul className="flex flex-col gap-1.5">
-                {round.bids.map((bid, at) => (
-                  <BidLine
-                    key={`${at}-${bid.player}`}
-                    bid={bid}
-                    nameOf={nameOf}
-                    latest={at === round.bids.length - 1 && !round.end}
-                  />
-                ))}
-              </ul>
-            ) : round.end ? null : (
-              <p
-                className={cn(
-                  SLIP,
-                  "border border-dashed border-cowrie/30 bg-transparent text-cowrie/70 shadow-none"
-                )}
-              >
-                {tableCopy.historyNoBids}
-              </p>
-            )
-          ) : null}
-          {round.end ? (
-            <p className={cn(SLIP, "leading-snug")}>{endLine(round.end, nameOf)}</p>
-          ) : null}
-        </section>
-      ))}
-    </div>
-  );
-}
+import { RoundHistoryList } from "./round-history-list";
 
 interface RoundHistoryProps {
   history: RoundHistoryState;
-  nameOf: NameOf;
+  nameOf: (player: string) => string;
 }
 
 export function RoundHistory({ history, nameOf }: RoundHistoryProps) {
