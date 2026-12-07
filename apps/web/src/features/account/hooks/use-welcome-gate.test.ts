@@ -19,10 +19,8 @@ let seatId: bigint | null = null;
 vi.mock("@/hooks/use-my-table-id", () => ({
   useMyTableId: () => ({ status: "ready", id: seatId }),
 }));
-vi.mock("@/hooks/use-left-tables", () => ({
-  forgetGoneSeats: vi.fn(),
-  useIsSeatGone: () => false,
-}));
+vi.mock("@/hooks/use-is-seat-gone", () => ({ useIsSeatGone: () => false }));
+vi.mock("@/lib/left-tables", () => ({ forgetGoneSeats: vi.fn() }));
 vi.mock("../lib/session-client", () => ({ closeSession: vi.fn() }));
 
 afterEach(() => {

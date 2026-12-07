@@ -3,13 +3,14 @@
 import { cn } from "cn";
 import { motion } from "motion/react";
 import { useCalmMotion } from "@/hooks/use-calm-motion";
-import { ActionButton } from "@/components/shared/action-button";
 import { DieFace } from "@/components/shared/die";
 import { PatternBand } from "@/components/shared/pattern-band";
 import { isValidFace } from "@busted/game";
 import { tableCopy } from "../copy";
 import type { RoundHistoryState } from "../hooks/use-round-history";
 import type { HistoryBid, RoundEnd } from "../lib/round-history";
+import { RetryButton } from "@/components/shared/retry-button";
+import { bidWords } from "../lib/face-words";
 
 type NameOf = (player: string) => string;
 
@@ -23,7 +24,13 @@ function endLine(end: RoundEnd, nameOf: NameOf): string {
 const SLIP =
   "rounded-xl bg-cowrie/10 px-3 py-2 shadow-[inset_0_1px_0_rgb(255_255_255/0.08),0_2px_0_0_rgb(0_0_0/0.25)]";
 
-function BidLine({ bid, nameOf, latest }: { bid: HistoryBid; nameOf: NameOf; latest: boolean }) {
+interface BidLineProps {
+  bid: HistoryBid;
+  nameOf: NameOf;
+  latest: boolean;
+}
+
+function BidLine({ bid, nameOf, latest }: BidLineProps) {
   const calm = useCalmMotion();
   return (
     <motion.li
@@ -37,9 +44,7 @@ function BidLine({ bid, nameOf, latest }: { bid: HistoryBid; nameOf: NameOf; lat
       )}
     >
       <span className="min-w-0 truncate">{tableCopy.historyBidder(nameOf(bid.player))}</span>
-      <span className="sr-only">
-        {tableCopy.bid(bid.quantity, tableCopy.faceWords[bid.face - 1] ?? String(bid.face))}
-      </span>
+      <span className="sr-only">{bidWords(bid)}</span>
       <span aria-hidden className="ml-auto flex shrink-0 items-center gap-1.5 font-game">
         {tableCopy.timesMark(bid.quantity)}
         {isValidFace(bid.face) ? <DieFace face={bid.face} className="size-6" /> : null}
@@ -48,13 +53,12 @@ function BidLine({ bid, nameOf, latest }: { bid: HistoryBid; nameOf: NameOf; lat
   );
 }
 
-export function RoundHistoryList({
-  history,
-  nameOf,
-}: {
+interface RoundHistoryListProps {
   history: RoundHistoryState;
   nameOf: NameOf;
-}) {
+}
+
+export function RoundHistoryList({ history, nameOf }: RoundHistoryListProps) {
   if (history.status === "loading") {
     return (
       <span
@@ -69,9 +73,7 @@ export function RoundHistoryList({
     return (
       <div className="flex flex-col items-start gap-2">
         <p className="text-cowrie/80">{tableCopy.historyProblem}</p>
-        <ActionButton tone="quiet" size="small" icon="target" onClick={history.retry}>
-          {tableCopy.tryAgain}
-        </ActionButton>
+        <RetryButton size="small" onClick={history.retry} />
       </div>
     );
   }
@@ -114,7 +116,12 @@ export function RoundHistoryList({
   );
 }
 
-export function RoundHistory({ history, nameOf }: { history: RoundHistoryState; nameOf: NameOf }) {
+interface RoundHistoryProps {
+  history: RoundHistoryState;
+  nameOf: NameOf;
+}
+
+export function RoundHistory({ history, nameOf }: RoundHistoryProps) {
   return (
     <div className="[perspective:900px]">
       <details

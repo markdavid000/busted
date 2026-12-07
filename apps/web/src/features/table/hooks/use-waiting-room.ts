@@ -1,7 +1,6 @@
 "use client";
 
 import { bluffAbi } from "@busted/contracts";
-import { usePrivy } from "@privy-io/react-auth";
 import { useQueryClient } from "@tanstack/react-query";
 import { invalidateBalanceQueries } from "@zama-fhe/sdk/query";
 import { useRouter } from "next/navigation";
@@ -12,15 +11,15 @@ import { useAction } from "@/hooks/use-action";
 import { useFollowChain } from "@/hooks/use-block-clock";
 import { useChipBalance } from "@/hooks/use-chip-balance";
 import { callComputer } from "@/hooks/use-computer-call";
-import { markLeftTable } from "@/hooks/use-left-tables";
 import { useForgetMyTable, useMyTableId } from "@/hooks/use-my-table-id";
 import { useNow } from "@/hooks/use-now";
 import { usePlayerProfiles } from "@/hooks/use-player-profiles";
 import { useProveInvite } from "@/hooks/use-prove-invite";
 import { useSendMove } from "@/hooks/use-send-move";
 import { useTakeSeat } from "@/hooks/use-take-seat";
-import { type KnownBalance, formatChips, whyUnaffordable } from "@/lib/chips";
+import { formatChips, toKnownBalance, whyUnaffordable } from "@/lib/chips";
 import { isComputerPlayer } from "@/lib/computer-players";
+import { markLeftTable } from "@/lib/left-tables";
 import { notify } from "@/lib/notify";
 import { tableLink } from "@/lib/table-links";
 import { tableCopy } from "../copy";
@@ -34,16 +33,15 @@ import { isNotTableRead, useTable } from "./use-table";
 import { useTableEvents } from "./use-table-events";
 import { useWorkingNotice } from "./use-working-notice";
 import { useTableKeeper } from "./use-table-keeper";
+import { useMyAddress } from "@/hooks/use-my-address";
+import { sameAddress } from "@/lib/address";
+import { routes } from "@/config/routes";
 
 const TICK_MS = 1_000;
 const MIN_PLAYERS = 2;
 
-function same(a: string | undefined, b: string | undefined): boolean {
-  return Boolean(a && b) && a?.toLowerCase() === b?.toLowerCase();
-}
-
 function roleOf(table: Table, me: string | undefined): Role {
-  const seat = table.seats.find((entry) => same(entry.player, me));
+  const seat = table.seats.find((entry) => sameAddress(entry.player, me));
   if (!seat) return "visitor";
   return seat.isHost ? "host" : "guest";
 }
@@ -53,8 +51,7 @@ export function useWaitingRoom(id: bigint) {
   const router = useRouter();
   const forgetMyTable = useForgetMyTable();
   const queryClient = useQueryClient();
-  const { user } = usePrivy();
-  const me = user?.wallet?.address as Address | undefined;
+  const me = useMyAddress();
   const read = useTable(id, { onScreen: true });
   const live = read.status === "ready" ? read.table : null;
   const [departingFrom, setDepartingFrom] = useState<Table | null>(null);
@@ -178,7 +175,7 @@ export function useWaitingRoom(id: bigint) {
       forgetMyTable(id);
       invalidateBalanceQueries(queryClient, contracts.chips);
       void queryClient.invalidateQueries({ queryKey: ["readContract"], predicate: isNotTableRead });
-      router.replace("/play");
+      router.replace(routes.play);
     },
   });
 
@@ -196,7 +193,7 @@ export function useWaitingRoom(id: bigint) {
       markLeftTable(id);
       forgetMyTable(id);
       invalidateBalanceQueries(queryClient, contracts.chips);
-      router.replace("/play");
+      router.replace(routes.play);
     },
   });
 
@@ -232,8 +229,9 @@ export function useWaitingRoom(id: bigint) {
   const showPending = pendingReady !== null && !readyConfirmed;
   const seats = table.seats.map((seat) => ({
     ...seat,
-    ready: same(seat.player, me) && showPending && pendingReady ? pendingReady.value : seat.ready,
-    isMe: same(seat.player, me),
+    ready:
+      sameAddress(seat.player, me) && showPending && pendingReady ? pendingReady.value : seat.ready,
+    isMe: sameAddress(seat.player, me),
     isComputer: isComputerPlayer(seat.player),
     name: nameOf(seat.player),
     avatarSrc: profiles.status === "ready" ? profiles.profileOf(seat.player)?.avatarSrc : undefined,
@@ -242,12 +240,7 @@ export function useWaitingRoom(id: bigint) {
   const computerSeat = seats.find((seat) => seat.isComputer);
   if (computerSeat && !hadComputer) setHadComputer(true);
   const stillWaiting = table.status === "waiting";
-  const known: KnownBalance =
-    balance.status === "ready"
-      ? { status: "ready", amount: balance.amount }
-      : balance.status === "loading"
-        ? { status: "loading" }
-        : { status: "unknown" };
+  const known = toKnownBalance(balance);
   const unaffordable = whyUnaffordable(table.buyIn, known);
   const mine = seats.find((seat) => seat.isMe);
   const timeLeft = Math.max(table.deadline - now, 0);
@@ -304,7 +297,7 @@ export function useWaitingRoom(id: bigint) {
       canRemove: (player: string) =>
         role === "host" &&
         table.status === "waiting" &&
-        table.seats.some((seat) => same(seat.player, player) && !seat.isHost && !seat.ready),
+        table.seats.some((seat) => sameAddress(seat.player, player) && !seat.isHost && !seat.ready),
       removePlayer: (player: Address) => remove.start(player),
       closing: close.working,
       joining: join.working || (seatTaken && role === "visitor"),

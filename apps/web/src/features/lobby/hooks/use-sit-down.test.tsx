@@ -2,7 +2,6 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { act, renderHook, waitFor } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { contracts } from "@/config/chain";
 import { ONE_CHIP } from "@/lib/chips";
 import type { LobbyTable } from "../lib/tables";
 import { QUICK_PLAY_SEATS, pickTableToJoin, useSitDown } from "./use-sit-down";
@@ -24,27 +23,19 @@ const ACCOUNT = "0x00000000000000000000000000000000000a11ce";
 const takeSeat = vi.fn();
 const push = vi.fn();
 const router = { push };
-const invalidateBalanceQueries = vi.fn();
 
 vi.mock("next/navigation", () => ({ useRouter: () => router }));
 vi.mock("@/hooks/use-take-seat", () => ({ useTakeSeat: () => takeSeat }));
 let arrive: () => void = () => undefined;
 const headingTo = vi.fn();
 vi.mock("@/hooks/use-go-to-table", () => ({
-  useGoToTable: () => (id: bigint) =>
-    new Promise<void>((resolve) => {
-      headingTo(id);
-      arrive = () => {
-        push(`/table/${id}`);
-        resolve();
-      };
-      if (!holdArrival) arrive();
-    }),
+  useGoToNewSeat: () => (id: bigint) => {
+    headingTo(id);
+    arrive = () => push(`/table/${id}`);
+    if (!holdArrival) arrive();
+  },
 }));
 let holdArrival = false;
-vi.mock("@zama-fhe/sdk/query", () => ({
-  invalidateBalanceQueries: (...args: unknown[]) => invalidateBalanceQueries(...args),
-}));
 
 function table(id: bigint, players: number, seats: number, buyIn: bigint): LobbyTable {
   return {
@@ -102,7 +93,7 @@ describe("pickTableToJoin", () => {
 });
 
 describe("useSitDown", () => {
-  it("takes the player to their new table once seated, and refreshes their chips", async () => {
+  it("takes the player to their new table once seated", async () => {
     const { result } = render();
     act(() =>
       result.current.create({
@@ -117,7 +108,7 @@ describe("useSitDown", () => {
       { kind: "create", seatCount: 3, buyIn: 10n * ONE_CHIP, isPrivate: true },
       expect.any(Function)
     );
-    expect(invalidateBalanceQueries).toHaveBeenCalledWith(expect.anything(), contracts.chips);
+    expect(headingTo).toHaveBeenCalledExactlyOnceWith(12n);
   });
 
   it("plays now by joining the fullest matching table", async () => {

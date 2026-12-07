@@ -76,7 +76,7 @@ Everything below is stored onchain as a Zama **encrypted handle**. The contracts
 4. **Calling a bluff.** `callBluff` marks every die in play as publicly decryptable (`FHE.makePubliclyDecryptable`). Anyone can then fetch the clear values from Zama's decryption network, together with a signed proof.
 5. **Settling with a proof.** `settleReveal(id, clearValues, proof)` only accepts the values with Zama's signature (`FHE.checkSignatures`). Nobody can pass off made-up dice as the result. The contract counts the bid face plus the wild ones, and takes a die from whoever was wrong.
 
-The computer opponent follows the same path: it decrypts only its own dice through the same relayer ([`apps/bot/src/own-dice.ts`](apps/bot/src/own-dice.ts)). When it was tested asking for another player's die, the relayer refused.
+The computer opponent follows the same path: it decrypts only its own dice through the same relayer ([`apps/bot/src/decryption.ts`](apps/bot/src/decryption.ts)). When it was tested asking for another player's die, the relayer refused.
 
 ### 1.2 Your chip balance (confidential USDT)
 

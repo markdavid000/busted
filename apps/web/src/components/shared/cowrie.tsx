@@ -3,7 +3,12 @@ import { useId } from "react";
 
 const TEETH = [-15, -9, -3, 3, 9, 15];
 
-export function Cowrie({ size = 28, className }: { size?: number; className?: string }) {
+interface CowrieProps {
+  size?: number;
+  className?: string;
+}
+
+export function Cowrie({ size = 28, className }: CowrieProps) {
   const id = useId();
   const body = `${id}-body`;
   const gloss = `${id}-gloss`;

@@ -6,6 +6,7 @@ import { PatternFrame } from "@/components/shared/pattern-band";
 import { RaisedCard } from "@/components/shared/raised-card";
 import { TileLink } from "@/components/shared/tile-link";
 import { rulesCopy } from "../copy";
+import { routes } from "@/config/routes";
 
 const DICE_PER_PLAYER: readonly { players: number; faces: readonly Face[] }[] = [
   { players: 2, faces: [3, 5, 2, 6] },
@@ -20,7 +21,12 @@ const WILD_EXAMPLE: readonly { face: Face; counts: boolean }[] = [
   { face: 4, counts: true },
 ];
 
-function Section({ title, children }: { title: string; children: ReactNode }) {
+interface SectionProps {
+  title: string;
+  children: ReactNode;
+}
+
+function Section({ title, children }: SectionProps) {
   return (
     <RaisedCard className="p-5">
       <section aria-label={title} className="flex flex-col gap-3">
@@ -31,7 +37,12 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
   );
 }
 
-function Points({ items, ordered = false }: { items: readonly string[]; ordered?: boolean }) {
+interface PointsProps {
+  items: readonly string[];
+  ordered?: boolean;
+}
+
+function Points({ items, ordered = false }: PointsProps) {
   const List = ordered ? "ol" : "ul";
   return (
     <List className={cn("flex flex-col gap-2 pl-5", ordered ? "list-decimal" : "list-disc")}>
@@ -119,10 +130,10 @@ export function HowToPlay() {
           <Points items={rulesCopy.fair} />
         </Section>
         <div className="flex flex-wrap justify-center gap-3 pt-2">
-          <TileLink href="/play" tone="red" icon="play">
+          <TileLink href={routes.play} tone="red" icon="play">
             {rulesCopy.play}
           </TileLink>
-          <TileLink href="/fairness" tone="blue" icon="lock">
+          <TileLink href={routes.fairness} tone="blue" icon="lock">
             {rulesCopy.whyFair}
           </TileLink>
         </div>

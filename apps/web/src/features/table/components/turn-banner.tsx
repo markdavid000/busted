@@ -4,7 +4,12 @@ import { cn } from "cn";
 import { Appear } from "@/components/shared/appear";
 import { WOODEN_BADGE } from "./badge-styles";
 
-export function TurnBanner({ line, quiet }: { line: string | null; quiet: boolean }) {
+interface TurnBannerProps {
+  line: string | null;
+  quiet: boolean;
+}
+
+export function TurnBanner({ line, quiet }: TurnBannerProps) {
   return (
     <div
       role="status"

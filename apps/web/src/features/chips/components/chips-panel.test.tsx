@@ -4,6 +4,7 @@ import { ONE_CHIP } from "@/lib/chips";
 import { chipsCopy } from "../copy";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { ChipsPanel } from "./chips-panel";
+import { actionCopy } from "@/lib/copy";
 
 vi.mock("@/hooks/use-sound", () => ({ useSound: () => ({ play: vi.fn(), stop: vi.fn() }) }));
 
@@ -17,7 +18,7 @@ type Panel = Parameters<typeof ChipsPanel>[0]["panel"];
 
 const base: Panel = {
   balance: { status: "ready", amount: 150n * ONE_CHIP },
-  claim: { status: "ready", claim, working: false, confirmInWallet: false },
+  claim: { status: "ready", claim, working: false, label: chipsCopy.claimWorking },
   cashOut: {
     dollars: 0n,
     publicRecord: "https://sepolia.etherscan.io/token/0xdo?a=0xme",
@@ -89,7 +90,7 @@ describe("ChipsPanel", () => {
     panel = { ...base, balance: { status: "failed", retry }, canCashOut: false };
     showPanel();
     expect(screen.getByText(chipsCopy.balanceProblem)).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: chipsCopy.tryAgain }));
+    fireEvent.click(screen.getByRole("button", { name: actionCopy.tryAgain }));
     expect(retry).toHaveBeenCalledOnce();
   });
 
@@ -114,7 +115,7 @@ describe("ChipsPanel", () => {
     panel = { ...base, claim: { status: "failed", retry } };
     showPanel();
     expect(screen.getByText(chipsCopy.claimProblem)).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: chipsCopy.tryAgain }));
+    fireEvent.click(screen.getByRole("button", { name: actionCopy.tryAgain }));
     expect(retry).toHaveBeenCalledOnce();
   });
 
@@ -124,7 +125,7 @@ describe("ChipsPanel", () => {
     showPanel();
     expect(screen.getByText(chipsCopy.pendingProblem)).toBeInTheDocument();
     expect(screen.getByRole("button", { name: chipsCopy.cashOut })).toBeDisabled();
-    fireEvent.click(screen.getByRole("button", { name: chipsCopy.tryAgain }));
+    fireEvent.click(screen.getByRole("button", { name: actionCopy.tryAgain }));
     expect(pendingRetry).toHaveBeenCalledOnce();
   });
 

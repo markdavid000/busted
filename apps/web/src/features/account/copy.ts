@@ -14,7 +14,6 @@ export const accountCopy = {
   ownWallet: "I already have a wallet",
   signingIn: "Signing you in…",
   signInProblem: "We could not sign you in. Please try again.",
-  tryAgain: "Try again",
   claimCheckProblem: "We could not check your free chips.",
   cancelled: "Sign in cancelled",
   refreshing: "Welcome back. Getting your seat ready…",
@@ -53,5 +52,4 @@ export const accountCopy = {
   welcomeSave: "Save",
   welcomeSaveWorking: "Saving your name and face…",
   welcomeSaveDone: "Welcome to the table.",
-  confirmInWallet: "Confirm in your wallet",
 } as const;

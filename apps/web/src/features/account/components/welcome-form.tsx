@@ -11,6 +11,7 @@ import { accountCopy } from "../copy";
 import { useWelcome } from "../hooks/use-welcome";
 import { FacePicker } from "./face-picker";
 import { NicknameInput } from "./nickname-input";
+import { workingLabel } from "@/hooks/use-action";
 
 const OPPONENT_FACE = 11;
 
@@ -116,9 +117,7 @@ export function WelcomeForm() {
             sound="shekere"
             disabled={!welcome.canSave}
             working={welcome.working}
-            workingLabel={
-              welcome.confirmInWallet ? accountCopy.confirmInWallet : welcome.workingLabel
-            }
+            workingLabel={workingLabel(welcome.confirmInWallet, welcome.workingLabel)}
           >
             {welcome.submitLabel}
           </ActionButton>

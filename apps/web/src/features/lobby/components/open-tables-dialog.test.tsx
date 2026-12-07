@@ -1,7 +1,7 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { ONE_CHIP } from "@/lib/chips";
-import { errorCopy } from "@/lib/copy";
+import { errorCopy, actionCopy } from "@/lib/copy";
 import { type Notice, onNotice } from "@/lib/notify";
 import { lobbyCopy } from "../copy";
 import type { OpenTables } from "../hooks/use-open-tables";
@@ -75,7 +75,7 @@ describe("OpenTablesDialog", () => {
     const retry = vi.fn();
     const dialog = show({ status: "failed", retry });
     expect(within(dialog).getByText(lobbyCopy.openTablesProblem)).toBeInTheDocument();
-    fireEvent.click(within(dialog).getByRole("button", { name: lobbyCopy.tryAgain }));
+    fireEvent.click(within(dialog).getByRole("button", { name: actionCopy.tryAgain }));
     expect(retry).toHaveBeenCalledOnce();
   });
 

@@ -1,8 +1,9 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
 import { publicEnv } from "@/config/env";
 import { type ComputerOutcome, requestComputer } from "@/lib/computer-seat";
+import { createStore } from "@/lib/create-store";
+import { useStore } from "./use-store";
 
 export interface ComputerCall {
   tableId: bigint;
@@ -11,25 +12,15 @@ export interface ComputerCall {
   answeredAt: number | null;
 }
 
-let current: ComputerCall | null = null;
-const listeners = new Set<() => void>();
-
-function set(next: ComputerCall | null) {
-  current = next;
-  listeners.forEach((listener) => listener());
-}
+const call = createStore<ComputerCall | null>(null);
 
 function update(tableId: bigint, change: Partial<ComputerCall>) {
-  if (current?.tableId === tableId) set({ ...current, ...change });
-}
-
-function subscribe(listener: () => void) {
-  listeners.add(listener);
-  return () => listeners.delete(listener);
+  const current = call.get();
+  if (current?.tableId === tableId) call.set({ ...current, ...change });
 }
 
 export function callComputer(tableId: bigint) {
-  set({ tableId, phase: "asking", outcome: null, answeredAt: null });
+  call.set({ tableId, phase: "asking", outcome: null, answeredAt: null });
   void requestComputer({
     botUrl: publicEnv.botUrl,
     tableId,
@@ -43,13 +34,9 @@ export function callComputer(tableId: bigint) {
 }
 
 export function finishComputerCall(tableId: bigint) {
-  if (current?.tableId === tableId) set(null);
+  if (call.get()?.tableId === tableId) call.set(null);
 }
 
 export function useComputerCall(): ComputerCall | null {
-  return useSyncExternalStore(
-    subscribe,
-    () => current,
-    () => null
-  );
+  return useStore(call, null);
 }

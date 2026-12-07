@@ -1,3 +1,4 @@
+import { PRESET_AVATAR_COUNT, sameAddress } from "@busted/game";
 import { type Address, parseEther } from "viem";
 import type { Log } from "./log";
 
@@ -30,7 +31,6 @@ export const MOST_PLAYERS = NAMES.length + SPARES.length;
 const BANK_FLOOR = parseEther("0.05");
 const TOP_UP_BELOW = parseEther("0.01");
 const TOP_UP_TO = parseEther("0.02");
-const PRESET_FACES = 12;
 
 export interface PoolChain {
   balanceOf(address: Address): Promise<bigint>;
@@ -98,8 +98,9 @@ export function createPlayerPool({
   async function topUp(address: Address) {
     const balance = await chain.balanceOf(address);
     if (balance >= TOP_UP_BELOW) return;
-    await chain.fund(address, TOP_UP_TO - balance);
-    log.info("topped up", { player: address, balance: (TOP_UP_TO - balance).toString() });
+    const amount = TOP_UP_TO - balance;
+    await chain.fund(address, amount);
+    log.info("topped up", { player: address, amount: amount.toString() });
   }
 
   async function chooseName(index: number, address: Address): Promise<string> {
@@ -123,7 +124,7 @@ export function createPlayerPool({
     await topUp(address);
     const name = saved === "" ? await chooseName(index, address) : saved;
     if (saved === "") {
-      await chain.setProfile(index, name, ((index - 1) % PRESET_FACES) + 1);
+      await chain.setProfile(index, name, ((index - 1) % PRESET_AVATAR_COUNT) + 1);
       log.info("named", { player: address, reason: name });
     }
     const player = { index, address, name };
@@ -172,7 +173,7 @@ export function createPlayerPool({
       busy.delete(index);
     },
     owns(address: string): boolean {
-      return players.some((player) => player.toLowerCase() === address.toLowerCase());
+      return players.some((player) => sameAddress(player, address));
     },
     async finishGame(index: number): Promise<void> {
       const player = known.get(index);

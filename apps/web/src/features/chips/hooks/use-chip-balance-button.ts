@@ -11,11 +11,7 @@ export function useChipBalanceButton() {
   const panel = useChipsPanel();
   const { claim, cashOut } = panel;
   const claiming = claim.status === "ready" && claim.working;
-  const workingLabel = claiming
-    ? claim.confirmInWallet
-      ? chipsCopy.confirmInWallet
-      : chipsCopy.claimWorking
-    : chipsCopy.cashOutWorking;
+  const workingLabel = claiming ? claim.label : chipsCopy.cashOutWorking;
   return {
     balance,
     panel,

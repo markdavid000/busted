@@ -9,6 +9,19 @@ import type { LobbyTable } from "../lib/tables";
 import { EmptyTablesArt } from "./empty-tables-art";
 import { OpenTableCard } from "./open-table-card";
 import { holdOpenWhile } from "@/lib/hold-open";
+import { ErrorState } from "@/components/shared/error-state";
+
+interface OpenTablesDialogProps {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  openTables: OpenTables;
+  problemFor: (buyIn: bigint) => string | null;
+  busy: boolean;
+  busyLabel: string;
+  onJoin: (table: LobbyTable) => void;
+  onQuickPlay: () => void;
+  onCreate: () => void;
+}
 
 export function OpenTablesDialog({
   open,
@@ -20,17 +33,7 @@ export function OpenTablesDialog({
   onJoin,
   onQuickPlay,
   onCreate,
-}: {
-  open: boolean;
-  onOpenChange: (open: boolean) => void;
-  openTables: OpenTables;
-  problemFor: (buyIn: bigint) => string | null;
-  busy: boolean;
-  busyLabel: string;
-  onJoin: (table: LobbyTable) => void;
-  onQuickPlay: () => void;
-  onCreate: () => void;
-}) {
+}: OpenTablesDialogProps) {
   return (
     <Dialog open={open} onOpenChange={holdOpenWhile(busy, busyLabel, onOpenChange)}>
       <DialogContent aria-describedby={undefined} className="sm:max-w-6xl">
@@ -78,12 +81,7 @@ export function OpenTablesDialog({
                 </ul>
               )
             ) : openTables.status === "failed" ? (
-              <p className="flex items-center gap-3 text-base">
-                {lobbyCopy.openTablesProblem}
-                <ActionButton tone="quiet" size="small" icon="target" onClick={openTables.retry}>
-                  {lobbyCopy.tryAgain}
-                </ActionButton>
-              </p>
+              <ErrorState message={lobbyCopy.openTablesProblem} onRetry={openTables.retry} />
             ) : (
               <p
                 role="status"

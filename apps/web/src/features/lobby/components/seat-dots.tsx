@@ -3,7 +3,12 @@ import { lobbyCopy } from "../copy";
 
 const SEAT_COLOURS = ["bg-seat-red", "bg-seat-green", "bg-seat-yellow", "bg-seat-blue"];
 
-export function SeatDots({ players, seats }: { players: number; seats: number }) {
+interface SeatDotsProps {
+  players: number;
+  seats: number;
+}
+
+export function SeatDots({ players, seats }: SeatDotsProps) {
   return (
     <span className="flex gap-1.5" aria-hidden>
       {Array.from({ length: seats }, (_, seat) => (

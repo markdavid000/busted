@@ -1,6 +1,8 @@
 import { type Address, type Hex, isHex } from "viem";
+import { browserStorage, readJson, removeKey, writeJson } from "@/lib/browser-storage";
 
 const BYTES32_LENGTH = 66;
+const NOT_SAVED = "A cash out could not be saved for later.";
 
 function keyFor(account: Address): string {
   return `busted:cash-outs:${account.toLowerCase()}`;
@@ -11,22 +13,17 @@ function isRequestId(value: unknown): value is Hex {
 }
 
 export function rememberedCashOuts(account: Address): Hex[] {
-  try {
-    const saved: unknown = JSON.parse(window.localStorage.getItem(keyFor(account)) ?? "[]");
-    return Array.isArray(saved) ? saved.filter(isRequestId) : [];
-  } catch (error) {
-    console.warn("Saved cash outs could not be read.", error);
-    return [];
-  }
+  return readJson(browserStorage("local"), keyFor(account), {
+    parse: (saved) => (Array.isArray(saved) ? saved.filter(isRequestId) : null),
+    fallback: [],
+    problem: "Saved cash outs could not be read.",
+  });
 }
 
 function save(account: Address, ids: Hex[]) {
-  try {
-    if (ids.length === 0) window.localStorage.removeItem(keyFor(account));
-    else window.localStorage.setItem(keyFor(account), JSON.stringify(ids));
-  } catch (error) {
-    console.warn("A cash out could not be saved for later.", error);
-  }
+  const storage = browserStorage("local");
+  if (ids.length === 0) removeKey(storage, keyFor(account), NOT_SAVED);
+  else writeJson(storage, keyFor(account), ids, NOT_SAVED);
 }
 
 export function rememberCashOut(account: Address, id: Hex) {

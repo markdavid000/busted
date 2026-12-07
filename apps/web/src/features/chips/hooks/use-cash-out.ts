@@ -1,38 +1,31 @@
 "use client";
 
 import { chipTokenAbi, dollarTokenAbi } from "@busted/contracts";
-import { usePrivy } from "@privy-io/react-auth";
 import { useQueryClient } from "@tanstack/react-query";
-import { useDecryptPublicValues, useEncrypt } from "@zama-fhe/react-sdk";
+import { useEncrypt } from "@zama-fhe/react-sdk";
 import { invalidateBalanceQueries } from "@zama-fhe/sdk/query";
 import { type Address, type Hex, parseEventLogs } from "viem";
 import { usePublicClient, useReadContract } from "wagmi";
 import { contracts, gameChain, publicRecordOfDollars } from "@/config/chain";
 import { useAction } from "@/hooks/use-action";
+import { usePublicReveal } from "@/hooks/use-public-reveal";
 import { type MoveStep, useSendMove } from "@/hooks/use-send-move";
 import { CashOutWaitingError, MoveNotReadyError } from "@/lib/errors";
 import { ACCOUNT_READ } from "@/lib/query-client";
 import { chipsCopy } from "../copy";
 import { forgetCashOut, rememberCashOut, rememberedCashOuts } from "../lib/pending-cash-outs";
 import { firstOpenCashOut, pendingCashOutKey } from "./use-pending-cash-out";
-
-const REVEAL_DEADLINE_MS = 30_000;
-const REVEAL_RETRY_MS = 3_000;
+import { useMyAddress } from "@/hooks/use-my-address";
 
 export type CashOutAmount = bigint | "everything";
 
-function pause(milliseconds: number) {
-  return new Promise((resolve) => window.setTimeout(resolve, milliseconds));
-}
-
 export function useCashOut({ onFinished }: { onFinished?: () => void } = {}) {
-  const { user } = usePrivy();
-  const account = user?.wallet?.address as Address | undefined;
+  const account = useMyAddress();
   const publicClient = usePublicClient({ chainId: gameChain.id });
   const queryClient = useQueryClient();
   const sendMove = useSendMove();
   const { mutateAsync: encrypt } = useEncrypt();
-  const { mutateAsync: decryptPublic } = useDecryptPublicValues();
+  const reveal = usePublicReveal();
   const dollars = useReadContract({
     address: contracts.dollars,
     abi: dollarTokenAbi,
@@ -47,20 +40,12 @@ export function useCashOut({ onFinished }: { onFinished?: () => void } = {}) {
   }
 
   async function revealAmount(handle: Hex) {
-    const deadline = Date.now() + REVEAL_DEADLINE_MS;
-    for (;;) {
-      try {
-        const result = await decryptPublic([handle]);
-        const amount = result.clearValues[handle];
-        if (typeof amount !== "bigint")
-          throw new Error(`The cash out amount ${handle} was not a number.`);
-        return { amount, proof: result.decryptionProof };
-      } catch (error) {
-        if (Date.now() + REVEAL_RETRY_MS > deadline) throw error;
-        console.warn("The cash out amount is not public yet. Trying again.", error);
-        await pause(REVEAL_RETRY_MS);
-      }
+    const result = await reveal([handle]);
+    const amount = result.clearValues[handle];
+    if (typeof amount !== "bigint") {
+      throw new Error(`The cash out amount ${handle} was not a number.`);
     }
+    return { amount, proof: result.decryptionProof };
   }
 
   async function burn(amount: CashOutAmount, report: (step: MoveStep) => void): Promise<Hex> {

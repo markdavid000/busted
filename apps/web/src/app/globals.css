@@ -39,6 +39,9 @@
   --color-tile-edge: var(--tile-edge);
   --color-tile-foreground: var(--tile-foreground);
   --color-cowrie: var(--cowrie);
+  --color-brand-die: var(--brand-die);
+  --color-brand-die-edge: var(--brand-die-edge);
+  --color-brand-pip: var(--brand-pip);
   --color-toast: var(--toast);
   --color-toast-edge: var(--toast-edge);
   --color-toast-foreground: var(--toast-foreground);
@@ -95,6 +98,9 @@
   --cowrie: oklch(0.95 0.03 90);
   --cowrie-shade: oklch(0.76 0.06 72);
   --cowrie-slit: oklch(0.18 0.02 45);
+  --brand-die: oklch(0.6 0.19 27);
+  --brand-die-edge: oklch(0.42 0.14 27);
+  --brand-pip: oklch(0.94 0.025 83);
   --skin-deep: oklch(0.36 0.06 40);
   --skin-mid: oklch(0.46 0.08 48);
   --skin-warm: oklch(0.57 0.09 55);
@@ -153,6 +159,9 @@
   --cowrie: oklch(0.92 0.03 90);
   --cowrie-shade: oklch(0.72 0.06 70);
   --cowrie-slit: oklch(0.16 0.02 45);
+  --brand-die: oklch(0.6 0.19 27);
+  --brand-die-edge: oklch(0.4 0.13 27);
+  --brand-pip: oklch(0.94 0.025 83);
   --skin-deep: oklch(0.36 0.06 40);
   --skin-mid: oklch(0.46 0.08 48);
   --skin-warm: oklch(0.57 0.09 55);

@@ -20,6 +20,17 @@ import { holdOpenWhile } from "@/lib/hold-open";
 
 const DICE_BUDGET = 6;
 
+interface CreateTableDialogProps {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  buyIn: bigint;
+  onBuyInChange: (buyIn: bigint) => void;
+  problem: string | null;
+  working: boolean;
+  workingLabel: string;
+  onCreate: (seatCount: SeatCount, isPrivate: boolean) => void;
+}
+
 export function CreateTableDialog({
   open,
   onOpenChange,
@@ -29,16 +40,7 @@ export function CreateTableDialog({
   working,
   workingLabel,
   onCreate,
-}: {
-  open: boolean;
-  onOpenChange: (open: boolean) => void;
-  buyIn: bigint;
-  onBuyInChange: (buyIn: bigint) => void;
-  problem: string | null;
-  working: boolean;
-  workingLabel: string;
-  onCreate: (seatCount: SeatCount, isPrivate: boolean) => void;
-}) {
+}: CreateTableDialogProps) {
   const form = useCreateTableForm();
   const seatsName = useId();
   const privateId = useId();

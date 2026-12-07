@@ -8,7 +8,14 @@ const LINE = { stroke: "var(--outline)", strokeWidth: 2.5, strokeLinejoin: "roun
 type Skin = "--skin-deep" | "--skin-mid" | "--skin-warm";
 type Headwear = "fila" | "gele" | "cap" | "hair";
 
-function Face({ x, y, skin, beard }: { x: number; y: number; skin: Skin; beard?: boolean }) {
+interface FaceProps {
+  x: number;
+  y: number;
+  skin: Skin;
+  beard?: boolean;
+}
+
+function Face({ x, y, skin, beard }: FaceProps) {
   return (
     <g>
       <circle cx={x} cy={y} r={11} fill={`var(${skin})`} {...LINE} />
@@ -35,7 +42,14 @@ function Face({ x, y, skin, beard }: { x: number; y: number; skin: Skin; beard?:
   );
 }
 
-function Hat({ x, y, kind, colour }: { x: number; y: number; kind: Headwear; colour: string }) {
+interface HatProps {
+  x: number;
+  y: number;
+  kind: Headwear;
+  colour: string;
+}
+
+function Hat({ x, y, kind, colour }: HatProps) {
   if (kind === "fila") {
     return (
       <path
@@ -91,6 +105,17 @@ function Hat({ x, y, kind, colour }: { x: number; y: number; kind: Headwear; col
   );
 }
 
+interface StandingProps {
+  x: number;
+  skin: Skin;
+  outfit: string;
+  headwear: Headwear;
+  hatColour?: string;
+  dress?: boolean;
+  scale?: number;
+  className?: string;
+}
+
 function Standing({
   x,
   skin,
@@ -100,16 +125,7 @@ function Standing({
   dress,
   scale = 1,
   className,
-}: {
-  x: number;
-  skin: Skin;
-  outfit: string;
-  headwear: Headwear;
-  hatColour?: string;
-  dress?: boolean;
-  scale?: number;
-  className?: string;
-}) {
+}: StandingProps) {
   const b = GROUND;
   return (
     <g
@@ -163,21 +179,16 @@ function Standing({
   );
 }
 
-function Seated({
-  x,
-  facing,
-  skin,
-  outfit,
-  hat,
-  moving,
-}: {
+interface SeatedProps {
   x: number;
   facing: 1 | -1;
   skin: Skin;
   outfit: string;
   hat: string;
   moving?: boolean;
-}) {
+}
+
+function Seated({ x, facing, skin, outfit, hat, moving }: SeatedProps) {
   const b = GROUND;
   const knee = x + facing * 22;
   return (
@@ -227,7 +238,11 @@ function Seated({
   );
 }
 
-function AyoTable({ x }: { x: number }) {
+interface AyoTableProps {
+  x: number;
+}
+
+function AyoTable({ x }: AyoTableProps) {
   const b = GROUND;
   return (
     <g>
@@ -319,21 +334,16 @@ function NightWindows() {
   );
 }
 
-function House({
-  x,
-  width,
-  height,
-  wall,
-  roof = "--zinc",
-  door = "--seat-red",
-}: {
+interface HouseProps {
   x: number;
   width: number;
   height: number;
   wall: string;
   roof?: string;
   door?: string;
-}) {
+}
+
+function House({ x, width, height, wall, roof = "--zinc", door = "--seat-red" }: HouseProps) {
   const top = GROUND - height;
   const windows = windowsOf(x, width);
   return (
@@ -418,7 +428,13 @@ function House({
   );
 }
 
-function Palm({ x, height, lean = 12 }: { x: number; height: number; lean?: number }) {
+interface PalmProps {
+  x: number;
+  height: number;
+  lean?: number;
+}
+
+function Palm({ x, height, lean = 12 }: PalmProps) {
   const top = { x: x + lean, y: GROUND - height };
   const fronds = [-150, -115, -80, -45, -10, 25];
   return (
@@ -478,7 +494,11 @@ function Palm({ x, height, lean = 12 }: { x: number; height: number; lean?: numb
   );
 }
 
-function Trader({ x }: { x: number }) {
+interface TraderProps {
+  x: number;
+}
+
+function Trader({ x }: TraderProps) {
   const b = GROUND;
   return (
     <g>
@@ -524,7 +544,11 @@ function Trader({ x }: { x: number }) {
   );
 }
 
-export function StreetBackdrop({ className }: { className?: string }) {
+interface StreetBackdropProps {
+  className?: string;
+}
+
+export function StreetBackdrop({ className }: StreetBackdropProps) {
   return (
     <div
       aria-hidden

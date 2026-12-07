@@ -55,7 +55,11 @@ const CALABASH_PROFILE = [
 const CHIP_RADIUS = 0.24;
 const CHIP_HEIGHT = 0.07;
 
-function Board({ colors }: { colors: ThemeColors }) {
+interface BoardProps {
+  colors: ThemeColors;
+}
+
+function Board({ colors }: BoardProps) {
   return (
     <group>
       <RoundedBox args={[7.6, 0.5, 7.6]} radius={0.14} position={[0, -0.27, 0]}>
@@ -94,19 +98,15 @@ function Board({ colors }: { colors: ThemeColors }) {
   );
 }
 
-function Seat({
-  seat,
-  colors,
-  shaking,
-  lifted,
-  calm,
-}: {
+interface SeatProps {
   seat: SeatPlacement;
   colors: ThemeColors;
   shaking: boolean;
   lifted: boolean;
   calm: boolean;
-}) {
+}
+
+function Seat({ seat, colors, shaking, lifted, calm }: SeatProps) {
   const cup = useRef<Group>(null);
   const place = useRef<Group>(null);
   const [restX, , restZ] = seat.cup;
@@ -160,15 +160,13 @@ const POT_OFFSETS: [number, number][] = [
   [0.32, 0.32],
 ];
 
-function Pot({
-  colors,
-  seats,
-  chipsEach,
-}: {
+interface PotProps {
   colors: ThemeColors;
   seats: SeatPlacement[];
   chipsEach: number;
-}) {
+}
+
+function Pot({ colors, seats, chipsEach }: PotProps) {
   return (
     <group>
       {seats.map((seat, index) => (
@@ -184,17 +182,14 @@ function Pot({
   );
 }
 
-function ChipStack({
-  colors,
-  color,
-  count,
-  offset,
-}: {
+interface ChipStackProps {
   colors: ThemeColors;
   color: SeatColor;
   count: number;
   offset: [number, number];
-}) {
+}
+
+function ChipStack({ colors, color, count, offset }: ChipStackProps) {
   return (
     <group position={[offset[0], 0, offset[1]]}>
       {Array.from({ length: count }, (_, index) => (
@@ -235,17 +230,14 @@ function ChipStack({
   );
 }
 
-function ThrownDice({
-  result,
-  startedAt,
-  materials,
-  calm,
-}: {
+interface ThrownDiceProps {
   result: Throw;
   startedAt: number;
   materials: MeshStandardMaterial[];
   calm: boolean;
-}) {
+}
+
+function ThrownDice({ result, startedAt, materials, calm }: ThrownDiceProps) {
   const meshes = useRef<(Mesh | null)[]>([]);
   const turned = new Quaternion();
   const turn = new Quaternion();
@@ -303,17 +295,14 @@ function diceMaterials(colors: ThemeColors, glow = false) {
   );
 }
 
-function RevealedRow({
-  seat,
-  revealed,
-  plain,
-  glowing,
-}: {
+interface RevealedRowProps {
   seat: SeatPlacement;
   revealed: RevealedSeat;
   plain: MeshStandardMaterial[];
   glowing: MeshStandardMaterial[];
-}) {
+}
+
+function RevealedRow({ seat, revealed, plain, glowing }: RevealedRowProps) {
   const first = -((revealed.faces.length - 1) * ROW_SPACING) / 2;
   return (
     <group position={revealedRowCentre(seat)} rotation-y={seat.facing}>
@@ -332,6 +321,19 @@ function RevealedRow({
   );
 }
 
+interface BoardSceneProps {
+  colors: ThemeColors;
+  seats: SeatPlacement[];
+  throwState: ThrowState;
+  chipsEach: number;
+  revealed: boolean;
+  revealedDice?: readonly (RevealedSeat | null)[] | null;
+  ownSeat?: number | null;
+  othersShaking?: boolean;
+  paused?: boolean;
+  label: string;
+}
+
 export function BoardScene({
   colors,
   seats,
@@ -343,18 +345,7 @@ export function BoardScene({
   othersShaking = false,
   paused = false,
   label,
-}: {
-  colors: ThemeColors;
-  seats: SeatPlacement[];
-  throwState: ThrowState;
-  chipsEach: number;
-  revealed: boolean;
-  revealedDice?: readonly (RevealedSeat | null)[] | null;
-  ownSeat?: number | null;
-  othersShaking?: boolean;
-  paused?: boolean;
-  label: string;
-}) {
+}: BoardSceneProps) {
   const calm = useCalmMotion();
   const materials = diceMaterials(colors);
   const glowing = diceMaterials(colors, true);

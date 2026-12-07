@@ -6,17 +6,14 @@ import { useCalmMotion } from "@/hooks/use-calm-motion";
 import type { ReactNode } from "react";
 import { formatCountdown } from "@/lib/time";
 
-export function CountdownBadge({
-  label,
-  remainingMs,
-  icon,
-  className,
-}: {
+interface CountdownBadgeProps {
   label: string;
   remainingMs: number;
   icon?: ReactNode;
   className?: string;
-}) {
+}
+
+export function CountdownBadge({ label, remainingMs, icon, className }: CountdownBadgeProps) {
   const calm = useCalmMotion();
   const time = formatCountdown(remainingMs);
   const tick = Math.ceil(remainingMs / 1000);

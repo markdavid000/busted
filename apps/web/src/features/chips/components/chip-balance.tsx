@@ -10,6 +10,7 @@ import { chipsCopy } from "../copy";
 import { useChipBalanceButton } from "../hooks/use-chip-balance-button";
 import { ChipsPanel } from "./chips-panel";
 import { holdOpenWhile } from "@/lib/hold-open";
+import { actionCopy } from "@/lib/copy";
 
 export function ChipBalance() {
   const { balance, panel, open, setOpen, busy, workingLabel, needsYou } = useChipBalanceButton();
@@ -47,7 +48,7 @@ export function ChipBalance() {
               />
             </span>
           ) : balance.status === "failed" ? (
-            <span className="font-game text-base">{chipsCopy.tryAgain}</span>
+            <span className="font-game text-base">{actionCopy.tryAgain}</span>
           ) : (
             <span
               role="status"

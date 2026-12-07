@@ -5,15 +5,13 @@ import { Appear } from "@/components/shared/appear";
 import { lobbyCopy } from "../copy";
 import type { OpenTables } from "../hooks/use-open-tables";
 
-export function OpenTablesButton({
-  openTables,
-  disabled,
-  onOpen,
-}: {
+interface OpenTablesButtonProps {
   openTables: OpenTables;
   disabled: boolean;
   onOpen: () => void;
-}) {
+}
+
+export function OpenTablesButton({ openTables, disabled, onOpen }: OpenTablesButtonProps) {
   const count = openTables.status === "ready" ? openTables.tables.length : null;
   return (
     <span className="relative inline-flex">

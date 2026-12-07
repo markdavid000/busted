@@ -1,13 +1,13 @@
 "use client";
 
 import { chipTokenAbi } from "@busted/contracts";
-import { usePrivy } from "@privy-io/react-auth";
 import { useQuery } from "@tanstack/react-query";
 import { type Address, type Hex, type PublicClient, getAbiItem, isAddressEqual } from "viem";
 import { contracts, historyClient } from "@/config/chain";
 import { MoveNotReadyError } from "@/lib/errors";
 import { ACCOUNT_READ } from "@/lib/query-client";
 import { forgetCashOut, rememberedCashOuts } from "../lib/pending-cash-outs";
+import { useMyAddress } from "@/hooks/use-my-address";
 
 const RECENT_BLOCKS = 9_000n;
 
@@ -49,8 +49,7 @@ export async function firstOpenCashOut(
 }
 
 export function usePendingCashOut() {
-  const { user } = usePrivy();
-  const account = user?.wallet?.address as Address | undefined;
+  const account = useMyAddress();
 
   return useQuery({
     ...ACCOUNT_READ,

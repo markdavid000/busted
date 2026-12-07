@@ -1,3 +1,5 @@
+import { sameAddress } from "@/lib/address";
+
 export interface HistoryEvent {
   eventName: string;
   args: unknown;
@@ -72,11 +74,7 @@ export function roundHistory(events: readonly HistoryEvent[]): HistoryRound[] {
 }
 
 function sameBid(a: HistoryBid, b: HistoryBid): boolean {
-  return (
-    a.player.toLowerCase() === b.player.toLowerCase() &&
-    a.quantity === b.quantity &&
-    a.face === b.face
-  );
+  return sameAddress(a.player, b.player) && a.quantity === b.quantity && a.face === b.face;
 }
 
 export function withCurrentBid(

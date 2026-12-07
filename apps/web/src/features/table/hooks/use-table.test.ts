@@ -1,5 +1,5 @@
 import { bluffAbi } from "@busted/contracts";
-import { act, renderHook } from "@testing-library/react";
+import { act, cleanup, renderHook } from "@testing-library/react";
 import {
   ContractFunctionExecutionError,
   ContractFunctionRevertedError,
@@ -7,7 +7,7 @@ import {
 } from "viem";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { forgetBlocks, seeBlock } from "@/lib/block-clock";
-import { markLeftTable } from "@/hooks/use-left-tables";
+import { markLeftTable } from "@/lib/left-tables";
 import { isNotTableRead, useTable } from "./use-table";
 
 vi.mock("@/config/env", () => ({
@@ -70,6 +70,7 @@ function revertedWith(errorName: string, args: unknown[]) {
 }
 
 afterEach(() => {
+  cleanup();
   forgetBlocks();
   readAtBlock = null;
   requests.length = 0;

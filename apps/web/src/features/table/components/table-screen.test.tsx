@@ -4,6 +4,7 @@ import { tableCopy } from "../copy";
 import { NO_DICE, NO_GAME } from "@busted/game/testing";
 import type { Table, TableStatus } from "@busted/game";
 import { TableScreen } from "./table-screen";
+import { actionCopy } from "@/lib/copy";
 
 const ME = "0x0000000000000000000000000000000000001a2b";
 const KOLA = "0x0000000000000000000000000000000000003c4d";
@@ -65,7 +66,7 @@ describe("TableScreen", () => {
     read = { status: "failed", retry };
     render(<TableScreen id={12n} />);
     expect(screen.getByText(tableCopy.problem)).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: tableCopy.tryAgain }));
+    fireEvent.click(screen.getByRole("button", { name: actionCopy.tryAgain }));
     expect(retry).toHaveBeenCalled();
   });
 

@@ -3,12 +3,12 @@
 import { chipFaucetAbi } from "@busted/contracts";
 import { usePrivy } from "@privy-io/react-auth";
 import { useReadContracts } from "wagmi";
+import type { Address } from "viem";
 import { contracts } from "@/config/chain";
+import { useMyAddress } from "@/hooks/use-my-address";
 import { avatarSource } from "@/lib/avatar";
 import { displayName } from "@/lib/player-tag";
 import { accountCopy } from "../copy";
-
-type Address = `0x${string}`;
 
 export type Player =
   | { status: "loading" }
@@ -24,8 +24,8 @@ export type Player =
     };
 
 export function usePlayer(): Player & { refresh: () => Promise<unknown> } {
-  const { ready, authenticated, user } = usePrivy();
-  const address = user?.wallet?.address as Address | undefined;
+  const { ready, authenticated } = usePrivy();
+  const address = useMyAddress();
   const profile = useReadContracts({
     contracts: address
       ? [

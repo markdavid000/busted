@@ -15,9 +15,25 @@ import type { OwnDice } from "../hooks/use-own-dice";
 import { ComputerTag } from "./computer-tag";
 import { HiddenDie } from "./hidden-die";
 import { TurnRing } from "./turn-ring";
+import { RetryButton } from "@/components/shared/retry-button";
+import { bidWords, faceWord } from "../lib/face-words";
 
-function word(face: number) {
-  return tableCopy.faceWords[face - 1] ?? String(face);
+interface GameSeatProps {
+  name: string;
+  avatarSrc: string | undefined;
+  isMe: boolean;
+  isComputer: boolean;
+  dice: number;
+  isActive: boolean;
+  isTurn: boolean;
+  turnFraction: number;
+  lastBid: Bid | null;
+  ownDice: OwnDice | null;
+  matching: readonly boolean[] | null;
+  holdDice: boolean;
+  compact?: boolean;
+  tight?: boolean;
+  bidOnLeft?: boolean;
 }
 
 export function GameSeat({
@@ -36,23 +52,7 @@ export function GameSeat({
   compact = false,
   tight = false,
   bidOnLeft = false,
-}: {
-  name: string;
-  avatarSrc: string | undefined;
-  isMe: boolean;
-  isComputer: boolean;
-  dice: number;
-  isActive: boolean;
-  isTurn: boolean;
-  turnFraction: number;
-  lastBid: Bid | null;
-  ownDice: OwnDice | null;
-  matching: readonly boolean[] | null;
-  holdDice: boolean;
-  compact?: boolean;
-  tight?: boolean;
-  bidOnLeft?: boolean;
-}) {
+}: GameSeatProps) {
   const [diceShown, setDiceShown] = useState(dice);
   const [lost, setLost] = useState(0);
   if (!holdDice && diceShown !== dice) {
@@ -175,10 +175,16 @@ export function GameSeat({
   );
 }
 
-function BidPill({ bid, owner, compact }: { bid: Bid; owner: string; compact: boolean }) {
+interface BidPillProps {
+  bid: Bid;
+  owner: string;
+  compact: boolean;
+}
+
+function BidPill({ bid, owner, compact }: BidPillProps) {
   return (
     <span
-      aria-label={tableCopy.lastBidOf(owner, tableCopy.bid(bid.quantity, word(bid.face)))}
+      aria-label={tableCopy.lastBidOf(owner, bidWords(bid))}
       className={cn(
         "flex items-center rounded-full border-2 border-seat-yellow-edge bg-seat-yellow font-game leading-none whitespace-nowrap text-seat-yellow-foreground shadow-[0_3px_0_0_var(--color-seat-yellow-edge)]",
         compact ? "gap-0.5 py-0.5 pr-0.5 pl-1 text-[0.7rem]" : "gap-1.5 py-1 pr-1.5 pl-2.5 text-lg"
@@ -190,7 +196,11 @@ function BidPill({ bid, owner, compact }: { bid: Bid; owner: string; compact: bo
   );
 }
 
-function LostDie({ onDone }: { onDone: () => void }) {
+interface LostDieProps {
+  onDone: () => void;
+}
+
+function LostDie({ onDone }: LostDieProps) {
   const calm = useCalmMotion();
   useSoundOn("thud", 1);
   return (
@@ -212,19 +222,15 @@ function LostDie({ onDone }: { onDone: () => void }) {
   );
 }
 
-function SeatDice({
-  dice,
-  ownDice,
-  matching,
-  compact,
-  tight,
-}: {
+interface SeatDiceProps {
   dice: number;
   ownDice: OwnDice | null;
   matching: readonly boolean[] | null;
   compact: boolean;
   tight: boolean;
-}) {
+}
+
+function SeatDice({ dice, ownDice, matching, compact, tight }: SeatDiceProps) {
   if (ownDice === null && compact) {
     return (
       <span
@@ -253,7 +259,7 @@ function SeatDice({
           <span
             key={index}
             role="img"
-            aria-label={tableCopy.faceWords[face - 1]}
+            aria-label={faceWord(face)}
             className={cn(
               "rounded-[24%] transition-transform",
               matching?.[index] && "-translate-y-1 ring-3 ring-seat-green"
@@ -281,17 +287,7 @@ function SeatDice({
     );
   }
   if (ownDice.status === "failed") {
-    return (
-      <ActionButton
-        tone="quiet"
-        size="small"
-        icon="target"
-        title={tableCopy.diceProblem}
-        onClick={ownDice.retry}
-      >
-        {tableCopy.tryAgain}
-      </ActionButton>
-    );
+    return <RetryButton size="small" title={tableCopy.diceProblem} onClick={ownDice.retry} />;
   }
   return (
     <span role="status" className="flex gap-1.5">

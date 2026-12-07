@@ -25,6 +25,14 @@ export function parseChips(input: string): bigint | null {
 export type KnownBalance =
   { status: "ready"; amount: bigint } | { status: "loading" } | { status: "unknown" };
 
+type BalanceRead =
+  { status: "ready"; amount: bigint } | { status: "loading" | "hidden" | "failed" };
+
+export function toKnownBalance(balance: BalanceRead): KnownBalance {
+  if (balance.status === "ready") return { status: "ready", amount: balance.amount };
+  return balance.status === "loading" ? { status: "loading" } : { status: "unknown" };
+}
+
 export function whyUnaffordable(
   buyIn: bigint,
   balance: KnownBalance

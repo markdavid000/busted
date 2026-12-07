@@ -4,15 +4,13 @@ import Image from "next/image";
 export type { GameIconName } from "@/config/icons";
 import type { GameIconName } from "@/config/icons";
 
-export function GameIcon({
-  name,
-  size = 28,
-  className,
-}: {
+interface GameIconProps {
   name: GameIconName;
   size?: number;
   className?: string;
-}) {
+}
+
+export function GameIcon({ name, size = 28, className }: GameIconProps) {
   return (
     <Image
       src={`/icons/${name}.png`}

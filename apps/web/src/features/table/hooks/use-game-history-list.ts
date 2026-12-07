@@ -1,7 +1,6 @@
 "use client";
 
 import { bluffAbi } from "@busted/contracts";
-import { usePrivy } from "@privy-io/react-auth";
 import { skipToken, useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { hashFn } from "wagmi/query";
@@ -20,6 +19,7 @@ import {
 } from "../lib/game-log";
 import { type GameLogMemory, rememberGames, rememberedGames } from "../lib/remembered-games";
 import { toTable } from "@busted/game";
+import { useMyAddress } from "@/hooks/use-my-address";
 
 const PAGE = 20;
 const SPAN = 50_000n;
@@ -145,8 +145,7 @@ export type GameHistoryList =
     };
 
 export function useGameHistoryList(): GameHistoryList {
-  const { user } = usePrivy();
-  const me = user?.wallet?.address as Address | undefined;
+  const me = useMyAddress();
   const [shown, setShown] = useState(PAGE);
   const log = useQuery({
     ...ACCOUNT_READ,

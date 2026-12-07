@@ -64,7 +64,7 @@ vi.mock("./use-invite-code", () => ({
 }));
 vi.mock("./use-link-invite", () => ({ useLinkInvite: () => linkCode }));
 const markLeftTable = vi.fn();
-vi.mock("@/hooks/use-left-tables", () => ({ markLeftTable: (id: bigint) => markLeftTable(id) }));
+vi.mock("@/lib/left-tables", () => ({ markLeftTable: (id: bigint) => markLeftTable(id) }));
 const tableAsked: unknown[] = [];
 vi.mock("./use-table", () => ({
   useTable: (_id: bigint, options: unknown) => {

@@ -1,7 +1,8 @@
 import type { AddressInfo } from "node:net";
 import { afterEach, describe, expect, it } from "vitest";
 import { createLog } from "./log";
-import { RATE_LIMIT, type SeatService, startServer } from "./server";
+import type { SeatService } from "./seat-service";
+import { RATE_LIMIT, startServer } from "./server";
 
 const SITE = "https://busted.example";
 const PLAYER = "0x00000000000000000000000000000000000b0b0b";

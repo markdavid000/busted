@@ -1,5 +1,6 @@
 import { isComputerPlayer } from "@/lib/computer-players";
 import { tableCopy } from "../copy";
+import { sameAddress } from "@/lib/address";
 
 export interface TableEvent {
   eventName: string;
@@ -10,10 +11,6 @@ export interface TableEvent {
   };
 }
 
-function same(a: string | undefined, b: string | undefined): boolean {
-  return Boolean(a && b) && a?.toLowerCase() === b?.toLowerCase();
-}
-
 export function noticeFor(
   event: TableEvent,
   me: string | undefined,
@@ -22,7 +19,7 @@ export function noticeFor(
   tableWaiting = false
 ): string | null {
   const { player, host, ready } = event.args;
-  const mine = same(player, me);
+  const mine = sameAddress(player, me);
   switch (event.eventName) {
     case "PlayerJoined":
       return mine || !player ? null : tableCopy.joined(nameOf(player));
@@ -36,7 +33,7 @@ export function noticeFor(
       return ready ? tableCopy.isReady(nameOf(player)) : tableCopy.isNotReady(nameOf(player));
     case "HostChanged":
       if (!host || isComputerPlayer(host)) return null;
-      return same(host, me) ? tableCopy.youAreHost : tableCopy.isHost(nameOf(host));
+      return sameAddress(host, me) ? tableCopy.youAreHost : tableCopy.isHost(nameOf(host));
     case "PlayerRemoved":
       if (!player) return null;
       return mine ? tableCopy.youWereRemovedByHost : tableCopy.removedByHost(nameOf(player));
@@ -46,7 +43,7 @@ export function noticeFor(
     case "TableCancelled":
       return tableCopy.tableClosed;
     case "TableReopened":
-      return same(tableHost, me) ? tableCopy.openAgainForHost : tableCopy.openAgain;
+      return sameAddress(tableHost, me) ? tableCopy.openAgainForHost : tableCopy.openAgain;
     case "GameStarted":
       return tableCopy.gameStarting;
     case "TurnTimedOut":
