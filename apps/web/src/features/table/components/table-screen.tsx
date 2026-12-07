@@ -1,36 +1,33 @@
 "use client";
 
 import { notFound } from "next/navigation";
-import { ActionButton } from "@/components/shared/action-button";
 import { Appear } from "@/components/shared/appear";
 import { tableCopy } from "../copy";
 import { useTable } from "../hooks/use-table";
 import { GameScreen } from "./game-screen";
-import { SCREEN_FRAME } from "./screen-frame";
+import { screenFrameVariants } from "./table-variants";
 import { TableLoading } from "./table-loading";
 import { WaitingScreen } from "./waiting-screen";
+import { ErrorState } from "@/components/shared/error-state";
 
 const IN_GAME = new Set(["playing", "revealing", "finished"]);
 
-export function TableScreen({ id }: { id: bigint }) {
+interface TableScreenProps {
+  id: bigint;
+}
+
+export function TableScreen({ id }: TableScreenProps) {
   const read = useTable(id);
 
   if (read.status === "not-found") notFound();
   if (read.status === "failed") {
-    return (
-      <div className="flex flex-col items-center gap-5 text-center">
-        <p className="font-game text-2xl">{tableCopy.problem}</p>
-        <ActionButton tone="quiet" icon="target" onClick={read.retry}>
-          {tableCopy.tryAgain}
-        </ActionButton>
-      </div>
-    );
+    return <ErrorState size="large" message={tableCopy.problem} onRetry={read.retry} />;
   }
   if (read.status !== "ready") return <TableLoading />;
 
   const inGame = IN_GAME.has(read.table.status);
   return (
-    <Appear show swapKey={inGame ? "game" : "waiting"} className={SCREEN_FRAME}>
+    <Appear show swapKey={inGame ? "game" : "waiting"} className={screenFrameVariants()}>
       {inGame ? <GameScreen id={id} /> : <WaitingScreen id={id} />}
     </Appear>
   );

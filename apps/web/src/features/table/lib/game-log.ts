@@ -1,6 +1,6 @@
 import type { GameEnding } from "./game-end";
 import { potOf, shareOf } from "./payout";
-import type { Table } from "@busted/game";
+import { type Table, sameAddress } from "@busted/game";
 
 export interface FoundGame {
   id: bigint;
@@ -74,10 +74,6 @@ export interface HistoryGame {
 }
 
 const NOT_STARTED = new Set<Table["status"]>(["waiting", "verifying", "cancelled"]);
-
-function sameAddress(a: string, b: string): boolean {
-  return a.toLowerCase() === b.toLowerCase();
-}
 
 export function historyGames({
   tables,

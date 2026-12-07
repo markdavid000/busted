@@ -1,3 +1,5 @@
+import { browserStorage, readJson, writeJson } from "./browser-storage";
+import { createStore } from "./create-store";
 import type { ThemeSetting } from "./theme";
 
 export const MUSIC_TRACKS = ["drum", "bell", "both"] as const;
@@ -32,17 +34,19 @@ export const DEFAULT_SETTINGS: Settings = {
 
 const STORAGE_KEY = "busted.settings";
 
-type Listener = () => void;
-
 const THEMES: readonly ThemeSetting[] = ["auto", "day", "night"];
+
+export function isOneOf<T extends string>(allowed: readonly T[], value: unknown): value is T {
+  return allowed.some((choice) => choice === value);
+}
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null;
 }
 
 function fromSaved(saved: Record<string, unknown>): Settings {
-  const pick = <T>(value: unknown, allowed: readonly T[], fallback: T): T =>
-    allowed.includes(value as T) ? (value as T) : fallback;
+  const pick = <T extends string>(value: unknown, allowed: readonly T[], fallback: T): T =>
+    isOneOf(allowed, value) ? value : fallback;
   const flag = (value: unknown, fallback: boolean) =>
     typeof value === "boolean" ? value : fallback;
   return {
@@ -59,65 +63,37 @@ function fromSaved(saved: Record<string, unknown>): Settings {
   };
 }
 
-function read(storage: Storage | null): Settings {
-  if (!storage) return DEFAULT_SETTINGS;
-  try {
-    const raw = storage.getItem(STORAGE_KEY);
-    if (raw === null) return DEFAULT_SETTINGS;
-    const parsed: unknown = JSON.parse(raw);
-    return isRecord(parsed) ? fromSaved(parsed) : DEFAULT_SETTINGS;
-  } catch (error) {
-    console.warn("Busted could not read saved settings; using the defaults for now.", error);
-    return DEFAULT_SETTINGS;
-  }
-}
-
 export function createSettingsStore(storage: Storage | null) {
-  let current = read(storage);
-  const listeners = new Set<Listener>();
+  const store = createStore(
+    readJson(storage, STORAGE_KEY, {
+      parse: (saved) => (isRecord(saved) ? fromSaved(saved) : null),
+      fallback: DEFAULT_SETTINGS,
+      problem: "Busted could not read saved settings; using the defaults for now.",
+    })
+  );
 
   return {
-    get: () => current,
+    get: store.get,
     getServer: () => DEFAULT_SETTINGS,
-    subscribe(listener: Listener) {
-      listeners.add(listener);
-      return () => listeners.delete(listener);
-    },
+    subscribe: store.subscribe,
     update(change: Partial<Settings>) {
-      current = { ...current, ...change };
-      if (storage) {
-        try {
-          storage.setItem(STORAGE_KEY, JSON.stringify(current));
-        } catch (error) {
-          console.warn(
-            "Busted could not save settings; they will last until the page closes.",
-            error
-          );
-        }
-      }
-      listeners.forEach((listener) => listener());
+      const next = { ...store.get(), ...change };
+      writeJson(
+        storage,
+        STORAGE_KEY,
+        next,
+        "Busted could not save settings; they will last until the page closes."
+      );
+      store.set(next);
     },
   };
 }
 
 export type SettingsStore = ReturnType<typeof createSettingsStore>;
 
-function browserStorage(): Storage | null {
-  if (typeof window === "undefined") return null;
-  try {
-    return window.localStorage;
-  } catch (error) {
-    console.warn(
-      "Busted cannot use browser storage; settings will last until the page closes.",
-      error
-    );
-    return null;
-  }
-}
-
 let shared: SettingsStore | null = null;
 
 export function settingsStore(): SettingsStore {
-  shared ??= createSettingsStore(browserStorage());
+  shared ??= createSettingsStore(browserStorage("local"));
   return shared;
 }

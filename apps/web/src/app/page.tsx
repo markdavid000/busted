@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
 import { ScreenControls } from "@/components/shared/screen-controls";
-import { StreetBackdrop } from "@/components/shared/street-backdrop";
+import { StreetBackdrop } from "@/components/shared/street-backdrop/street-backdrop";
 import { Hero } from "@/features/landing";
 import { DemoGame } from "@/features/table";
 import { siteConfig } from "@/config/site";
 import { pageMetadata } from "@/lib/page-metadata";
+import { routes } from "@/config/routes";
 
 export const metadata: Metadata = pageMetadata({
   title: null,
   description: siteConfig.description,
-  path: "/",
+  path: routes.home,
 });
 
 export default function HomePage() {

@@ -10,6 +10,8 @@ import type { ReactNode } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { usePermit } from "./use-permit";
 
+const PLAYER = "0x00000000000000000000000000000000000a11ce";
+
 vi.mock("@/config/env", () => ({
   publicEnv: { privyAppId: "test-app", sepoliaRpcUrl: "http://127.0.0.1:8545" },
 }));
@@ -21,13 +23,13 @@ let stored = false;
 let checkFails = false;
 let walletClientType = "privy";
 let walletChainId: number | undefined = 11155111;
-let connectedAddress: string | undefined = "0x1";
+let connectedAddress: string | undefined = PLAYER;
 let connectionStatus = "connected";
 
 const sdk = {};
 
 vi.mock("@privy-io/react-auth", () => ({
-  usePrivy: () => ({ user: { wallet: { address: "0x1", walletClientType } } }),
+  usePrivy: () => ({ user: { wallet: { address: PLAYER, walletClientType } } }),
 }));
 vi.mock("wagmi", () => ({
   useConnection: () => ({
@@ -85,7 +87,7 @@ beforeEach(() => {
   checkFails = false;
   walletClientType = "privy";
   walletChainId = 11155111;
-  connectedAddress = "0x1";
+  connectedAddress = PLAYER;
   connectionStatus = "connected";
   sign.mockResolvedValue(undefined);
   switchChain.mockImplementation(async ({ chainId }: { chainId: number }) => {

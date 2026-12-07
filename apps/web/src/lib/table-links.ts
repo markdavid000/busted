@@ -1,4 +1,5 @@
 import { keccak256, stringToBytes } from "viem";
+import { routes } from "@/config/routes";
 
 const TABLE_NUMBER = /^#?(\d{1,15})$/;
 const TABLE_PATH = /\/table\/(\d{1,15})\/?(?:\?[^#]*)?(?:#(.*))?$/;
@@ -15,7 +16,7 @@ export interface Invite {
 }
 
 export function tablePath(id: bigint): string {
-  return `/table/${id}`;
+  return `${routes.table}/${id}`;
 }
 
 export function tableLink(origin: string, id: bigint, code: bigint | null = null): string {
@@ -46,6 +47,11 @@ function inviteCode(link: string): bigint | null {
 
 export function readInviteCode(hash: string): bigint | null {
   return inviteCode(hash.startsWith("#") ? hash.slice(1) : hash);
+}
+
+export function parseTableParam(param: string): bigint | null {
+  const number = TABLE_NUMBER.exec(param);
+  return number && !param.startsWith("#") ? tableId(number[1]) : null;
 }
 
 export function parseInvite(input: string): Invite | null {

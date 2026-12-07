@@ -5,6 +5,7 @@ import { tableCopy } from "../copy";
 import type { Table } from "@busted/game";
 import { WaitingScreen } from "./waiting-screen";
 import { NO_GAME } from "@busted/game/testing";
+import { actionCopy } from "@/lib/copy";
 
 vi.mock("@/hooks/use-sound", () => ({ useSound: () => ({ play: vi.fn(), stop: vi.fn() }) }));
 vi.mock("@/hooks/use-theme-colors", () => ({ useThemeColors: () => null }));
@@ -288,7 +289,7 @@ describe("WaitingScreen", () => {
 
     it("tells the player to confirm in their wallet while a move waits", () => {
       show(room({ role: "guest", toggling: true, busy: true, confirm: true }));
-      expect(screen.getByRole("button", { name: tableCopy.confirmInWallet })).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: actionCopy.confirmInWallet })).toBeInTheDocument();
       expect(screen.getByRole("button", { name: tableCopy.leave })).toBeDisabled();
     });
   });
@@ -350,7 +351,7 @@ describe("WaitingScreen", () => {
 
     it("offers to try again when the invite couldn't be fetched", () => {
       show(room({ invite: "failed" }));
-      fireEvent.click(screen.getByRole("button", { name: tableCopy.tryAgain }));
+      fireEvent.click(screen.getByRole("button", { name: actionCopy.tryAgain }));
       expect(actions.copyInvite).toHaveBeenCalled();
     });
   });

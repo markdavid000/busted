@@ -1,11 +1,13 @@
+import type { Address } from "viem";
 import { describe, expect, it } from "vitest";
-import { type HistoryEvent, roundHistory, withCurrentBid } from "./round-history";
+import { roundHistory, withCurrentBid } from "./round-history";
+import type { BluffEvent } from "./table-events";
 
 const ADA = "0x0000000000000000000000000000000000003c4d";
 const KOLA = "0x0000000000000000000000000000000000005e6f";
 
-const started = (round: number): HistoryEvent => ({ eventName: "RoundStarted", args: { round } });
-const bid = (round: number, player: string, quantity: number, face: number): HistoryEvent => ({
+const started = (round: number): BluffEvent => ({ eventName: "RoundStarted", args: { round } });
+const bid = (round: number, player: Address, quantity: number, face: number): BluffEvent => ({
   eventName: "BidPlaced",
   args: { round, player, quantity, face },
 });
@@ -75,7 +77,7 @@ describe("roundHistory", () => {
         started(1),
         { eventName: "BidPlaced", args: { round: 1 } },
         bid(2, ADA, 1, 3),
-        { eventName: "Something", args: {} },
+        { eventName: "BluffCalled", args: { round: 1 } },
       ])
     ).toEqual([{ round: 1, bids: [], end: null }]);
   });

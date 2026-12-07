@@ -1,6 +1,10 @@
+export const actionCopy = {
+  tryAgain: "Try again",
+  confirmInWallet: "Confirm in your wallet",
+} as const;
+
 export const errorCopy = {
   cancelled: "Cancelled",
-  tryAgain: "Try again",
   stillWorking: (message: string) => `${message} The network is busy, hang on.`,
   stillGoing: (message: string) => `${message} Please wait until it's done.`,
   generic: "Something went wrong. Please try again.",

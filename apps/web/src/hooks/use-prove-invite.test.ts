@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { contracts } from "@/config/chain";
 import { InviteNotWorkingError, MoveNotReadyError } from "@/lib/errors";
 import { useProveInvite } from "./use-prove-invite";
+import { REVEAL_RETRY_MS } from "./use-public-reveal";
 
 vi.mock("@/config/env", () => ({
   publicEnv: { privyAppId: "test-app", sepoliaRpcUrl: "http://127.0.0.1:8545" },
@@ -161,7 +162,7 @@ describe("useProveInvite", () => {
       .mockRejectedValueOnce(new Error("not ready"))
       .mockResolvedValue({ abiEncodedClearValues: "0x01", decryptionProof: "0x02" });
     const proving = prove();
-    await vi.advanceTimersByTimeAsync(3_000);
+    await vi.advanceTimersByTimeAsync(REVEAL_RETRY_MS);
     await expect(proving).resolves.toBeUndefined();
     expect(decryptPublic).toHaveBeenCalledTimes(2);
   });

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useEffectEvent, useRef, useState } from "react";
-import { errorCopy } from "@/lib/copy";
+import { actionCopy, errorCopy } from "@/lib/copy";
 import { explainProblem } from "@/lib/errors";
 import { notify } from "@/lib/notify";
 import type { MoveStep } from "./use-send-move";
@@ -12,6 +12,23 @@ export const BUSY_AFTER_MS = 15_000;
 
 export type ActionStatus =
   { kind: "idle" } | { kind: MoveStep } | { kind: "done" } | { kind: "failed"; reason: string };
+
+export function workingLabel(confirmInWallet: boolean, working: string): string {
+  return confirmInWallet ? actionCopy.confirmInWallet : working;
+}
+
+interface ActionProgress {
+  working: boolean;
+  confirmInWallet: boolean;
+}
+
+export function anyWorking(...actions: ActionProgress[]): boolean {
+  return actions.some((action) => action.working);
+}
+
+export function anyConfirming(...actions: ActionProgress[]): boolean {
+  return actions.some((action) => action.confirmInWallet);
+}
 
 interface ActionOptions<Args extends unknown[], Result> {
   id: string;
@@ -116,7 +133,7 @@ export function useAction<Args extends unknown[], Result = unknown>({
         } else {
           notify.error(problem.reason, {
             id,
-            action: { label: errorCopy.tryAgain, onPress: () => void start(...args) },
+            action: { label: actionCopy.tryAgain, onPress: () => void start(...args) },
           });
         }
       });
@@ -133,6 +150,7 @@ export function useAction<Args extends unknown[], Result = unknown>({
     status,
     working: isWorking,
     confirmInWallet: status.kind === "confirming",
+    label: workingLabel(status.kind === "confirming", working),
     start: (...args: Args) => void start(...args),
   };
 }

@@ -1,11 +1,10 @@
 "use client";
 
-import { usePrivy } from "@privy-io/react-auth";
 import { useConfidentialBalance } from "@zama-fhe/react-sdk";
-import type { Address } from "viem";
 import { contracts } from "@/config/chain";
 import { ACCOUNT_READ } from "@/lib/query-client";
 import { usePermit } from "./use-permit";
+import { useMyAddress } from "./use-my-address";
 
 const DECRYPT_ATTEMPTS = 5;
 const MAX_RETRY_DELAY_MS = 8_000;
@@ -23,8 +22,7 @@ export function useChipBalance({
   working: string;
   automaticPermit?: boolean;
 }): ChipBalance {
-  const { user } = usePrivy();
-  const account = user?.wallet?.address as Address | undefined;
+  const account = useMyAddress();
   const permit = usePermit({ working, automatic: automaticPermit });
   const balance = useConfidentialBalance(
     { address: contracts.chips, account },

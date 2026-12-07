@@ -1,5 +1,5 @@
 import { PublicHeader } from "@/components/layout/public-header";
-import { StreetBackdrop } from "@/components/shared/street-backdrop";
+import { StreetBackdrop } from "@/components/shared/street-backdrop/street-backdrop";
 
 export default function LearnLayout({ children }: LayoutProps<"/">) {
   return (

@@ -12,17 +12,19 @@ import {
 import { tableCopy } from "../copy";
 import { useConfirm } from "../hooks/use-confirm";
 
+interface RemoveGuestButtonProps {
+  name: string;
+  disabled: boolean;
+  onRemove: () => void;
+  compact?: boolean;
+}
+
 export function RemoveGuestButton({
   name,
   disabled,
   onRemove,
   compact = false,
-}: {
-  name: string;
-  disabled: boolean;
-  onRemove: () => void;
-  compact?: boolean;
-}) {
+}: RemoveGuestButtonProps) {
   const remove = useConfirm(onRemove);
   return (
     <>

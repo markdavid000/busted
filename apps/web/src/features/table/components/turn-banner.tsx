@@ -2,9 +2,14 @@
 
 import { cn } from "cn";
 import { Appear } from "@/components/shared/appear";
-import { WOODEN_BADGE } from "./badge-styles";
+import { badgeVariants } from "./table-variants";
 
-export function TurnBanner({ line, quiet }: { line: string | null; quiet: boolean }) {
+interface TurnBannerProps {
+  line: string | null;
+  quiet: boolean;
+}
+
+export function TurnBanner({ line, quiet }: TurnBannerProps) {
   return (
     <div
       role="status"
@@ -13,7 +18,9 @@ export function TurnBanner({ line, quiet }: { line: string | null; quiet: boolea
     >
       {line && quiet ? <span className="sr-only">{line}</span> : null}
       <Appear show={line !== null && !quiet} swapKey={line ?? ""} inline pop>
-        <span className={cn(WOODEN_BADGE, "h-11 rounded-full px-5 text-center font-game text-lg")}>
+        <span
+          className={cn(badgeVariants(), "h-11 rounded-full px-5 text-center font-game text-lg")}
+        >
           {line}
         </span>
       </Appear>

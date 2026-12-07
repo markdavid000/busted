@@ -1,0 +1,7 @@
+{
+  "default": 800,
+  "overrides": {
+    "contracts/Bluff.sol": 50,
+    "contracts/mocks/BluffV2Mock.sol": 50
+  }
+}

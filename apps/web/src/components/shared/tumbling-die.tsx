@@ -19,6 +19,7 @@ export function TumblingDie({ className }: { className?: string }) {
           <div key={face} className={cn("absolute inset-0 backface-hidden", placement)}>
             <DieFace
               face={face}
+              tone="brand"
               className="size-full rounded-[7%] shadow-[inset_0_0_0_1px_rgb(0_0_0/0.12)]"
             />
           </div>

@@ -95,6 +95,11 @@ describe("affordProblem", () => {
     expect(affordProblem(10n * ONE_CHIP, { status: "unknown" })).toBe(lobbyCopy.showChipsFirst);
   });
 
+  it("waits for the chips to open before playing for chips", () => {
+    expect(affordProblem(10n * ONE_CHIP, { status: "loading" })).toBe(lobbyCopy.openingChips);
+    expect(affordProblem(0n, { status: "loading" })).toBeNull();
+  });
+
   it("says how many chips a table needs when the player has too few", () => {
     expect(affordProblem(25n * ONE_CHIP, { status: "ready", amount: 24n * ONE_CHIP })).toBe(
       lobbyCopy.notEnough("25")

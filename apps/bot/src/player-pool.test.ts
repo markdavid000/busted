@@ -107,14 +107,21 @@ describe("player pool", () => {
 
   it("tops a player up before it sits down when it's running low", async () => {
     const fake = fakeChain();
-    const players = pool(fake.chain);
+    const lines: string[] = [];
+    const players = pool(fake.chain, 3, lines);
     const first = await players.acquire();
     if (first.kind !== "player") throw new Error("expected a player");
     players.release(first.player.index);
     fake.balances.set(player(1), parseEther("0.004"));
     fake.calls.length = 0;
+    lines.length = 0;
     await players.acquire();
     expect(fake.calls).toEqual([`fund ${player(1)} ${parseEther("0.016")}`]);
+    const toppedUp = lines
+      .map((line) => JSON.parse(line))
+      .find((entry) => entry.event === "topped up");
+    expect(toppedUp).toMatchObject({ amount: parseEther("0.016").toString() });
+    expect(toppedUp).not.toHaveProperty("balance");
   });
 
   it("rests, seating nobody, while the bank is low, and says so", async () => {

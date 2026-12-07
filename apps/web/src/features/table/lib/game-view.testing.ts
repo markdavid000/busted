@@ -1,9 +1,7 @@
 import { vi } from "vitest";
-import type { useGame } from "../hooks/use-game";
+import type { GameState } from "../hooks/use-game";
 import { NO_GAME } from "@busted/game/testing";
 import type { Table } from "@busted/game";
-
-export type GameView = NonNullable<ReturnType<typeof useGame>["view"]>;
 
 export const ME = "0x0000000000000000000000000000000000001a2b";
 const FOX = "0x0000000000000000000000000000000000003c4d";
@@ -25,7 +23,7 @@ export function aTable(overrides: Partial<Table> = {}): Table {
   };
 }
 
-export function gameView(overrides: Partial<GameView> = {}): GameView {
+export function gameView(overrides: Partial<GameState> = {}): GameState {
   const table = overrides.table ?? aTable();
   return {
     table,

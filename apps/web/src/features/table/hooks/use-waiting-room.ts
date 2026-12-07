@@ -1,49 +1,58 @@
 "use client";
 
 import { bluffAbi } from "@busted/contracts";
-import { usePrivy } from "@privy-io/react-auth";
 import { useQueryClient } from "@tanstack/react-query";
 import { invalidateBalanceQueries } from "@zama-fhe/sdk/query";
 import { useRouter } from "next/navigation";
-import { useEffect, useEffectEvent, useState } from "react";
+import { useEffect, useState } from "react";
 import type { Address } from "viem";
 import { contracts } from "@/config/chain";
-import { useAction } from "@/hooks/use-action";
+import { routes } from "@/config/routes";
+import { anyConfirming, anyWorking, useAction } from "@/hooks/use-action";
 import { useFollowChain } from "@/hooks/use-block-clock";
 import { useChipBalance } from "@/hooks/use-chip-balance";
 import { callComputer } from "@/hooks/use-computer-call";
-import { markLeftTable } from "@/hooks/use-left-tables";
+import { useMyAddress } from "@/hooks/use-my-address";
 import { useForgetMyTable, useMyTableId } from "@/hooks/use-my-table-id";
 import { useNow } from "@/hooks/use-now";
-import { usePlayerProfiles } from "@/hooks/use-player-profiles";
 import { useProveInvite } from "@/hooks/use-prove-invite";
 import { useSendMove } from "@/hooks/use-send-move";
 import { useTakeSeat } from "@/hooks/use-take-seat";
-import { type KnownBalance, formatChips, whyUnaffordable } from "@/lib/chips";
+import { toKnownBalance, whyUnaffordable } from "@/lib/chips";
 import { isComputerPlayer } from "@/lib/computer-players";
-import { notify } from "@/lib/notify";
-import { tableLink } from "@/lib/table-links";
+import { invalidateSeatReads, invalidateSeatReadsBesideTable } from "@/lib/contract-reads";
+import { markLeftTable } from "@/lib/left-tables";
+import {
+  COMPUTER_WAIT_MS,
+  MIN_PLAYERS,
+  type Table,
+  freeSeats,
+  notReady,
+  sameAddress,
+} from "@busted/game";
 import { tableCopy } from "../copy";
-import { useComputerArrival } from "./use-computer-arrival";
-import { computerSatAt, rememberComputerAt } from "../lib/remembered-computer";
+import { joinProblem } from "../lib/join-problem";
 import { type Role, nextStep } from "../lib/next-step";
-import { COMPUTER_WAIT_MS, type Table, freeSeats, notReady } from "@busted/game";
+import { computerSatAt, rememberComputerAt } from "../lib/remembered-computer";
+import { useComputerArrival } from "./use-computer-arrival";
+import { useCopyInvite } from "./use-copy-invite";
+import { useForgetWhenOver } from "./use-forget-when-over";
 import { useInviteCode } from "./use-invite-code";
+import { useLeaveTable } from "./use-leave-table";
 import { useLinkInvite } from "./use-link-invite";
-import { isNotTableRead, useTable } from "./use-table";
+import { usePendingMove } from "./use-pending-move";
+import { useSeatNames } from "./use-seat-names";
+import { useTable } from "./use-table";
 import { useTableEvents } from "./use-table-events";
-import { useWorkingNotice } from "./use-working-notice";
 import { useTableKeeper } from "./use-table-keeper";
+import { useWorkingNotice } from "./use-working-notice";
 
 const TICK_MS = 1_000;
-const MIN_PLAYERS = 2;
 
-function same(a: string | undefined, b: string | undefined): boolean {
-  return Boolean(a && b) && a?.toLowerCase() === b?.toLowerCase();
-}
+export type WaitingRoomState = NonNullable<ReturnType<typeof useWaitingRoom>["view"]>;
 
 function roleOf(table: Table, me: string | undefined): Role {
-  const seat = table.seats.find((entry) => same(entry.player, me));
+  const seat = table.seats.find((entry) => sameAddress(entry.player, me));
   if (!seat) return "visitor";
   return seat.isHost ? "host" : "guest";
 }
@@ -53,8 +62,7 @@ export function useWaitingRoom(id: bigint) {
   const router = useRouter();
   const forgetMyTable = useForgetMyTable();
   const queryClient = useQueryClient();
-  const { user } = usePrivy();
-  const me = user?.wallet?.address as Address | undefined;
+  const me = useMyAddress();
   const read = useTable(id, { onScreen: true });
   const live = read.status === "ready" ? read.table : null;
   const [departingFrom, setDepartingFrom] = useState<Table | null>(null);
@@ -70,27 +78,13 @@ export function useWaitingRoom(id: bigint) {
     }
   }
   const { computerComing } = useComputerArrival(table);
-  const tableOver = table?.status === "cancelled" || table?.status === "finished";
-  const forgetSeat = useEffectEvent(() => forgetMyTable(id));
-  useEffect(() => {
-    if (tableOver) forgetSeat();
-  }, [tableOver]);
-  const profiles = usePlayerProfiles(
-    table?.seats.map((seat) => seat.player) ?? [],
-    tableCopy.unnamed
-  );
-  const nameOf = (address: string) => {
-    if (profiles.status === "failed") return tableCopy.unnamed;
-    if (profiles.status === "loading") return "";
-    return profiles.profileOf(address)?.name ?? (profiles.pending ? "" : tableCopy.unnamed);
-  };
-  const knownName = (address: string) =>
-    profiles.status === "ready" ? (profiles.profileOf(address)?.name ?? null) : null;
+  useForgetWhenOver(id, table?.status === "cancelled" || table?.status === "finished");
+  const names = useSeatNames(table);
   useTableEvents({
     id,
     me,
     host: table?.host,
-    nameOf: knownName,
+    nameOf: names.knownName,
     departing: departingFrom !== null,
     waiting: table?.status === "waiting",
   });
@@ -104,34 +98,26 @@ export function useWaitingRoom(id: bigint) {
   const proveInvite = useProveInvite();
   const seated = table !== null && roleOf(table, me) !== "visitor";
   const invite = useInviteCode({ id, isPrivate: table?.isPrivate ?? false, canRead: seated });
+  const copyInvite = useCopyInvite(id, invite);
   const linkCode = useLinkInvite();
   const [joinStep, setJoinStep] = useState<"invite" | "seat">("seat");
   const myTable = useMyTableId();
   const balance = useChipBalance({ working: tableCopy.gettingReady });
   const now = useNow(TICK_MS, table !== null && table.deadline > 0);
   useTableKeeper({ table, me, now });
-  const [pendingReady, setPendingReady] = useState<{ value: boolean; block: bigint | null } | null>(
-    null
-  );
+  const pendingReady = usePendingMove<boolean>(read.status === "ready" ? read.readAt : null);
 
   const ready = useAction({
     id: "ready",
     working: tableCopy.gettingReady,
     quiet: true,
-    run: async (report, next: boolean) => {
-      setPendingReady({ value: next, block: null });
-      try {
-        const receipt = await sendMove(
+    run: (report, next: boolean) =>
+      pendingReady.track(next, () =>
+        sendMove(
           { address: contracts.bluff, abi: bluffAbi, functionName: "setReady", args: [id, next] },
           report
-        );
-        setPendingReady({ value: next, block: receipt.blockNumber });
-        return receipt;
-      } catch (error) {
-        setPendingReady(null);
-        throw error;
-      }
-    },
+        )
+      ),
   });
 
   const [startSent, setStartSent] = useState(false);
@@ -162,23 +148,12 @@ export function useWaitingRoom(id: bigint) {
     onDone: () => invalidateBalanceQueries(queryClient, contracts.chips),
   });
 
-  const leave = useAction({
-    id: "leave",
-    working: tableCopy.leaving,
-    done: tableCopy.leftTable,
-    run: (report) =>
-      departWith(() =>
-        sendMove(
-          { address: contracts.bluff, abi: bluffAbi, functionName: "leaveTable", args: [id] },
-          report
-        )
-      ),
+  const leave = useLeaveTable(id, {
+    departWith,
     onDone: () => {
       markLeftTable(id);
-      forgetMyTable(id);
-      invalidateBalanceQueries(queryClient, contracts.chips);
-      void queryClient.invalidateQueries({ queryKey: ["readContract"], predicate: isNotTableRead });
-      router.replace("/play");
+      void invalidateSeatReadsBesideTable(queryClient);
+      router.replace(routes.play);
     },
   });
 
@@ -196,7 +171,7 @@ export function useWaitingRoom(id: bigint) {
       markLeftTable(id);
       forgetMyTable(id);
       invalidateBalanceQueries(queryClient, contracts.chips);
-      router.replace("/play");
+      router.replace(routes.play);
     },
   });
 
@@ -215,96 +190,68 @@ export function useWaitingRoom(id: bigint) {
     onDone: () => {
       setSeatTaken(true);
       invalidateBalanceQueries(queryClient, contracts.chips);
-      void queryClient.invalidateQueries({ queryKey: ["readContract"] });
+      void invalidateSeatReads(queryClient);
     },
   });
 
   if (!table) return { read, view: null };
 
   const role = roleOf(table, me);
-  const readAt = read.status === "ready" ? read.readAt : null;
-  const readyConfirmed =
-    pendingReady !== null &&
-    pendingReady.block !== null &&
-    readAt !== null &&
-    readAt >= pendingReady.block;
-  if (readyConfirmed) setPendingReady(null);
-  const showPending = pendingReady !== null && !readyConfirmed;
-  const seats = table.seats.map((seat) => ({
-    ...seat,
-    ready: same(seat.player, me) && showPending && pendingReady ? pendingReady.value : seat.ready,
-    isMe: same(seat.player, me),
-    isComputer: isComputerPlayer(seat.player),
-    name: nameOf(seat.player),
-    avatarSrc: profiles.status === "ready" ? profiles.profileOf(seat.player)?.avatarSrc : undefined,
-  }));
+  const seats = table.seats.map((seat) => {
+    const isMe = sameAddress(seat.player, me);
+    return {
+      ...seat,
+      ready: isMe && pendingReady.shown !== null ? pendingReady.shown : seat.ready,
+      isMe,
+      isComputer: isComputerPlayer(seat.player),
+      name: names.nameOf(seat.player),
+      avatarSrc: names.avatarOf(seat.player),
+    };
+  });
   const shown: Table = { ...table, seats };
   const computerSeat = seats.find((seat) => seat.isComputer);
   if (computerSeat && !hadComputer) setHadComputer(true);
   const stillWaiting = table.status === "waiting";
-  const known: KnownBalance =
-    balance.status === "ready"
-      ? { status: "ready", amount: balance.amount }
-      : balance.status === "loading"
-        ? { status: "loading" }
-        : { status: "unknown" };
-  const unaffordable = whyUnaffordable(table.buyIn, known);
+  const unaffordable = whyUnaffordable(table.buyIn, toKnownBalance(balance));
   const mine = seats.find((seat) => seat.isMe);
   const timeLeft = Math.max(table.deadline - now, 0);
-  if (startSent && table.status !== "waiting") setStartSent(false);
-  const starting = start.working || (startSent && table.status === "waiting");
-  const busy =
-    ready.working || starting || leave.working || close.working || join.working || remove.working;
-  const confirm =
-    ready.confirmInWallet ||
-    start.confirmInWallet ||
-    leave.confirmInWallet ||
-    close.confirmInWallet ||
-    join.confirmInWallet ||
-    remove.confirmInWallet;
+  if (startSent && !stillWaiting) setStartSent(false);
+  const starting = start.working || (startSent && stillWaiting);
 
   return {
     read,
     view: {
       table: shown,
       role,
-      line: nextStep(shown, role, me, nameOf),
+      line: nextStep(shown, role, me, names.nameOf),
       seats,
       freeSeats: freeSeats(table),
       timeLeft,
-      timeUp: table.status === "waiting" && timeLeft === 0,
+      timeUp: stillWaiting && timeLeft === 0,
       myReady: mine?.ready ?? false,
       canStart:
         role === "host" &&
-        table.status === "waiting" &&
+        stillWaiting &&
         table.seats.length >= MIN_PLAYERS &&
         notReady(shown).length === 0,
-      joinProblem: seatTaken
-        ? null
-        : table.status !== "waiting"
-          ? tableCopy.started
-          : freeSeats(table) === 0
-            ? tableCopy.full
-            : myTable.status === "ready" && myTable.id !== null && myTable.id !== table.id
-              ? tableCopy.seatedElsewhere
-              : table.isPrivate && linkCode === null
-                ? tableCopy.privateTable
-                : unaffordable === "show-chips"
-                  ? tableCopy.showChipsFirst
-                  : unaffordable === "too-few"
-                    ? tableCopy.notEnough(formatChips(table.buyIn))
-                    : null,
+      joinProblem: joinProblem({
+        table,
+        seatTaken,
+        seatedAt: myTable.status === "ready" ? myTable.id : null,
+        hasInviteCode: linkCode !== null,
+        unaffordable,
+      }),
       checkingChips: unaffordable === "checking",
-      busy,
-      confirm,
+      busy: starting || anyWorking(ready, leave, close, join, remove),
+      confirm: anyConfirming(ready, start, leave, close, join, remove),
       toggling: ready.working,
       starting,
       leaving: leave.working,
       removing: remove.working,
       canRemove: (player: string) =>
         role === "host" &&
-        table.status === "waiting" &&
-        table.seats.some((seat) => same(seat.player, player) && !seat.isHost && !seat.ready),
+        stillWaiting &&
+        table.seats.some((seat) => sameAddress(seat.player, player) && !seat.isHost && !seat.ready),
       removePlayer: (player: Address) => remove.start(player),
       closing: close.working,
       joining: join.working || (seatTaken && role === "visitor"),
@@ -327,18 +274,7 @@ export function useWaitingRoom(id: bigint) {
       leave: leave.start,
       close: close.start,
       join: () => join.start(table.buyIn, table.isPrivate ? linkCode : null),
-      copyInvite: () => {
-        if (invite.status === "locked") return invite.unlock();
-        if (invite.status === "failed") return invite.retry();
-        if (invite.status !== "ready") return;
-        navigator.clipboard.writeText(tableLink(window.location.origin, id, invite.code)).then(
-          () => notify.success(tableCopy.inviteCopied, { id: "invite" }),
-          (error: unknown) => {
-            console.error("The invite link could not be copied.", error);
-            notify.error(tableCopy.inviteCopyProblem, { id: "invite" });
-          }
-        );
-      },
+      copyInvite,
     },
   };
 }

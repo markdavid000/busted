@@ -2,7 +2,11 @@ import { cn } from "cn";
 
 const BAND_PATTERN_ID = "busted-pattern-band";
 
-export function PatternBand({ className }: { className?: string }) {
+interface PatternBandProps {
+  className?: string;
+}
+
+export function PatternBand({ className }: PatternBandProps) {
   const id = BAND_PATTERN_ID;
   return (
     <svg aria-hidden className={cn("text-pattern", className)} preserveAspectRatio="none">
@@ -34,17 +38,19 @@ export function PatternBand({ className }: { className?: string }) {
   );
 }
 
+interface PatternFrameProps {
+  children: React.ReactNode;
+  className?: string;
+  bodyClassName?: string;
+  roomy?: boolean;
+}
+
 export function PatternFrame({
   children,
   className,
   bodyClassName,
   roomy = false,
-}: {
-  children: React.ReactNode;
-  className?: string;
-  bodyClassName?: string;
-  roomy?: boolean;
-}) {
+}: PatternFrameProps) {
   return (
     <div className={cn("overflow-hidden rounded-2xl border-4 border-pattern bg-card", className)}>
       <PatternBand className="h-4 w-full shrink-0" />

@@ -6,7 +6,8 @@ import { useEffect, useState } from "react";
 import { useReadContract } from "wagmi";
 import { contracts } from "@/config/chain";
 import { useBlockClock } from "@/hooks/use-block-clock";
-import { forgetLeftTable, useHasLeftTable } from "@/hooks/use-left-tables";
+import { useHasLeftTable } from "@/hooks/use-has-left-table";
+import { forgetLeftTable } from "@/lib/left-tables";
 import { type Table, toTable } from "@busted/game";
 
 const READ_ATTEMPTS = 4;
@@ -23,16 +24,6 @@ function isMissingTable(error: unknown): boolean {
   return (
     reverted instanceof ContractFunctionRevertedError &&
     reverted.data?.errorName === "TableNotFound"
-  );
-}
-
-export function isNotTableRead(query: { queryKey: readonly unknown[] }): boolean {
-  const request = query.queryKey[1];
-  return !(
-    typeof request === "object" &&
-    request !== null &&
-    "functionName" in request &&
-    request.functionName === "getTable"
   );
 }
 

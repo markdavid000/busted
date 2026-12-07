@@ -1,12 +1,9 @@
 "use client";
 
-import { useQueryClient } from "@tanstack/react-query";
-import { invalidateBalanceQueries } from "@zama-fhe/sdk/query";
 import { useState } from "react";
-import { contracts } from "@/config/chain";
-import { useAction } from "@/hooks/use-action";
+import { anyConfirming, anyWorking, useAction } from "@/hooks/use-action";
 import { callComputer } from "@/hooks/use-computer-call";
-import { useGoToTable } from "@/hooks/use-go-to-table";
+import { useGoToNewSeat } from "@/hooks/use-go-to-table";
 import { type SeatRequest, useTakeSeat } from "@/hooks/use-take-seat";
 import { lobbyCopy } from "../copy";
 import { type LobbyTable, openSeats } from "../lib/tables";
@@ -27,15 +24,13 @@ export function pickTableToJoin(tables: LobbyTable[], buyIn: bigint): LobbyTable
 }
 
 export function useSitDown() {
-  const queryClient = useQueryClient();
   const takeSeat = useTakeSeat();
-  const goToTable = useGoToTable();
+  const goToNewSeat = useGoToNewSeat();
   const [heading, setHeading] = useState<{ id: bigint; from: From } | null>(null);
 
   function seated(id: bigint, from: From) {
     setHeading({ id, from });
-    invalidateBalanceQueries(queryClient, contracts.chips);
-    void goToTable(id).then(() => queryClient.invalidateQueries({ queryKey: ["readContract"] }));
+    goToNewSeat(id);
   }
 
   const create = useAction({
@@ -97,18 +92,7 @@ export function useSitDown() {
     creating: create.working || createPaid.working || heading?.from === "create",
     findingSeat: quickPlay.working || heading?.from === "quick-play",
     callingComputer: playComputer.working || heading?.from === "computer",
-    working:
-      heading !== null ||
-      create.working ||
-      createPaid.working ||
-      join.working ||
-      quickPlay.working ||
-      playComputer.working,
-    confirmInWallet:
-      create.confirmInWallet ||
-      createPaid.confirmInWallet ||
-      join.confirmInWallet ||
-      quickPlay.confirmInWallet ||
-      playComputer.confirmInWallet,
+    working: heading !== null || anyWorking(create, createPaid, join, quickPlay, playComputer),
+    confirmInWallet: anyConfirming(create, createPaid, join, quickPlay, playComputer),
   };
 }

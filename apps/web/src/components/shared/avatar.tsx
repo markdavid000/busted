@@ -1,15 +1,13 @@
 import { cn } from "cn";
 import Image from "next/image";
 
-export function Avatar({
-  src,
-  size = 40,
-  className,
-}: {
+interface AvatarProps {
   src: string;
   size?: number;
   className?: string;
-}) {
+}
+
+export function Avatar({ src, size = 40, className }: AvatarProps) {
   return (
     <Image
       src={src}

@@ -1,27 +1,12 @@
 import { type IncomingMessage, type Server, type ServerResponse, createServer } from "node:http";
 import type { Log } from "./log";
-import type { SeatRefusal } from "./seat-policy";
+import type { SeatService } from "./seat-service";
 
 export const RATE_LIMIT = { requests: 5, windowMs: 10 * 60_000 } as const;
 const MOST_BODY_BYTES = 1024;
 const TABLE_ID = /^[1-9]\d{0,77}$/;
 const LARGEST_TABLE_ID = 2n ** 256n - 1n;
 const MOST_CALLERS_REMEMBERED = 1_000;
-
-export type SeatReason = SeatRefusal | "all-busy" | "resting" | "not-found";
-
-export type SeatResult =
-  { kind: "seated"; player: string } | { kind: "refused"; reason: SeatReason };
-
-export interface Health {
-  bank: { address: string; balance: string };
-  players: { address: string; name: string; busy: boolean; balance: string }[];
-}
-
-export interface SeatService {
-  seat(tableId: bigint): Promise<SeatResult>;
-  health(): Promise<Health>;
-}
 
 class BadRequest extends Error {}
 

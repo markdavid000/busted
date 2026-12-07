@@ -1,4 +1,4 @@
-import type { Table } from "@busted/game";
+import { type Table, sameAddress } from "@busted/game";
 import { isComputerPlayer } from "@/lib/computer-players";
 
 export interface LiveGame {
@@ -14,7 +14,6 @@ export interface LiveGame {
 const IN_PLAY = new Set<Table["status"]>(["playing", "revealing"]);
 
 export function liveGames(tables: readonly Table[], me: string | undefined): LiveGame[] {
-  const mine = me?.toLowerCase();
   const seen = new Set<bigint>();
   return tables
     .filter((table) => {
@@ -23,7 +22,7 @@ export function liveGames(tables: readonly Table[], me: string | undefined): Liv
       return (
         IN_PLAY.has(table.status) &&
         !table.isPrivate &&
-        !table.seats.some((seat) => seat.player.toLowerCase() === mine)
+        !table.seats.some((seat) => sameAddress(seat.player, me))
       );
     })
     .map((table) => ({

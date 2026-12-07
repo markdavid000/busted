@@ -5,6 +5,8 @@ import { useQuery } from "@tanstack/react-query";
 import { getAbiItem } from "viem";
 import { contracts, gameClient } from "@/config/chain";
 import { type HistoryRound, roundHistory, withCurrentBid } from "../lib/round-history";
+import { isForTable } from "../lib/table-events";
+import { tableKeys } from "../queries";
 import type { Bid, Table } from "@busted/game";
 
 const LOOK_BACK_BLOCKS = 400n;
@@ -22,10 +24,6 @@ export type RoundHistoryState =
   | { status: "failed"; retry: () => void }
   | { status: "ready"; rounds: HistoryRound[] };
 
-function forTable(args: unknown, id: bigint): boolean {
-  return typeof args === "object" && args !== null && "id" in args && args.id === id;
-}
-
 export function useRoundHistory({
   id,
   round,
@@ -38,7 +36,7 @@ export function useRoundHistory({
   enabled: boolean;
 }): RoundHistoryState {
   const read = useQuery({
-    queryKey: ["table", "history", id.toString(), round, bidKey],
+    queryKey: tableKeys.roundHistory(id, round, bidKey),
     enabled,
     refetchInterval: CHECK_EVERY_MS,
     queryFn: async () => {
@@ -50,11 +48,7 @@ export function useRoundHistory({
         fromBlock,
         toBlock: latest,
       });
-      return roundHistory(
-        logs
-          .filter((log) => forTable(log.args, id))
-          .map((log) => ({ eventName: log.eventName, args: log.args }))
-      );
+      return roundHistory(logs.filter((log) => isForTable(log, id)));
     },
   });
   if (read.data) return { status: "ready", rounds: read.data };
@@ -62,7 +56,7 @@ export function useRoundHistory({
   return { status: "loading" };
 }
 
-export function useGameHistory(
+export function useTableRoundHistory(
   table: Table | null,
   enabled: boolean,
   shown: { bid: Bid | null; bidder: string | null }

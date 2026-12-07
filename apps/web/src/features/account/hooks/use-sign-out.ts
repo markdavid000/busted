@@ -7,6 +7,7 @@ import { notify } from "@/lib/notify";
 import { accountCopy } from "../copy";
 import { closeSession } from "../lib/session-client";
 import { startSigningOut, stopSigningOut } from "./use-signing-out";
+import { routes } from "@/config/routes";
 
 export function useSignOut() {
   const { logout } = usePrivy();
@@ -20,7 +21,7 @@ export function useSignOut() {
       try {
         await closeSession();
         await logout();
-        loadPage("/");
+        loadPage(routes.home);
       } catch (error) {
         stopSigningOut();
         console.error("Sign out failed.", error);

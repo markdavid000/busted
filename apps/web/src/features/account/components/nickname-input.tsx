@@ -1,16 +1,12 @@
-export function NicknameInput({
-  id,
-  value,
-  onChange,
-  invalid,
-  describedBy,
-}: {
+interface NicknameInputProps {
   id: string;
   value: string;
   onChange: (value: string) => void;
   invalid: boolean;
   describedBy: string;
-}) {
+}
+
+export function NicknameInput({ id, value, onChange, invalid, describedBy }: NicknameInputProps) {
   return (
     <input
       id={id}

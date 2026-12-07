@@ -8,13 +8,18 @@ REMAPS="@fhevm/=node_modules/@fhevm/ @openzeppelin/=node_modules/@openzeppelin/ 
 solc-select install "$SOLC_VERSION" >/dev/null
 solc-select use "$SOLC_VERSION" >/dev/null
 
+optimizer_runs() {
+  node -p "const runs = require('./config/optimizer-runs.json'); runs.overrides[process.argv[1]] ?? runs.default" "$1"
+}
+
 FILES=$(find contracts -name "*.sol" -not -path "contracts/mocks/*" -not -path "contracts/interfaces/*" | sort)
 FAILED=()
 for file in $FILES; do
-  echo "Slither: $file"
+  runs="$(optimizer_runs "$file")"
+  echo "Slither: $file ($runs optimizer runs)"
   if ! slither "$file" \
     --solc-remaps "$REMAPS" \
-    --solc-args "--optimize --optimize-runs 800 --evm-version cancun --allow-paths $WORKSPACE_MODULES" \
+    --solc-args "--optimize --optimize-runs $runs --evm-version cancun --metadata-hash none --allow-paths $WORKSPACE_MODULES" \
     --filter-paths "node_modules" \
     --fail-medium; then
     FAILED+=("$file")

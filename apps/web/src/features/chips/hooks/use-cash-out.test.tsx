@@ -10,6 +10,7 @@ import { ONE_CHIP } from "@/lib/chips";
 import { onNotice } from "@/lib/notify";
 import { errorCopy } from "@/lib/copy";
 import { rememberedCashOuts } from "../lib/pending-cash-outs";
+import { chipsKeys } from "../queries";
 import { useCashOut } from "./use-cash-out";
 
 const ACCOUNT = "0x00000000000000000000000000000000000a11ce";
@@ -45,7 +46,6 @@ vi.mock("@zama-fhe/sdk/query", () => ({
 }));
 vi.mock("@/hooks/use-send-move", () => ({ useSendMove: () => sendMove }));
 vi.mock("./use-pending-cash-out", () => ({
-  pendingCashOutKey: (account: string) => ["pending-cash-out", account],
   firstOpenCashOut: async (_client: unknown, account: string, ids: Hex[]) => {
     for (const id of ids) {
       const requester = await readContract({ functionName: "unwrapRequester", args: [id] });
@@ -165,7 +165,7 @@ describe("useCashOut", () => {
     await waitFor(() => expect(result.current.working).toBe(false));
     expect(onFinished).not.toHaveBeenCalled();
     expect(rememberedCashOuts(ACCOUNT)).toEqual([REQUEST]);
-    expect(invalidate).toHaveBeenCalledWith({ queryKey: ["pending-cash-out", ACCOUNT] });
+    expect(invalidate).toHaveBeenCalledWith({ queryKey: chipsKeys.pendingCashOut(ACCOUNT) });
 
     readContract.mockImplementation(async ({ functionName }: { functionName: string }) =>
       functionName === "unwrapRequester" ? ACCOUNT : BURNT
