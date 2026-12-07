@@ -1,10 +1,8 @@
 "use client";
 
 import { chipFaucetAbi } from "@busted/contracts";
-import { usePrivy } from "@privy-io/react-auth";
 import { useQueryClient } from "@tanstack/react-query";
 import { invalidateBalanceQueries } from "@zama-fhe/sdk/query";
-import type { Address } from "viem";
 import { useReadContract } from "wagmi";
 import { contracts } from "@/config/chain";
 import { ACCOUNT_READ } from "@/lib/query-client";
@@ -12,12 +10,12 @@ import { useAction } from "@/hooks/use-action";
 import { useNow } from "@/hooks/use-now";
 import { useSendMove } from "@/hooks/use-send-move";
 import { chipsCopy } from "../copy";
+import { useMyAddress } from "@/hooks/use-my-address";
 
 const TICK_MS = 1_000;
 
 export function useClaimChips() {
-  const { user } = usePrivy();
-  const account = user?.wallet?.address as Address | undefined;
+  const account = useMyAddress();
   const queryClient = useQueryClient();
   const sendMove = useSendMove();
   const nextClaim = useReadContract({

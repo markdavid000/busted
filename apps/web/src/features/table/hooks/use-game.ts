@@ -1,11 +1,9 @@
 "use client";
 
 import { bluffAbi } from "@busted/contracts";
-import { usePrivy } from "@privy-io/react-auth";
 import { useQueryClient } from "@tanstack/react-query";
 import { invalidateBalanceQueries } from "@zama-fhe/sdk/query";
 import { useEffect, useEffectEvent, useState } from "react";
-import type { Address } from "viem";
 import { contracts } from "@/config/chain";
 import { useAction } from "@/hooks/use-action";
 import { useBlockClock, useFollowChain } from "@/hooks/use-block-clock";
@@ -31,6 +29,8 @@ import { useTable } from "./use-table";
 import { useTableKeeper } from "./use-table-keeper";
 import { useWorkingNotice } from "./use-working-notice";
 import { revealNotice } from "../lib/reveal-notice";
+import { useMyAddress } from "@/hooks/use-my-address";
+import { sameAddress } from "@/lib/address";
 
 const TICK_MS = 1_000;
 const TURN_GRACE_MS = 15_000;
@@ -42,18 +42,13 @@ const WILD_FACE = 1;
 const LAST_REVEAL_WAIT_MS = 3_000;
 const RESULT_WAIT_MS = 6_000;
 
-function same(a: string | undefined, b: string | undefined): boolean {
-  return Boolean(a && b) && a?.toLowerCase() === b?.toLowerCase();
-}
-
 export function useGame(id: bigint) {
   useFollowChain();
   const block = useBlockClock();
   const [liveEnd, setLiveEnd] = useState<GameEnding | null>(null);
   const forgetMyTable = useForgetMyTable();
   const queryClient = useQueryClient();
-  const { user } = usePrivy();
-  const me = user?.wallet?.address as Address | undefined;
+  const me = useMyAddress();
   const read = useTable(id, { onScreen: true });
   const table = read.status === "ready" ? read.table : null;
   const tableOver = table?.status === "finished";
@@ -113,7 +108,7 @@ export function useGame(id: bigint) {
   if (table?.status === "finished" && endSeenAt === null) setEndSeenAt(now);
   useTableKeeper({ table, me, now });
   const sendMove = useSendMove();
-  const mySeat = table ? table.seats.findIndex((seat) => same(seat.player, me)) : -1;
+  const mySeat = table ? table.seats.findIndex((seat) => sameAddress(seat.player, me)) : -1;
   const mine = mySeat >= 0 && table ? table.seats[mySeat] : undefined;
   const inPlay = table !== null && (table.status === "playing" || table.status === "revealing");
   const dice = useOwnDice({
@@ -346,7 +341,7 @@ export function useGame(id: bigint) {
           face: result.face,
           count: result.count,
           loserName: result.loserName,
-          loserIsMe: same(result.loser, me),
+          loserIsMe: sameAddress(result.loser, me),
           rows: (revealedDice ?? []).flatMap((row, index) =>
             row
               ? [
@@ -377,14 +372,14 @@ export function useGame(id: bigint) {
   if (showResults && !resultsOpen) setResultsOpen(true);
   const leaveSettled =
     left && (finished ? end.status !== "loading" : !(table.seats[mySeat]?.isActive ?? false));
-  const iWon = end.status === "ready" && end.winners.some((winner) => same(winner, me));
+  const iWon = end.status === "ready" && end.winners.some((winner) => sameAddress(winner, me));
   const chosen = myTurn ? choice.choice : null;
   const chainBids =
     history.status === "ready"
       ? (history.rounds.find((round) => round.round === table.round)?.bids ?? [])
       : [];
   const chainBidOf = (player: string): Bid | undefined => {
-    const found = chainBids.findLast((bid) => bid.player.toLowerCase() === player.toLowerCase());
+    const found = chainBids.findLast((bid) => sameAddress(bid.player, player));
     return found && isValidFace(found.face)
       ? { quantity: found.quantity, face: found.face }
       : undefined;
@@ -451,7 +446,9 @@ export function useGame(id: bigint) {
       myShare: end.status === "ready" && me ? shareOf(pot, end.winners, me) : null,
       winnerNames:
         end.status === "ready"
-          ? end.winners.map((winner) => (same(winner, me) ? tableCopy.you : noticeName(winner)))
+          ? end.winners.map((winner) =>
+              sameAddress(winner, me) ? tableCopy.you : noticeName(winner)
+            )
           : [],
       iWon,
       showResults: left ? leaveSettled : showResults,

@@ -1,22 +1,18 @@
 "use client";
 
 import { bluffAbi } from "@busted/contracts";
-import { useDecryptPublicValues } from "@zama-fhe/react-sdk";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
-import type { Hex } from "viem";
 import { usePublicClient } from "wagmi";
 import { contracts, gameChain } from "@/config/chain";
 import { useMovesSponsored } from "@/hooks/use-moves-sponsored";
+import { usePublicReveal } from "@/hooks/use-public-reveal";
 import { useSendMove } from "@/hooks/use-send-move";
 import { MoveNotReadyError } from "@/lib/errors";
-import { keepTrying } from "@/lib/keep-trying";
 import { notify } from "@/lib/notify";
 import { tableCopy } from "../copy";
 import { type KeeperAction, keeperDuty, type Table, toTable } from "@busted/game";
 
 const RETRY_MS = 15_000;
-const REVEAL_DEADLINE_MS = 30_000;
-const REVEAL_RETRY_MS = 3_000;
 const FAILURES_BEFORE_NOTICE = 2;
 export const OWN_WALLET_GRACE_MS = 60_000;
 
@@ -32,7 +28,7 @@ export function useTableKeeper({
   const publicClient = usePublicClient({ chainId: gameChain.id });
   const sendMove = useSendMove();
   const sponsored = useMovesSponsored();
-  const { mutateAsync: decryptPublic } = useDecryptPublicValues();
+  const reveal = usePublicReveal();
   const failures = useRef(0);
   const [retryAt, setRetryAt] = useState(0);
   const found = table ? keeperDuty(table, now, me) : null;
@@ -40,13 +36,6 @@ export function useTableKeeper({
   const action = duty?.action ?? null;
   const dueAt = duty ? Math.max(duty.dueAt, retryAt) : 0;
   const id = table?.id ?? null;
-
-  function reveal(handles: readonly Hex[]) {
-    return keepTrying(() => decryptPublic([...handles]), {
-      forMs: REVEAL_DEADLINE_MS,
-      everyMs: REVEAL_RETRY_MS,
-    });
-  }
 
   async function stillDue(tableId: bigint, expected: KeeperAction) {
     if (!publicClient) throw new MoveNotReadyError();

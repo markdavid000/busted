@@ -26,6 +26,7 @@ import { RoundBadge } from "./round-badge";
 import { RoundHistory, RoundHistoryList } from "./round-history";
 import { TurnBanner } from "./turn-banner";
 import { RevealCard } from "./reveal-card";
+import { sameAddress } from "@/lib/address";
 
 type Game = NonNullable<ReturnType<typeof useGame>["view"]>;
 
@@ -54,7 +55,7 @@ export function GameView({ game }: { game: Game }) {
   const history = game.history;
   useSoundOn("tick", game.myTurn && game.turnLow ? Math.ceil(game.turnLeft / 1000) : null);
   const nameOf = (player: string) => {
-    const seat = seats.find((each) => each.player.toLowerCase() === player.toLowerCase());
+    const seat = seats.find((each) => sameAddress(each.player, player));
     return seat?.isMe ? tableCopy.you : seat?.name || tableCopy.unnamed;
   };
   const layout = seatLayout(table.seatCount, Math.max(game.mySeat, 0));

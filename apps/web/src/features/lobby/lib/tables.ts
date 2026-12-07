@@ -3,6 +3,7 @@ import type { Address, ContractFunctionReturnType } from "viem";
 import { type KnownBalance, ONE_CHIP, formatChips, whyUnaffordable } from "@/lib/chips";
 import { isComputerPlayer } from "@/lib/computer-players";
 import { lobbyCopy } from "../copy";
+import { sameAddress } from "@/lib/address";
 
 export type TableView = ContractFunctionReturnType<typeof bluffAbi, "view", "openTables">[number];
 
@@ -44,9 +45,7 @@ export function peopleTables(tables: LobbyTable[]): LobbyTable[] {
 }
 
 export function othersTables(tables: LobbyTable[], me: string | undefined): LobbyTable[] {
-  if (me === undefined) return tables;
-  const mine = me.toLowerCase();
-  return tables.filter((table) => table.host.toLowerCase() !== mine);
+  return tables.filter((table) => !sameAddress(table.host, me));
 }
 
 export function openSeats(table: LobbyTable): number {

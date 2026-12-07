@@ -1,7 +1,6 @@
 "use client";
 
 import { bluffAbi } from "@busted/contracts";
-import { usePrivy } from "@privy-io/react-auth";
 import { usePathname } from "next/navigation";
 import { type Query, useQueryClient } from "@tanstack/react-query";
 import { type Address, isAddressEqual } from "viem";
@@ -9,6 +8,7 @@ import { useReadContract } from "wagmi";
 import { contracts } from "@/config/chain";
 import { ACCOUNT_READ } from "@/lib/query-client";
 import { markSeatGone } from "./use-left-tables";
+import { useMyAddress } from "./use-my-address";
 
 const REFRESH_MS = 30_000;
 const TABLE_PAGE = "/table/";
@@ -19,8 +19,7 @@ export type MyTableId =
   | { status: "ready"; id: bigint | null };
 
 export function useMyTableId(): MyTableId {
-  const { user } = usePrivy();
-  const account = user?.wallet?.address as Address | undefined;
+  const account = useMyAddress();
   const onTablePage = (usePathname() ?? "").startsWith(TABLE_PAGE);
   const read = useReadContract({
     address: contracts.bluff,
@@ -55,8 +54,7 @@ function isSeatOf(account: Address, tableId: bigint) {
 }
 
 export function useForgetMyTable() {
-  const { user } = usePrivy();
-  const account = user?.wallet?.address as Address | undefined;
+  const account = useMyAddress();
   const queryClient = useQueryClient();
   return (tableId: bigint) => {
     markSeatGone(tableId);

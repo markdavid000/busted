@@ -7,14 +7,16 @@ import {
   chipFaucetAbi,
   chipTokenAbi,
 } from "@busted/contracts";
-import { usePrivy, useSendTransaction as usePrivySend } from "@privy-io/react-auth";
+import { useSendTransaction as usePrivySend } from "@privy-io/react-auth";
 import { type Abi, type Address, type TransactionReceipt, encodeFunctionData } from "viem";
 import { usePublicClient, useSendTransaction } from "wagmi";
 import { gameChain } from "@/config/chain";
 import { seeBlock } from "@/lib/block-clock";
 import { MoveNotReadyError, refusedWithoutReason } from "@/lib/errors";
+import { pause } from "@/lib/pause";
 import { useEnsureGameChain } from "./use-game-chain";
 import { useMovesSponsored } from "./use-moves-sponsored";
+import { useMyAddress } from "./use-my-address";
 
 export interface ContractCall {
   address: Address;
@@ -36,12 +38,8 @@ export type MoveStep = "preparing" | "confirming" | "sending" | "waiting";
 const RECEIPT_CHECK_MS = 1_000;
 export const SPONSOR_TRIES = 3;
 export const SPONSOR_RETRY_MS = 4_000;
-function pause(ms: number): Promise<void> {
-  return new Promise((resolve) => setTimeout(resolve, ms));
-}
-
 export function useSendMove() {
-  const { user } = usePrivy();
+  const account = useMyAddress();
   const sponsored = useMovesSponsored();
   const { sendTransaction: sendSponsored } = usePrivySend();
   const { sendTransactionAsync } = useSendTransaction();
@@ -52,7 +50,6 @@ export function useSendMove() {
     call: ContractCall,
     report: (step: MoveStep) => void
   ): Promise<TransactionReceipt> {
-    const account = user?.wallet?.address as Address | undefined;
     if (!account || !publicClient) throw new MoveNotReadyError();
     report("preparing");
     const check = () =>

@@ -7,6 +7,7 @@ import { grantPermitMutationOptions, zamaQueryKeys } from "@zama-fhe/sdk/query";
 import { useEffect, useEffectEvent, useRef } from "react";
 import { useConnection } from "wagmi";
 import { contracts } from "@/config/chain";
+import { sameAddress } from "@/lib/address";
 import { MoveNotReadyError } from "@/lib/errors";
 import { useAction } from "./use-action";
 import { useEnsureGameChain } from "./use-game-chain";
@@ -19,10 +20,7 @@ export function usePermit({ working, automatic }: { working: string; automatic: 
   const { user } = usePrivy();
   const embedded = user?.wallet?.walletClientType === "privy";
   const { address: signer, status: connection } = useConnection();
-  const signerIsPlayer =
-    connection === "connected" &&
-    Boolean(signer && user?.wallet) &&
-    signer?.toLowerCase() === user?.wallet?.address.toLowerCase();
+  const signerIsPlayer = connection === "connected" && sameAddress(signer, user?.wallet?.address);
   const sdk = useZamaSDK();
   const queryClient = useQueryClient();
   const ensureGameChain = useEnsureGameChain();

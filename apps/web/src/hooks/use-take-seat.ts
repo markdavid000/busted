@@ -1,31 +1,27 @@
 "use client";
 
 import { bluffAbi, chipTokenAbi } from "@busted/contracts";
-import { usePrivy } from "@privy-io/react-auth";
 import { useEncrypt } from "@zama-fhe/react-sdk";
 import { useEffect, useEffectEvent, useRef } from "react";
 import { type Address, isAddressEqual, parseEventLogs } from "viem";
 import { usePublicClient } from "wagmi";
 import { contracts, gameChain } from "@/config/chain";
+import { pause } from "@/lib/pause";
 import { MoveNotReadyError, mayStillLand } from "@/lib/errors";
 import { joinRequestData } from "@/lib/join-request";
 import { stopHeadingTo, takeSeatWhileHere } from "./use-go-to-table";
 import { type MoveStep, useSendMove } from "./use-send-move";
+import { useMyAddress } from "./use-my-address";
 
 export const SEAT_RECHECK_MS = 3_000;
 export const SEAT_RECHECK_LIMIT_MS = 60_000;
-
-function pause(ms: number): Promise<void> {
-  return new Promise((resolve) => setTimeout(resolve, ms));
-}
 
 export type SeatRequest =
   | { kind: "create"; seatCount: number; buyIn: bigint; isPrivate: boolean }
   | { kind: "join"; tableId: bigint; buyIn: bigint };
 
 export function useTakeSeat() {
-  const { user } = usePrivy();
-  const account = user?.wallet?.address as Address | undefined;
+  const account = useMyAddress();
   const sendMove = useSendMove();
   const { mutateAsync: encrypt } = useEncrypt();
   const publicClient = usePublicClient({ chainId: gameChain.id });
