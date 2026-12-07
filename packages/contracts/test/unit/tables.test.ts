@@ -1,4 +1,5 @@
 import { expect } from "chai";
+import { ethers } from "hardhat";
 import { deployGameFixture } from "../fixtures";
 import { proveCode } from "../helpers/invites";
 import { nextTableId } from "../helpers/table-ids";
@@ -210,6 +211,19 @@ describe("tables", function () {
       const page = await bluff.openTables(1, 1);
       expect(page.map((table) => table.id)).to.deep.equal([third]);
       expect(await bluff.openTables(5, 10)).to.have.length(0);
+    });
+
+    it("returns the rest of the list for a huge page size instead of failing", async function () {
+      const { alice, carol, bluff } = await deployGameFixture();
+      await bluff.connect(alice).createFreeTable(2, false);
+      await bluff.connect(carol).createFreeTable(4, false);
+      const first = await bluff.tableOf(alice.address);
+      const second = await bluff.tableOf(carol.address);
+      const all = await bluff.openTables(0, ethers.MaxUint256);
+      expect(all.map((table) => table.id)).to.deep.equal([first, second]);
+      const rest = await bluff.openTables(1, ethers.MaxUint256);
+      expect(rest.map((table) => table.id)).to.deep.equal([second]);
+      expect(await bluff.openTables(ethers.MaxUint256, ethers.MaxUint256)).to.have.length(0);
     });
 
     it("announces a public table joining and leaving the list", async function () {

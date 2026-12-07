@@ -2,8 +2,9 @@ import { time } from "@nomicfoundation/hardhat-network-helpers";
 import { expect } from "chai";
 import { deployGameFixture } from "../fixtures";
 import { CHIP, chipBalance } from "../helpers/chips";
+import { writeLegacyAvatarImage } from "../helpers/legacy-profile";
 
-const IMAGE = "bafybeigdyrzt5sfp7udm7hu76uh7y26nf3efuylqabf3oclgtqy55fbzdi";
+const IMAGE = "bafybeigdyrzt5sfp7udm7hu76uh7";
 
 describe("avatars", function () {
   it("saves a name and a face and gives 100 chips in one move", async function () {
@@ -68,32 +69,18 @@ describe("avatars", function () {
     );
   });
 
-  it("saves an uploaded picture and clears the preset, and the other way round", async function () {
+  it("still reads a picture saved before uploads were removed, and clears it on a new face", async function () {
     const { alice, faucet } = await deployGameFixture();
-    await faucet.connect(alice).setAvatar(4);
-    await expect(faucet.connect(alice).setAvatarImage(IMAGE))
-      .to.emit(faucet, "AvatarSet")
-      .withArgs(alice.address, 0, IMAGE);
+    await writeLegacyAvatarImage(faucet, alice.address, IMAGE);
     expect(await faucet.avatarOf(alice.address)).to.deep.equal([0n, IMAGE]);
     await faucet.connect(alice).setAvatar(5);
     expect(await faucet.avatarOf(alice.address)).to.deep.equal([5n, ""]);
-  });
-
-  it("rejects an empty, overlong or malformed picture address", async function () {
-    const { alice, faucet } = await deployGameFixture();
-    for (const image of ["", "a".repeat(101), "bafy/../evil", "bafy evil", "javascript:x"]) {
-      await expect(faucet.connect(alice).setAvatarImage(image)).to.be.revertedWithCustomError(
-        faucet,
-        "InvalidAvatarImage"
-      );
-    }
   });
 
   it("lets players change their face while the faucet is paused, but not claim", async function () {
     const { owner, alice, faucet } = await deployGameFixture();
     await faucet.connect(owner).pause();
     await expect(faucet.connect(alice).setAvatar(6)).not.to.be.reverted;
-    await expect(faucet.connect(alice).setAvatarImage(IMAGE)).not.to.be.reverted;
     await expect(
       faucet.connect(alice).claimWithAvatar("Brave Otter", 6)
     ).to.be.revertedWithCustomError(faucet, "EnforcedPause");
@@ -107,8 +94,8 @@ describe("avatars", function () {
     expect(await faucet.avatarOf(bob.address)).to.deep.equal([9n, ""]);
   });
 
-  it("reports version 1.2.0", async function () {
+  it("reports version 1.3.0", async function () {
     const { faucet } = await deployGameFixture();
-    expect(await faucet.version()).to.equal("1.2.0");
+    expect(await faucet.version()).to.equal("1.3.0");
   });
 });

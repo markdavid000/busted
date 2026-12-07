@@ -27,10 +27,10 @@ describe("tasks", function () {
     const record = readDeployment("hardhat");
     expect(record.chainId).to.equal(31337);
     const versions = {
-      Bluff: "1.5.0",
+      Bluff: "1.6.0",
       BluffCashier: "1.1.0",
       BluffInvites: "1.0.0",
-      ChipFaucet: "1.2.0",
+      ChipFaucet: "1.3.0",
     } as const;
     for (const name of ["Bluff", "BluffCashier", "BluffInvites", "ChipFaucet"] as const) {
       const entry = record.contracts[name];
@@ -61,7 +61,7 @@ describe("tasks", function () {
     await hre.run("upgrade", { contract: "Bluff" });
     const after = readDeployment("hardhat");
     expect(after.contracts.Bluff.proxy).to.equal(before.contracts.Bluff.proxy);
-    expect(after.contracts.Bluff.version).to.equal("1.5.0");
+    expect(after.contracts.Bluff.version).to.equal("1.6.0");
   });
 
   it("refuses an unknown contract name", async function () {
