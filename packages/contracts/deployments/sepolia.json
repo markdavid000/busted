@@ -8,8 +8,8 @@
   "contracts": {
     "Bluff": {
       "proxy": "0x46B6D765E3F12cB72F6d50f86ea57C436D4AE23e",
-      "implementation": "0x4D3B8FfF05dbF258AE7Ab011289916BFc486BFAB",
-      "version": "1.5.0"
+      "implementation": "0xe403BcE4e154E903D7D7f6Cd7E8c99D24cd13237",
+      "version": "1.6.0"
     },
     "BluffCashier": {
       "proxy": "0x4837497FEf56758e1bE765062a1504303bDC5EEe",
@@ -18,8 +18,8 @@
     },
     "ChipFaucet": {
       "proxy": "0xfdB752Cc6cCaDc15fD858E8d8011B1dd75f2A2DC",
-      "implementation": "0x1E16DD83Ac787FeB6F5998900EbB5E05907D9C85",
-      "version": "1.2.0"
+      "implementation": "0x5498634644a6dfd32Cbd210f02cD51F256033444",
+      "version": "1.3.0"
     },
     "BluffInvites": {
       "proxy": "0x5bACDa7BACa6f67754122F49b59B404471C3F140",
