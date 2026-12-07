@@ -15,7 +15,9 @@ Busted makes it possible with the [Zama Protocol](https://docs.zama.org/protocol
 | **Sign in**         | Google, email (no wallet needed, no gas fees), or your own wallet such as MetaMask                              |
 | **Play alone**      | An always-on computer opponent that obeys the same confidentiality rules                                        |
 
-> This project is not audited, endorsed or operated by Zama. It runs on a test network with practice chips that have no money value.
+> This project is not audited, endorsed or operated by Zama. Use at your own risk.
+>
+> It runs on a test network with practice chips that have no money value.
 
 ---
 
@@ -270,10 +272,10 @@ All four are UUPS proxies on Sepolia, with source verified on Etherscan. Address
 
 | Contract           | What it holds                                                 | Proxy                                                                                                                                | Version |
 | ------------------ | ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ | ------- |
-| `Bluff`            | Tables, seats, encrypted dice, bids, calls, reveals, timeouts | [`0x46B6D765E3F12cB72F6d50f86ea57C436D4AE23e`](https://sepolia.etherscan.io/address/0x46B6D765E3F12cB72F6d50f86ea57C436D4AE23e#code) | 1.5.0   |
+| `Bluff`            | Tables, seats, encrypted dice, bids, calls, reveals, timeouts | [`0x46B6D765E3F12cB72F6d50f86ea57C436D4AE23e`](https://sepolia.etherscan.io/address/0x46B6D765E3F12cB72F6d50f86ea57C436D4AE23e#code) | 1.6.0   |
 | `BluffCashier`     | Encrypted buy-ins, pots, refunds and payouts                  | [`0x4837497FEf56758e1bE765062a1504303bDC5EEe`](https://sepolia.etherscan.io/address/0x4837497FEf56758e1bE765062a1504303bDC5EEe#code) | 1.1.0   |
 | `BluffInvites`     | Encrypted invite codes for private tables                     | [`0x5bACDa7BACa6f67754122F49b59B404471C3F140`](https://sepolia.etherscan.io/address/0x5bACDa7BACa6f67754122F49b59B404471C3F140#code) | 1.0.0   |
-| `ChipFaucet`       | Daily practice chips, nicknames, faces                        | [`0xfdB752Cc6cCaDc15fD858E8d8011B1dd75f2A2DC`](https://sepolia.etherscan.io/address/0xfdB752Cc6cCaDc15fD858E8d8011B1dd75f2A2DC#code) | 1.2.0   |
+| `ChipFaucet`       | Daily practice chips, nicknames, faces                        | [`0xfdB752Cc6cCaDc15fD858E8d8011B1dd75f2A2DC`](https://sepolia.etherscan.io/address/0xfdB752Cc6cCaDc15fD858E8d8011B1dd75f2A2DC#code) | 1.3.0   |
 | `cUSDTMock` (Zama) | Confidential USDT, the chips                                  | [`0x4E7B06D78965594eB5EF5414c357ca21E1554491`](https://sepolia.etherscan.io/address/0x4E7B06D78965594eB5EF5414c357ca21E1554491)      | —       |
 | `USDTMock` (Zama)  | The public test USDT it wraps                                 | [`0xa7dA08FafDC9097Cc0E7D4f113A61e31d7e8e9b0`](https://sepolia.etherscan.io/address/0xa7dA08FafDC9097Cc0E7D4f113A61e31d7e8e9b0)      | —       |
 

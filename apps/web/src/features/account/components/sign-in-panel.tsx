@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { ActionButton } from "@/components/shared/action-button";
+import { Disclaimer } from "@/components/shared/disclaimer";
 import type { GameIconName } from "@/components/shared/game-icon";
 import { PatternFrame } from "@/components/shared/pattern-band";
 import { accountCopy } from "../copy";
@@ -64,6 +65,7 @@ export function SignInPanel({ next }: SignInPanelProps) {
         >
           {accountCopy.privacy}
         </Link>
+        <Disclaimer />
         {state.kind === "working" && state.method === "returning" && (
           <p role="status" className="text-center font-game text-lg">
             {accountCopy.signingIn}
