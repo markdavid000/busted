@@ -12,6 +12,7 @@ import { usePlayerProfiles } from "@/hooks/use-player-profiles";
 import { useForgetMyTable } from "@/hooks/use-my-table-id";
 import { useSendMove } from "@/hooks/use-send-move";
 import { isComputerPlayer } from "@/lib/computer-players";
+import { invalidateSeatReads } from "@/lib/contract-reads";
 import {
   GAME_CLOCK_MS,
   WILD_FACE,
@@ -297,7 +298,7 @@ export function useGame(id: bigint) {
       setLeft(true);
       forgetMyTable(id);
       invalidateBalanceQueries(queryClient, contracts.chips);
-      void queryClient.invalidateQueries({ queryKey: ["readContract"] });
+      void invalidateSeatReads(queryClient);
     },
   });
 

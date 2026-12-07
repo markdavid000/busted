@@ -71,7 +71,6 @@ vi.mock("./use-table", () => ({
     tableAsked.push(options);
     return tableRead;
   },
-  isNotTableRead: () => true,
 }));
 vi.mock("./use-table-events", () => ({ useTableEvents: vi.fn() }));
 const callComputer = vi.fn();

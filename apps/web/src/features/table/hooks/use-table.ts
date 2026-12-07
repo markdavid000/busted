@@ -27,16 +27,6 @@ function isMissingTable(error: unknown): boolean {
   );
 }
 
-export function isNotTableRead(query: { queryKey: readonly unknown[] }): boolean {
-  const request = query.queryKey[1];
-  return !(
-    typeof request === "object" &&
-    request !== null &&
-    "functionName" in request &&
-    request.functionName === "getTable"
-  );
-}
-
 export function useTable(id: bigint, { onScreen = false }: { onScreen?: boolean } = {}): TableRead {
   const left = useHasLeftTable(id);
   useEffect(() => () => forgetLeftTable(id), [id]);

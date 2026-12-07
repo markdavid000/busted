@@ -6,6 +6,7 @@ import { getAbiItem } from "viem";
 import { contracts, historyClient } from "@/config/chain";
 import { recentFromBlock } from "@/lib/recent-blocks";
 import { type GameEnding, toGameEnding } from "../lib/game-end";
+import { tableKeys } from "../queries";
 
 const CATCH_UP_ATTEMPTS = 20;
 const CATCH_UP_DELAY_MS = 1_500;
@@ -45,7 +46,7 @@ export function useGameEnd({
   seenAt: bigint;
 }): GameEnd {
   const read = useQuery({
-    queryKey: ["game-end", id.toString(), seenAt.toString()],
+    queryKey: tableKeys.gameEnd(id, seenAt),
     enabled: finished && live === null && seenAt > 0n,
     queryFn: () => readEnd(id, seenAt),
     retry: (failures, error) => error instanceof HistoryBehind && failures < CATCH_UP_ATTEMPTS,

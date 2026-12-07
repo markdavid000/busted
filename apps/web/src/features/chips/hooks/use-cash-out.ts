@@ -14,7 +14,8 @@ import { CashOutWaitingError, MoveNotReadyError } from "@/lib/errors";
 import { ACCOUNT_READ } from "@/lib/query-client";
 import { chipsCopy } from "../copy";
 import { forgetCashOut, rememberCashOut, rememberedCashOuts } from "../lib/pending-cash-outs";
-import { firstOpenCashOut, pendingCashOutKey } from "./use-pending-cash-out";
+import { chipsKeys } from "../queries";
+import { firstOpenCashOut } from "./use-pending-cash-out";
 import { useMyAddress } from "@/hooks/use-my-address";
 
 export type CashOutAmount = bigint | "everything";
@@ -108,7 +109,7 @@ export function useCashOut({ onFinished }: { onFinished?: () => void } = {}) {
 
   function refresh() {
     invalidateBalanceQueries(queryClient, contracts.chips);
-    void queryClient.invalidateQueries({ queryKey: pendingCashOutKey(account) });
+    void queryClient.invalidateQueries({ queryKey: chipsKeys.pendingCashOut(account) });
     void dollars.refetch();
     onFinished?.();
   }
@@ -129,7 +130,7 @@ export function useCashOut({ onFinished }: { onFinished?: () => void } = {}) {
         if (unfinished) throw new CashOutWaitingError();
         await finish(await burn(amount, report), report);
       } catch (error) {
-        void queryClient.invalidateQueries({ queryKey: pendingCashOutKey(account) });
+        void queryClient.invalidateQueries({ queryKey: chipsKeys.pendingCashOut(account) });
         throw error;
       }
     },

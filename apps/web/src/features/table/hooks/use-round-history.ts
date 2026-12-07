@@ -6,6 +6,7 @@ import { getAbiItem } from "viem";
 import { contracts, gameClient } from "@/config/chain";
 import { type HistoryRound, roundHistory, withCurrentBid } from "../lib/round-history";
 import { isForTable } from "../lib/table-events";
+import { tableKeys } from "../queries";
 import type { Bid, Table } from "@busted/game";
 
 const LOOK_BACK_BLOCKS = 400n;
@@ -35,7 +36,7 @@ export function useRoundHistory({
   enabled: boolean;
 }): RoundHistoryState {
   const read = useQuery({
-    queryKey: ["table", "history", id.toString(), round, bidKey],
+    queryKey: tableKeys.roundHistory(id, round, bidKey),
     enabled,
     refetchInterval: CHECK_EVERY_MS,
     queryFn: async () => {

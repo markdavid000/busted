@@ -17,6 +17,7 @@ import { usePlayerProfiles } from "@/hooks/use-player-profiles";
 import { useProveInvite } from "@/hooks/use-prove-invite";
 import { useSendMove } from "@/hooks/use-send-move";
 import { useTakeSeat } from "@/hooks/use-take-seat";
+import { invalidateSeatReads, invalidateSeatReadsBesideTable } from "@/lib/contract-reads";
 import { formatChips, toKnownBalance, whyUnaffordable } from "@/lib/chips";
 import { isComputerPlayer } from "@/lib/computer-players";
 import { markLeftTable } from "@/lib/left-tables";
@@ -36,7 +37,7 @@ import {
 } from "@busted/game";
 import { useInviteCode } from "./use-invite-code";
 import { useLinkInvite } from "./use-link-invite";
-import { isNotTableRead, useTable } from "./use-table";
+import { useTable } from "./use-table";
 import { useTableEvents } from "./use-table-events";
 import { useWorkingNotice } from "./use-working-notice";
 import { useTableKeeper } from "./use-table-keeper";
@@ -179,7 +180,7 @@ export function useWaitingRoom(id: bigint) {
       markLeftTable(id);
       forgetMyTable(id);
       invalidateBalanceQueries(queryClient, contracts.chips);
-      void queryClient.invalidateQueries({ queryKey: ["readContract"], predicate: isNotTableRead });
+      void invalidateSeatReadsBesideTable(queryClient);
       router.replace(routes.play);
     },
   });
@@ -217,7 +218,7 @@ export function useWaitingRoom(id: bigint) {
     onDone: () => {
       setSeatTaken(true);
       invalidateBalanceQueries(queryClient, contracts.chips);
-      void queryClient.invalidateQueries({ queryKey: ["readContract"] });
+      void invalidateSeatReads(queryClient);
     },
   });
 

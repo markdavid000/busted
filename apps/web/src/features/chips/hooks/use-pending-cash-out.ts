@@ -8,13 +8,10 @@ import { recentFromBlock } from "@/lib/recent-blocks";
 import { MoveNotReadyError } from "@/lib/errors";
 import { ACCOUNT_READ } from "@/lib/query-client";
 import { forgetCashOut, rememberedCashOuts } from "../lib/pending-cash-outs";
+import { chipsKeys } from "../queries";
 import { useMyAddress } from "@/hooks/use-my-address";
 
 const unwrapRequested = getAbiItem({ abi: chipTokenAbi, name: "UnwrapRequested" });
-
-export function pendingCashOutKey(account: Address | undefined) {
-  return ["pending-cash-out", account] as const;
-}
 
 async function recentCashOuts(account: Address): Promise<Hex[]> {
   const head = await historyClient.getBlockNumber();
@@ -52,7 +49,7 @@ export function usePendingCashOut() {
 
   return useQuery({
     ...ACCOUNT_READ,
-    queryKey: pendingCashOutKey(account),
+    queryKey: chipsKeys.pendingCashOut(account),
     enabled: Boolean(account),
     queryFn: async () => {
       if (!account) throw new MoveNotReadyError();
