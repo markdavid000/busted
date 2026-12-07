@@ -1,10 +1,9 @@
+import { sameAddress } from "./address";
+import { MIN_PLAYERS, STUCK_REVEAL_LIMIT_MS, VERIFICATION_LIMIT_MS } from "./limits";
 import type { Seat, Table } from "./table-view";
 
 export const KEEPER_STAGGER_MS = 8_000;
 export const CHAIN_LAG_MS = 15_000;
-const MIN_PLAYERS = 2;
-const CHECK_LIMIT_MS = 10 * 60 * 1000;
-const STUCK_REVEAL_LIMIT_MS = 10 * 60 * 1000;
 
 export type KeeperAction =
   | "confirmSeats"
@@ -34,9 +33,7 @@ function keeperOrder(table: Table): Seat[] {
 }
 
 function keeperPosition(table: Table, me: string): number | null {
-  const index = keeperOrder(table).findIndex(
-    (seat) => seat.player.toLowerCase() === me.toLowerCase()
-  );
+  const index = keeperOrder(table).findIndex((seat) => sameAddress(seat.player, me));
   return index === -1 ? null : index;
 }
 
@@ -50,7 +47,7 @@ export function keeperDuty(table: Table, now: number, me: string | undefined): K
   if (table.status === "verifying") {
     return deadlinePassed
       ? { action: "cancelVerification", dueAt: lateBy + stagger }
-      : { action: "confirmSeats", dueAt: table.deadline - CHECK_LIMIT_MS + stagger };
+      : { action: "confirmSeats", dueAt: table.deadline - VERIFICATION_LIMIT_MS + stagger };
   }
   if (table.status === "revealing") {
     return deadlinePassed

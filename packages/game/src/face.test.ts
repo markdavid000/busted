@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { facesFrom } from "./own-dice";
+import { facesFrom } from "./face";
 
 describe("facesFrom", () => {
   it("turns the stored values 0 to 5 into the faces 1 to 6", () => {
