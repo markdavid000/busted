@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { sharedCopy } from "@/components/shared/copy";
+import { siteConfig } from "@/config/site";
 import { AppHeader } from "./app-header";
 
 vi.mock("@/hooks/use-sound", () => ({ useSound: () => ({ play: vi.fn(), stop: vi.fn() }) }));
@@ -18,5 +19,10 @@ describe("AppHeader", () => {
     expect(
       screen.queryByRole("group", { name: sharedCopy.screenControls })
     ).not.toBeInTheDocument();
+  });
+
+  it("leads with the logo, which takes the player back to the lobby", () => {
+    render(<AppHeader />);
+    expect(screen.getByRole("link", { name: siteConfig.name })).toHaveAttribute("href", "/play");
   });
 });
