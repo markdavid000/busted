@@ -8,7 +8,7 @@ Write these down first; the other steps use them.
 
 | What                   | Example                                  | Where it comes from                            |
 | ---------------------- | ---------------------------------------- | ---------------------------------------------- |
-| Production web address | `https://busted-game.vercel.app`         | Vercel → project → Domains                     |
+| Production web address | `https://busted-dice.vercel.app`         | Vercel → project → Domains                     |
 | Staging web address    | `https://busted-game-staging.vercel.app` | Vercel → the `staging` branch's domain         |
 | Computer service       | `https://busted-computer.fly.dev`        | Fly.io app name (see CONTRIBUTING, Deployment) |
 | Local development      | `http://localhost:3002`                  | the port to use locally                        |
