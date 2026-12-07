@@ -9,7 +9,7 @@ import { NO_GAME } from "@busted/game/testing";
 import type { GameEnding } from "../lib/game-end";
 import type { HistoryRound } from "../lib/round-history";
 import type { Table } from "@busted/game";
-import type { PlacedBid, RoundResult } from "./use-table-events";
+import type { PlacedBid, RoundResult } from "../lib/table-events";
 import { useGame } from "./use-game";
 
 vi.mock("@/config/env", () => ({
