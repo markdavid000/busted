@@ -3,8 +3,22 @@ import { type Address, formatEther } from "viem";
 import { MoveRefused, MoveReverted, TableMissing } from "./chain-errors";
 import type { Log } from "./log";
 import type { PlayerPool, PoolPlayer } from "./player-pool";
-import { seatRefusal } from "./seat-policy";
-import type { Health, SeatReason, SeatResult, SeatService } from "./server";
+import { type Sleep, retry } from "./retry";
+import { type SeatRefusal, seatRefusal } from "./seat-policy";
+
+type SeatReason = SeatRefusal | "all-busy" | "resting" | "not-found";
+
+type SeatResult = { kind: "seated"; player: string } | { kind: "refused"; reason: SeatReason };
+
+interface Health {
+  bank: { address: string; balance: string };
+  players: { address: string; name: string; busy: boolean; balance: string }[];
+}
+
+export interface SeatService {
+  seat(tableId: bigint): Promise<SeatResult>;
+  health(): Promise<Health>;
+}
 
 export interface Seated {
   joinedBlock: bigint;
@@ -48,7 +62,7 @@ export function createSeatService({
   pool: PlayerPool;
   startRunner: (player: PoolPlayer, tableId: bigint, seatedAt: number, seatedBlock: bigint) => void;
   now: () => number;
-  sleep: (ms: number) => Promise<void>;
+  sleep: Sleep;
   log: Log;
 }): SeatService {
   const seating = new Map<bigint, Promise<SeatResult>>();
@@ -56,44 +70,54 @@ export function createSeatService({
 
   async function readTable(id: bigint): Promise<{ table: Table; block: bigint } | null> {
     const startedAt = now();
-    for (;;) {
-      const block = await chain.blockNumber();
-      try {
-        return { table: await chain.readTable(id, block), block };
-      } catch (error) {
-        if (!(error instanceof TableMissing)) throw error;
-        if (now() - startedAt >= NEW_TABLE_PATIENCE_MS) return null;
-        await sleep(NEW_TABLE_RETRY_MS);
-      }
+    try {
+      return await retry(
+        async () => {
+          const block = await chain.blockNumber();
+          return { table: await chain.readTable(id, block), block };
+        },
+        {
+          sleep,
+          waitAfter: (error) =>
+            error instanceof TableMissing && now() - startedAt < NEW_TABLE_PATIENCE_MS
+              ? NEW_TABLE_RETRY_MS
+              : null,
+        }
+      );
+    } catch (error) {
+      if (error instanceof TableMissing) return null;
+      throw error;
     }
   }
 
-  async function join(index: number, tableId: bigint, firstBlock: bigint) {
+  function join(index: number, tableId: bigint, firstBlock: bigint): Promise<Seated> {
     const startedAt = now();
     let block = firstBlock;
-    for (;;) {
-      try {
-        return await chain.joinAndReady(index, tableId, block);
-      } catch (error) {
-        const settled = error instanceof MoveRefused || error instanceof MoveReverted;
-        if (settled || now() - startedAt >= JOIN_PATIENCE_MS) throw error;
-        log.warn("join retried", { table: tableId.toString(), ms: now() - startedAt, error });
-        await sleep(JOIN_RETRY_MS);
-        const newest = await chain.blockNumber();
-        if (newest > block) block = newest;
+    return retry(
+      async (attempt) => {
+        if (attempt > 1) {
+          const newest = await chain.blockNumber();
+          if (newest > block) block = newest;
+        }
+        return chain.joinAndReady(index, tableId, block);
+      },
+      {
+        sleep,
+        waitAfter: (error) => {
+          const settled = error instanceof MoveRefused || error instanceof MoveReverted;
+          if (settled || now() - startedAt >= JOIN_PATIENCE_MS) return null;
+          log.warn("join retried", { table: tableId.toString(), ms: now() - startedAt, error });
+          return JOIN_RETRY_MS;
+        },
       }
-    }
+    );
   }
 
-  async function whereSeated(player: PoolPlayer): Promise<bigint> {
-    for (let check = 1; ; check++) {
-      try {
-        return await chain.tableOf(player.address);
-      } catch (error) {
-        if (check >= SEAT_CHECKS) throw error;
-        await sleep(SEAT_CHECK_RETRY_MS);
-      }
-    }
+  function whereSeated(player: PoolPlayer): Promise<bigint> {
+    return retry(() => chain.tableOf(player.address), {
+      sleep,
+      waitAfter: (_error, check) => (check >= SEAT_CHECKS ? null : SEAT_CHECK_RETRY_MS),
+    });
   }
 
   async function reasonAfterRevert(tableId: bigint): Promise<SeatReason | undefined> {

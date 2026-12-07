@@ -8,6 +8,7 @@ interface LogFields {
   status?: number;
   ms?: number;
   balance?: string;
+  amount?: string;
   count?: number;
   error?: unknown;
 }
@@ -22,6 +23,7 @@ const SAFE_FIELDS = [
   "status",
   "ms",
   "balance",
+  "amount",
   "count",
 ] as const;
 
@@ -31,7 +33,7 @@ export type Log = Record<Level, (event: string, fields?: LogFields) => void>;
 
 function errorMessage(error: unknown): string {
   if (error instanceof Error) {
-    const short = (error as Error & { shortMessage?: unknown }).shortMessage;
+    const short = "shortMessage" in error ? error.shortMessage : undefined;
     return typeof short === "string" ? short : error.message;
   }
   return String(error);

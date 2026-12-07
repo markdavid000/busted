@@ -1,19 +1,20 @@
 import type { Face } from "./face";
 
-export type BidFace = 2 | 3 | 4 | 5 | 6;
+export const BID_FACES = [2, 3, 4, 5, 6] as const satisfies readonly Face[];
+export type BidFace = (typeof BID_FACES)[number];
 
 export interface Bid {
   quantity: number;
   face: BidFace;
 }
 
-export const BID_FACES: readonly BidFace[] = [2, 3, 4, 5, 6];
-const WILD_FACE = 1;
-const TOP_FACE = 6;
+export const WILD_FACE = 1 satisfies Face;
+const LOWEST_BID_FACE = BID_FACES[0];
+const TOP_FACE = BID_FACES[BID_FACES.length - 1];
 const QUICK_PICKS = 3;
 
 export function isValidFace(face: number): face is BidFace {
-  return face >= 2 && face <= TOP_FACE && Number.isInteger(face);
+  return face >= LOWEST_BID_FACE && face <= TOP_FACE && Number.isInteger(face);
 }
 
 export function isValidQuantity(quantity: number, diceInPlay: number): boolean {
@@ -53,6 +54,19 @@ export function legalBids(current: Bid | null, diceInPlay: number): Bid[] {
   return bids;
 }
 
+function faceAbove(face: BidFace): BidFace | undefined {
+  return BID_FACES.find((candidate) => candidate > face);
+}
+
+function raisePicks(current: Bid): Bid[] {
+  const above = faceAbove(current.face);
+  return [
+    ...(above === undefined ? [] : [{ quantity: current.quantity, face: above }]),
+    { quantity: current.quantity + 1, face: LOWEST_BID_FACE },
+    { quantity: current.quantity + 1, face: current.face },
+  ];
+}
+
 function firstBidPicks(ownFaces: readonly Face[]): Bid[] {
   return [...BID_FACES]
     .map((face) => ({ face, count: countMatching(ownFaces, face) }))
@@ -66,14 +80,7 @@ export function quickPicks(
   diceInPlay: number,
   ownFaces: readonly Face[]
 ): Bid[] {
-  const ideas =
-    current === null
-      ? firstBidPicks(ownFaces)
-      : [
-          { quantity: current.quantity, face: (current.face + 1) as BidFace },
-          { quantity: current.quantity + 1, face: BID_FACES[0] },
-          { quantity: current.quantity + 1, face: current.face },
-        ];
+  const ideas = current === null ? firstBidPicks(ownFaces) : raisePicks(current);
   const picks: Bid[] = [];
   for (const idea of ideas) {
     if (!isLegal(idea, current, diceInPlay)) continue;
