@@ -1,3 +1,5 @@
+import { browserStorage, readJson, removeKey, writeJson } from "./browser-storage";
+
 const KEY = "busted.kept-fragment";
 
 interface Kept {
@@ -19,21 +21,22 @@ function isKept(value: unknown): value is Kept {
 
 export function keepFragmentFor(path: string, fragment: string) {
   if (fragment.length < 2) return;
-  try {
-    window.sessionStorage.setItem(KEY, JSON.stringify({ path, fragment }));
-  } catch (error) {
-    console.error("Busted could not keep the end of the link for after sign in.", error);
-  }
+  writeJson(
+    browserStorage("session"),
+    KEY,
+    { path, fragment },
+    "Busted could not keep the end of the link for after sign in."
+  );
 }
 
 export function withKeptFragment(path: string): string {
   if (path.includes("#")) return path;
-  let kept: unknown = null;
-  try {
-    kept = JSON.parse(window.sessionStorage.getItem(KEY) ?? "null");
-    window.sessionStorage.removeItem(KEY);
-  } catch (error) {
-    console.error("Busted could not read the end of the link it kept.", error);
-  }
-  return isKept(kept) && kept.path === path ? `${path}${kept.fragment}` : path;
+  const storage = browserStorage("session");
+  const kept = readJson(storage, KEY, {
+    parse: (saved) => (isKept(saved) ? saved : null),
+    fallback: null,
+    problem: "Busted could not read the end of the link it kept.",
+  });
+  removeKey(storage, KEY, "Busted could not forget the end of the link it kept.");
+  return kept?.path === path ? `${path}${kept.fragment}` : path;
 }

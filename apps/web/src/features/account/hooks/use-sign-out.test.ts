@@ -40,10 +40,8 @@ vi.mock("./use-player", () => ({
 vi.mock("@/hooks/use-my-table-id", () => ({
   useMyTableId: () => ({ status: "ready", id: null }),
 }));
-vi.mock("@/hooks/use-left-tables", () => ({
-  forgetGoneSeats: vi.fn(),
-  useIsSeatGone: () => false,
-}));
+vi.mock("@/hooks/use-is-seat-gone", () => ({ useIsSeatGone: () => false }));
+vi.mock("@/lib/left-tables", () => ({ forgetGoneSeats: vi.fn() }));
 vi.mock("../lib/session-client", () => ({
   SESSION_RENEW_MS: 45 * 60 * 1000,
   closeSession: () => closeSession(),

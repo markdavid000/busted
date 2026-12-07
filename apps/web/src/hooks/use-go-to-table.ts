@@ -3,73 +3,48 @@
 import { bluffAbi } from "@busted/contracts";
 import { useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
-import { useSyncExternalStore } from "react";
 import { useChainId, useConfig } from "wagmi";
 import { hashFn, readContractQueryOptions } from "wagmi/query";
 import { contracts } from "@/config/chain";
+import { createStore } from "@/lib/create-store";
 import { tablePath } from "@/lib/table-links";
+import { useStore } from "./use-store";
 
-let heading: bigint | null = null;
-let takingSeat = 0;
-const listeners = new Set<() => void>();
-
-function changed() {
-  listeners.forEach((listener) => listener());
-}
-
-function subscribe(listener: () => void) {
-  listeners.add(listener);
-  return () => listeners.delete(listener);
-}
-
-function setHeading(id: bigint | null) {
-  if (heading === id) return;
-  heading = id;
-  changed();
-}
+const heading = createStore<bigint | null>(null);
+const seatsBeingTaken = createStore(0);
 
 export async function takeSeatWhileHere(
   take: () => Promise<bigint>,
   stillHere: () => boolean
 ): Promise<bigint> {
-  takingSeat += 1;
-  changed();
+  seatsBeingTaken.set(seatsBeingTaken.get() + 1);
   try {
     const id = await take();
-    if (stillHere()) setHeading(id);
+    if (stillHere()) heading.set(id);
     return id;
   } finally {
-    takingSeat -= 1;
-    changed();
+    seatsBeingTaken.set(seatsBeingTaken.get() - 1);
   }
 }
 
 export function useTakingSeat(): boolean {
-  return useSyncExternalStore(
-    subscribe,
-    () => takingSeat > 0,
-    () => false
-  );
+  return useStore(seatsBeingTaken, 0) > 0;
 }
 
 export function headToTable(id: bigint) {
-  setHeading(id);
+  heading.set(id);
 }
 
 export function stopHeadingTo(id: bigint) {
-  if (heading === id) setHeading(null);
+  if (heading.get() === id) heading.set(null);
 }
 
 export function arriveAtTable() {
-  setHeading(null);
+  heading.set(null);
 }
 
 export function useHeadingTo(): bigint | null {
-  return useSyncExternalStore(
-    subscribe,
-    () => heading,
-    () => null
-  );
+  return useStore(heading, null);
 }
 
 export function useGoToTable() {

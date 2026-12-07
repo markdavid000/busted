@@ -13,12 +13,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { useBoardSetting } from "@/hooks/use-board-setting";
 import { useScreenControls } from "@/hooks/use-screen-controls";
-import {
-  BOARD_CHOICES,
-  type BoardSetting,
-  MUSIC_TRACKS,
-  type MusicTrack,
-} from "@/lib/settings-store";
+import { BOARD_CHOICES, MUSIC_TRACKS, isOneOf } from "@/lib/settings-store";
 import { ActionButton } from "./action-button";
 import { sharedCopy } from "./copy";
 import { GameIcon, type GameIconName } from "./game-icon";
@@ -59,7 +54,12 @@ function ControlTile({
 function BoardChoice() {
   const { board, choose } = useBoardSetting();
   return (
-    <DropdownMenuRadioGroup value={board} onValueChange={(value) => choose(value as BoardSetting)}>
+    <DropdownMenuRadioGroup
+      value={board}
+      onValueChange={(value) => {
+        if (isOneOf(BOARD_CHOICES, value)) choose(value);
+      }}
+    >
       {BOARD_CHOICES.map((choice) => (
         <DropdownMenuRadioItem
           key={choice}
@@ -104,7 +104,9 @@ export function ScreenControls({ className }: { className?: string }) {
           </DropdownMenuLabel>
           <DropdownMenuRadioGroup
             value={controls.musicTrack}
-            onValueChange={(value) => controls.chooseMusic(value as MusicTrack)}
+            onValueChange={(value) => {
+              if (isOneOf(MUSIC_TRACKS, value)) controls.chooseMusic(value);
+            }}
           >
             {MUSIC_TRACKS.map((track) => (
               <DropdownMenuRadioItem

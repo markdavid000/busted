@@ -1,7 +1,7 @@
 import { act, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { MyTableId } from "@/hooks/use-my-table-id";
-import { forgetGoneSeats, markLeftTable, markSeatGone } from "@/hooks/use-left-tables";
+import { forgetGoneSeats, markLeftTable, markSeatGone } from "@/lib/left-tables";
 import { arriveAtTable, headToTable } from "@/hooks/use-go-to-table";
 import { accountCopy } from "../copy";
 import { WelcomeGate } from "./welcome-gate";

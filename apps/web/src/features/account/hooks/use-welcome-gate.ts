@@ -3,8 +3,9 @@
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { arriveAtTable, useHeadingTo, useTakingSeat } from "@/hooks/use-go-to-table";
-import { forgetGoneSeats, useIsSeatGone } from "@/hooks/use-left-tables";
+import { useIsSeatGone } from "@/hooks/use-is-seat-gone";
 import { useMyTableId } from "@/hooks/use-my-table-id";
+import { forgetGoneSeats } from "@/lib/left-tables";
 import { safeNextPath } from "@/lib/safe-redirect";
 import { tablePath } from "@/lib/table-links";
 import { closeSession } from "../lib/session-client";

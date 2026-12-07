@@ -6,8 +6,8 @@ import { type Query, useQueryClient } from "@tanstack/react-query";
 import { type Address, isAddressEqual } from "viem";
 import { useReadContract } from "wagmi";
 import { contracts } from "@/config/chain";
+import { markSeatGone } from "@/lib/left-tables";
 import { ACCOUNT_READ } from "@/lib/query-client";
-import { markSeatGone } from "./use-left-tables";
 import { useMyAddress } from "./use-my-address";
 
 const REFRESH_MS = 30_000;

@@ -1,6 +1,7 @@
 import { act, fireEvent, render, renderHook, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { hideTips, useTipsRequested } from "@/hooks/use-tips-request";
+import { useTipsRequested } from "@/hooks/use-tips-requested";
+import { hideTips } from "@/lib/tips-request";
 import { sharedCopy } from "./copy";
 import { TipsButton } from "./tips-button";
 
