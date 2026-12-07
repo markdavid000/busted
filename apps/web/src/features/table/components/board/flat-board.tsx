@@ -4,18 +4,18 @@ import { cn } from "cn";
 import type { ThrowState } from "../../hooks/use-dice-throw";
 import { cupMotion } from "../../lib/cup-motion";
 import type { RevealedSeat } from "../../lib/reveal";
-import type { SeatColor, SeatPlacement } from "../../lib/seat-layout";
+import { CORNERS, CORNER_COLORS, type Corner, type SeatPlacement } from "../../lib/seat-layout";
 import { ChipStack } from "./flat/chip-stack";
 import { Cup } from "./flat/cup";
 import { DiceRow } from "./flat/dice-row";
 import { SEAT_FILL } from "./flat/seat-fill";
 
-const CORNERS: { color: SeatColor; place: string }[] = [
-  { color: "red", place: "bottom-[6%] left-[6%]" },
-  { color: "green", place: "top-[6%] left-[6%]" },
-  { color: "yellow", place: "top-[6%] right-[6%]" },
-  { color: "blue", place: "right-[6%] bottom-[6%]" },
-];
+const CORNER_PLACES: Record<Corner, string> = {
+  "near-left": "bottom-[6%] left-[6%]",
+  "far-left": "top-[6%] left-[6%]",
+  "far-right": "top-[6%] right-[6%]",
+  "near-right": "right-[6%] bottom-[6%]",
+};
 
 const POT_SPOTS = [
   "left-[44%] top-[56%]",
@@ -57,11 +57,11 @@ export function FlatBoard({
       >
         {CORNERS.map((corner) => (
           <span
-            key={corner.color}
+            key={corner}
             className={cn(
               "absolute size-[13%] rounded-md border-2 opacity-90",
-              SEAT_FILL[corner.color],
-              corner.place
+              SEAT_FILL[CORNER_COLORS[corner]],
+              CORNER_PLACES[corner]
             )}
           />
         ))}

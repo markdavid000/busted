@@ -49,7 +49,7 @@ import { useWorkingNotice } from "./use-working-notice";
 
 const TICK_MS = 1_000;
 
-export type WaitingRoomView = NonNullable<ReturnType<typeof useWaitingRoom>["view"]>;
+export type WaitingRoomState = NonNullable<ReturnType<typeof useWaitingRoom>["view"]>;
 
 function roleOf(table: Table, me: string | undefined): Role {
   const seat = table.seats.find((entry) => sameAddress(entry.player, me));

@@ -2,15 +2,15 @@
 
 import { RoundedBox } from "@react-three/drei";
 import type { ThemeColors } from "@/hooks/use-theme-colors";
-import type { SeatColor } from "../../../lib/seat-layout";
+import { CORNERS, CORNER_COLORS, type Corner } from "../../../lib/seat-layout";
 import { SEAT_TOKEN } from "./seat-token";
 
-const CORNERS: { color: SeatColor; x: number; z: number }[] = [
-  { color: "red", x: -2.35, z: 2.35 },
-  { color: "green", x: -2.35, z: -2.35 },
-  { color: "yellow", x: 2.35, z: -2.35 },
-  { color: "blue", x: 2.35, z: 2.35 },
-];
+const CORNER_SPOTS: Record<Corner, { x: number; z: number }> = {
+  "near-left": { x: -2.35, z: 2.35 },
+  "far-left": { x: -2.35, z: -2.35 },
+  "far-right": { x: 2.35, z: -2.35 },
+  "near-right": { x: 2.35, z: 2.35 },
+};
 
 interface BoardProps {
   colors: ThemeColors;
@@ -41,10 +41,14 @@ export function Board({ colors }: BoardProps) {
           <meshStandardMaterial color={colors["--board-edge"]} roughness={0.5} />
         </RoundedBox>
       ))}
-      {CORNERS.map(({ color, x, z }) => (
-        <mesh key={color} rotation-x={-Math.PI / 2} position={[x, 0.004, z]}>
+      {CORNERS.map((corner) => (
+        <mesh
+          key={corner}
+          rotation-x={-Math.PI / 2}
+          position={[CORNER_SPOTS[corner].x, 0.004, CORNER_SPOTS[corner].z]}
+        >
           <planeGeometry args={[1.7, 1.7]} />
-          <meshStandardMaterial color={colors[SEAT_TOKEN[color]]} roughness={0.7} />
+          <meshStandardMaterial color={colors[SEAT_TOKEN[CORNER_COLORS[corner]]]} roughness={0.7} />
         </mesh>
       ))}
       <mesh rotation-x={-Math.PI / 2} position={[0, 0.005, 0]}>

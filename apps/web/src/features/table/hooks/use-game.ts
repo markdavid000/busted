@@ -49,7 +49,7 @@ const TURN_GRACE_MS = 15_000;
 const TIME_LOW_MS = 10_000;
 const TURN_SHOWN_MS = 60_000;
 
-export type GameView = NonNullable<ReturnType<typeof useGame>["view"]>;
+export type GameState = NonNullable<ReturnType<typeof useGame>["view"]>;
 
 export function useGame(id: bigint) {
   useFollowChain();
