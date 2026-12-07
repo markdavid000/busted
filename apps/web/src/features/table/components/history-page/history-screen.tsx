@@ -11,6 +11,7 @@ import { useGameHistoryList } from "../../hooks/use-game-history-list";
 import { BackToLobby } from "../back-to-lobby";
 import { PastGameCard } from "./past-game-card";
 import { PastGameDialog } from "./past-game-dialog";
+import { ErrorState } from "@/components/shared/error-state";
 
 const PLACEHOLDERS = 4;
 
@@ -40,12 +41,11 @@ export function HistoryScreen() {
                 ))}
               </div>
             ) : history.status === "failed" ? (
-              <p className="flex flex-wrap items-center justify-center gap-3 py-6 text-base">
-                {tableCopy.pastProblem}
-                <ActionButton tone="quiet" size="small" icon="target" onClick={history.retry}>
-                  {tableCopy.tryAgain}
-                </ActionButton>
-              </p>
+              <ErrorState
+                className="justify-center py-6"
+                message={tableCopy.pastProblem}
+                onRetry={history.retry}
+              />
             ) : history.games.length === 0 && !history.more ? (
               <div className="flex flex-col items-center gap-5 py-6 text-center">
                 <p className="font-game text-2xl">{tableCopy.pastNone}</p>

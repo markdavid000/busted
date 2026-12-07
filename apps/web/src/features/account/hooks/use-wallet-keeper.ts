@@ -2,7 +2,7 @@
 
 import { useCreateWallet, usePrivy } from "@privy-io/react-auth";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
-import { errorCopy } from "@/lib/copy";
+import { actionCopy } from "@/lib/copy";
 import { notify } from "@/lib/notify";
 import { accountCopy } from "../copy";
 import { makeWalletOnce } from "../lib/player-wallet";
@@ -22,7 +22,7 @@ export function useWalletKeeper() {
       setFailed(true);
       notify.error(accountCopy.walletProblem, {
         id: "wallet",
-        action: { label: errorCopy.tryAgain, onPress: makeWallet },
+        action: { label: actionCopy.tryAgain, onPress: makeWallet },
       });
     });
   }

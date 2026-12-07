@@ -2,6 +2,7 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { tableCopy } from "../copy";
 import { RoundHistory } from "./round-history";
+import { actionCopy } from "@/lib/copy";
 
 const ADA = "0x0000000000000000000000000000000000003c4d";
 const KOLA = "0x0000000000000000000000000000000000005e6f";
@@ -70,7 +71,7 @@ describe("RoundHistory", () => {
     const retry = vi.fn();
     render(<RoundHistory nameOf={nameOf} history={{ status: "failed", retry }} />);
     expect(screen.getByText(tableCopy.historyProblem)).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: tableCopy.tryAgain }));
+    fireEvent.click(screen.getByRole("button", { name: actionCopy.tryAgain }));
     expect(retry).toHaveBeenCalledOnce();
   });
 

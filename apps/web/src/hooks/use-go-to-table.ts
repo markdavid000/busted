@@ -2,6 +2,7 @@
 
 import { bluffAbi } from "@busted/contracts";
 import { useQueryClient } from "@tanstack/react-query";
+import { invalidateBalanceQueries } from "@zama-fhe/sdk/query";
 import { useRouter } from "next/navigation";
 import { useChainId, useConfig } from "wagmi";
 import { hashFn, readContractQueryOptions } from "wagmi/query";
@@ -65,5 +66,14 @@ export function useGoToTable() {
       queryKeyHashFn: hashFn,
     });
     router.push(tablePath(id));
+  };
+}
+
+export function useGoToNewSeat() {
+  const queryClient = useQueryClient();
+  const goToTable = useGoToTable();
+  return (id: bigint) => {
+    invalidateBalanceQueries(queryClient, contracts.chips);
+    void goToTable(id).then(() => queryClient.invalidateQueries({ queryKey: ["readContract"] }));
   };
 }

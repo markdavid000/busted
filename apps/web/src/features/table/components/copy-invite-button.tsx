@@ -3,6 +3,7 @@
 import { ActionButton } from "@/components/shared/action-button";
 import { tableCopy } from "../copy";
 import type { InviteCode } from "../hooks/use-invite-code";
+import { RetryButton } from "@/components/shared/retry-button";
 
 export function CopyInviteButton({
   invite,
@@ -27,11 +28,7 @@ export function CopyInviteButton({
     );
   }
   if (invite === "failed") {
-    return (
-      <ActionButton tone="quiet" icon="target" title={tableCopy.inviteProblem} onClick={onPress}>
-        {tableCopy.tryAgain}
-      </ActionButton>
-    );
+    return <RetryButton title={tableCopy.inviteProblem} onClick={onPress} />;
   }
   return (
     <ActionButton

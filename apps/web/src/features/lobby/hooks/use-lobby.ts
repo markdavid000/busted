@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useChipBalance } from "@/hooks/use-chip-balance";
 import { useMyTableId } from "@/hooks/use-my-table-id";
-import type { KnownBalance } from "@/lib/chips";
+import { toKnownBalance } from "@/lib/chips";
 import { lobbyCopy } from "../copy";
 import { BUY_INS, type SeatCount, affordProblem } from "../lib/tables";
 import { useGamesInPlay } from "./use-games-in-play";
@@ -20,10 +20,7 @@ export function useLobby() {
 
   const joinLink = useJoinLink();
   const balance = useChipBalance({ working: lobbyCopy.openingChips });
-  const known: KnownBalance =
-    balance.status === "ready"
-      ? { status: "ready", amount: balance.amount }
-      : { status: "unknown" };
+  const known = toKnownBalance(balance);
   const openTables = useOpenTables();
   const latestOpenTables = useLatestOpenTables();
   const myTableId = useMyTableId();

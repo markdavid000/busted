@@ -13,6 +13,8 @@ import { useId } from "react";
 import { GameIcon } from "@/components/shared/game-icon";
 import { FacePicker } from "./face-picker";
 import { NicknameInput } from "./nickname-input";
+import { RetryButton } from "@/components/shared/retry-button";
+import { workingLabel } from "@/hooks/use-action";
 
 export function PlayerBadge() {
   const { player, signOut, signingOut, open, setOpen, profile } = usePlayerBadge();
@@ -24,20 +26,15 @@ export function PlayerBadge() {
     : profile.savingName
       ? accountCopy.savingName
       : accountCopy.savingFace;
-  const label = (working: string) =>
-    profile.confirmInWallet ? accountCopy.confirmInWallet : working;
+  const label = (working: string) => workingLabel(profile.confirmInWallet, working);
 
   if (player.status === "failed") {
     return (
-      <ActionButton
-        tone="quiet"
+      <RetryButton
         size="small"
-        icon="target"
         title={accountCopy.profileProblem}
         onClick={() => void player.refresh()}
-      >
-        {accountCopy.tryAgain}
-      </ActionButton>
+      />
     );
   }
 

@@ -55,6 +55,6 @@ export function useClaimChips() {
     status: "ready" as const,
     claim: claim.start,
     working: claim.working,
-    confirmInWallet: claim.confirmInWallet,
+    label: claim.label,
   };
 }

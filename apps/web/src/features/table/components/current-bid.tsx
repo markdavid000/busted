@@ -7,13 +7,10 @@ import { Appear } from "@/components/shared/appear";
 import { DieFace } from "@/components/shared/die";
 import type { Bid } from "@busted/game";
 import { tableCopy } from "../copy";
+import { bidWords } from "../lib/face-words";
 
 const RAISED =
   "shadow-[inset_0_1px_0_rgb(255_255_255/0.4),0_4px_0_0_var(--color-seat-yellow-edge),0_8px_14px_-6px_rgb(0_0_0/0.4)]";
-
-function bidSentence(bid: Bid) {
-  return tableCopy.bid(bid.quantity, tableCopy.faceWords[bid.face - 1] ?? String(bid.face));
-}
 
 export function CurrentBid({ bid, bidderName }: { bid: Bid | null; bidderName: string | null }) {
   return (
@@ -24,7 +21,7 @@ export function CurrentBid({ bid, bidderName }: { bid: Bid | null; bidderName: s
         </Appear>
       </span>
       <span aria-live="polite" className="sr-only">
-        {bid ? bidSentence(bid) : ""}
+        {bid ? bidWords(bid) : ""}
       </span>
     </>
   );

@@ -5,6 +5,7 @@ import { sharedCopy } from "@/components/shared/copy";
 import { lobbyCopy } from "../copy";
 import type { LobbyTable } from "../lib/tables";
 import { Lobby } from "./lobby";
+import { actionCopy } from "@/lib/copy";
 
 vi.mock("@/hooks/use-sound", () => ({ useSound: () => ({ play: vi.fn(), stop: vi.fn() }) }));
 
@@ -125,7 +126,7 @@ describe("Lobby", () => {
     lobby = { ...base, myTableId: { status: "failed", retry } };
     show();
     expect(screen.queryByRole("button", { name: lobbyCopy.quickPlay })).not.toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: lobbyCopy.tryAgain }));
+    fireEvent.click(screen.getByRole("button", { name: actionCopy.tryAgain }));
     expect(retry).toHaveBeenCalledOnce();
   });
 

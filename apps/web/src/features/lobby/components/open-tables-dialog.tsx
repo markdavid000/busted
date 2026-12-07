@@ -9,6 +9,7 @@ import type { LobbyTable } from "../lib/tables";
 import { EmptyTablesArt } from "./empty-tables-art";
 import { OpenTableCard } from "./open-table-card";
 import { holdOpenWhile } from "@/lib/hold-open";
+import { ErrorState } from "@/components/shared/error-state";
 
 export function OpenTablesDialog({
   open,
@@ -78,12 +79,7 @@ export function OpenTablesDialog({
                 </ul>
               )
             ) : openTables.status === "failed" ? (
-              <p className="flex items-center gap-3 text-base">
-                {lobbyCopy.openTablesProblem}
-                <ActionButton tone="quiet" size="small" icon="target" onClick={openTables.retry}>
-                  {lobbyCopy.tryAgain}
-                </ActionButton>
-              </p>
+              <ErrorState message={lobbyCopy.openTablesProblem} onRetry={openTables.retry} />
             ) : (
               <p
                 role="status"

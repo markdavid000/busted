@@ -17,7 +17,7 @@ import { usePlayerProfiles } from "@/hooks/use-player-profiles";
 import { useProveInvite } from "@/hooks/use-prove-invite";
 import { useSendMove } from "@/hooks/use-send-move";
 import { useTakeSeat } from "@/hooks/use-take-seat";
-import { type KnownBalance, formatChips, whyUnaffordable } from "@/lib/chips";
+import { formatChips, toKnownBalance, whyUnaffordable } from "@/lib/chips";
 import { isComputerPlayer } from "@/lib/computer-players";
 import { markLeftTable } from "@/lib/left-tables";
 import { notify } from "@/lib/notify";
@@ -239,12 +239,7 @@ export function useWaitingRoom(id: bigint) {
   const computerSeat = seats.find((seat) => seat.isComputer);
   if (computerSeat && !hadComputer) setHadComputer(true);
   const stillWaiting = table.status === "waiting";
-  const known: KnownBalance =
-    balance.status === "ready"
-      ? { status: "ready", amount: balance.amount }
-      : balance.status === "loading"
-        ? { status: "loading" }
-        : { status: "unknown" };
+  const known = toKnownBalance(balance);
   const unaffordable = whyUnaffordable(table.buyIn, known);
   const mine = seats.find((seat) => seat.isMe);
   const timeLeft = Math.max(table.deadline - now, 0);

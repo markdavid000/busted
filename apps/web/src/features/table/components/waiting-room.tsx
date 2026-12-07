@@ -16,6 +16,7 @@ import { RemoveGuestButton } from "./remove-guest-button";
 import { CopyInviteButton } from "./copy-invite-button";
 import { InviteSeat } from "./invite-seat";
 import { SeatBadge } from "./seat-badge";
+import { workingLabel } from "@/hooks/use-action";
 
 type Room = NonNullable<ReturnType<typeof useWaitingRoom>["view"]>;
 
@@ -43,7 +44,7 @@ export function WaitingRoom({ room }: { room: Room }) {
   const layout = seatLayout(seatCount, mySeat);
   const taken = layout.slice(0, seats.length);
   const waiting = table.status === "waiting";
-  const label = (working: string) => (room.confirm ? tableCopy.confirmInWallet : working);
+  const label = (working: string) => workingLabel(room.confirm, working);
   const opponents = OPPONENT_ORDER.flatMap((side) => {
     const index = layout.findIndex((placement) => placement.side === side);
     return index >= 0 ? [index] : [];

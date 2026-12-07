@@ -58,6 +58,7 @@ export function joinable(table: LobbyTable, now: number): boolean {
 
 export function affordProblem(buyIn: bigint, balance: KnownBalance): string | null {
   const reason = whyUnaffordable(buyIn, balance);
+  if (reason === "checking") return lobbyCopy.openingChips;
   if (reason === "show-chips") return lobbyCopy.showChipsFirst;
   if (reason === "too-few") return lobbyCopy.notEnough(formatChips(buyIn));
   return null;

@@ -9,13 +9,14 @@ import { formatChips } from "@/lib/chips";
 import { tableCopy } from "../copy";
 import type { useWaitingRoom } from "../hooks/use-waiting-room";
 import { BackToLobby } from "./back-to-lobby";
+import { workingLabel } from "@/hooks/use-action";
 
 type Room = NonNullable<ReturnType<typeof useWaitingRoom>["view"]>;
 
 export function VisitorView({ room }: { room: Room }) {
   const { table, seats } = room;
   const paid = table.buyIn > 0n;
-  const label = (working: string) => (room.confirm ? tableCopy.confirmInWallet : working);
+  const label = (working: string) => workingLabel(room.confirm, working);
   return (
     <PatternFrame className="w-full max-w-xl">
       <div className="flex flex-col items-center gap-5 py-2 text-center">

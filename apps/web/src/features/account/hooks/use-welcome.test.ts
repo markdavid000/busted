@@ -4,6 +4,7 @@ import { onNotice } from "@/lib/notify";
 import { accountCopy } from "../copy";
 import { NICKNAME_CHECK_MS } from "./use-nickname-taken";
 import { useWelcome } from "./use-welcome";
+import { actionCopy } from "@/lib/copy";
 
 vi.mock("@/config/env", () => ({
   publicEnv: { privyAppId: "test-app", sepoliaRpcUrl: "http://127.0.0.1:8545" },
@@ -195,7 +196,7 @@ describe("useWelcome", () => {
     claimCheckFails = true;
     renderHook(() => useWelcome());
     expect(shown).toContain(accountCopy.claimCheckProblem);
-    const retry = actions.find((action) => action.label === accountCopy.tryAgain);
+    const retry = actions.find((action) => action.label === actionCopy.tryAgain);
     retry?.onPress();
     expect(refetchClaim).toHaveBeenCalledOnce();
   });

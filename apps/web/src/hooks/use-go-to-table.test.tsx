@@ -4,12 +4,14 @@ import type { ReactNode } from "react";
 import { describe, expect, it, vi } from "vitest";
 import type * as WagmiQuery from "wagmi/query";
 import { hashFn } from "wagmi/query";
+import { contracts } from "@/config/chain";
 import { createQueryClient } from "@/lib/query-client";
 import {
   arriveAtTable,
   headToTable,
   stopHeadingTo,
   takeSeatWhileHere,
+  useGoToNewSeat,
   useGoToTable,
   useHeadingTo,
   useTakingSeat,
@@ -17,6 +19,11 @@ import {
 
 vi.mock("@/config/env", () => ({
   publicEnv: { privyAppId: "test-app", sepoliaRpcUrl: "http://127.0.0.1:8545" },
+}));
+
+const invalidateBalanceQueries = vi.fn();
+vi.mock("@zama-fhe/sdk/query", () => ({
+  invalidateBalanceQueries: (...args: unknown[]) => invalidateBalanceQueries(...args),
 }));
 
 const steps: string[] = [];
@@ -126,5 +133,21 @@ describe("useGoToTable", () => {
     expect(heading.result.current).toBe(31n);
     act(() => arriveAtTable());
     expect(heading.result.current).toBeNull();
+  });
+});
+
+describe("useGoToNewSeat", () => {
+  it("refreshes the chips paid for the seat, opens its table, then refreshes the chain reads", async () => {
+    const queryClient = createQueryClient();
+    const refreshed = vi.spyOn(queryClient, "invalidateQueries");
+    const wrapper = ({ children }: { children: ReactNode }) => (
+      <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
+    );
+    const goToNewSeat = renderHook(() => useGoToNewSeat(), { wrapper }).result.current;
+    act(() => goToNewSeat(32n));
+    expect(invalidateBalanceQueries).toHaveBeenCalledWith(queryClient, contracts.chips);
+    await vi.waitFor(() => expect(push).toHaveBeenCalledWith("/table/32"));
+    await vi.waitFor(() => expect(refreshed).toHaveBeenCalledWith({ queryKey: ["readContract"] }));
+    act(() => arriveAtTable());
   });
 });

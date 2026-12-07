@@ -27,6 +27,7 @@ import { RoundHistory, RoundHistoryList } from "./round-history";
 import { TurnBanner } from "./turn-banner";
 import { RevealCard } from "./reveal-card";
 import { sameAddress } from "@/lib/address";
+import { workingLabel } from "@/hooks/use-action";
 
 type Game = NonNullable<ReturnType<typeof useGame>["view"]>;
 
@@ -156,7 +157,7 @@ export function GameView({ game }: { game: Game }) {
             <LeaveGameButton
               paid={table.buyIn > 0n}
               leaving={game.leaving}
-              leavingLabel={game.confirm ? tableCopy.confirmInWallet : tableCopy.leaving}
+              leavingLabel={workingLabel(game.confirm, tableCopy.leaving)}
               disabled={game.busy && !game.leaving}
               onLeave={game.leave}
             />

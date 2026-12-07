@@ -3,13 +3,14 @@
 import { cn } from "cn";
 import { motion } from "motion/react";
 import { useCalmMotion } from "@/hooks/use-calm-motion";
-import { ActionButton } from "@/components/shared/action-button";
 import { DieFace } from "@/components/shared/die";
 import { PatternBand } from "@/components/shared/pattern-band";
 import { isValidFace } from "@busted/game";
 import { tableCopy } from "../copy";
 import type { RoundHistoryState } from "../hooks/use-round-history";
 import type { HistoryBid, RoundEnd } from "../lib/round-history";
+import { RetryButton } from "@/components/shared/retry-button";
+import { bidWords } from "../lib/face-words";
 
 type NameOf = (player: string) => string;
 
@@ -37,9 +38,7 @@ function BidLine({ bid, nameOf, latest }: { bid: HistoryBid; nameOf: NameOf; lat
       )}
     >
       <span className="min-w-0 truncate">{tableCopy.historyBidder(nameOf(bid.player))}</span>
-      <span className="sr-only">
-        {tableCopy.bid(bid.quantity, tableCopy.faceWords[bid.face - 1] ?? String(bid.face))}
-      </span>
+      <span className="sr-only">{bidWords(bid)}</span>
       <span aria-hidden className="ml-auto flex shrink-0 items-center gap-1.5 font-game">
         {tableCopy.timesMark(bid.quantity)}
         {isValidFace(bid.face) ? <DieFace face={bid.face} className="size-6" /> : null}
@@ -69,9 +68,7 @@ export function RoundHistoryList({
     return (
       <div className="flex flex-col items-start gap-2">
         <p className="text-cowrie/80">{tableCopy.historyProblem}</p>
-        <ActionButton tone="quiet" size="small" icon="target" onClick={history.retry}>
-          {tableCopy.tryAgain}
-        </ActionButton>
+        <RetryButton size="small" onClick={history.retry} />
       </div>
     );
   }

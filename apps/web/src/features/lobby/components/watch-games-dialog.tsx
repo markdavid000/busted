@@ -7,6 +7,7 @@ import { lobbyCopy } from "../copy";
 import type { GamesInPlay } from "../hooks/use-games-in-play";
 import { EmptyTablesArt } from "./empty-tables-art";
 import { LiveGameCard } from "./live-game-card";
+import { ErrorState } from "@/components/shared/error-state";
 
 export function WatchGamesDialog({
   open,
@@ -44,12 +45,7 @@ export function WatchGamesDialog({
                 </ul>
               )
             ) : games.status === "failed" ? (
-              <p className="flex items-center gap-3 text-base">
-                {lobbyCopy.gamesInPlayProblem}
-                <ActionButton tone="quiet" size="small" icon="target" onClick={games.retry}>
-                  {lobbyCopy.tryAgain}
-                </ActionButton>
-              </p>
+              <ErrorState message={lobbyCopy.gamesInPlayProblem} onRetry={games.retry} />
             ) : (
               <p
                 role="status"

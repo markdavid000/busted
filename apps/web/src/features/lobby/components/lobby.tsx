@@ -14,24 +14,24 @@ import { OpenTablesButton } from "./open-tables-button";
 import { OpenTablesDialog } from "./open-tables-dialog";
 import { WatchGamesButton } from "./watch-games-button";
 import { WatchGamesDialog } from "./watch-games-dialog";
+import { ErrorState } from "@/components/shared/error-state";
+import { workingLabel } from "@/hooks/use-action";
 
 export function Lobby({ greeting }: { greeting: ReactNode }) {
   const lobby = useLobby();
   const { sitDown } = lobby;
-  const label = (working: string) =>
-    sitDown.confirmInWallet ? lobbyCopy.confirmInWallet : working;
+  const label = (working: string) => workingLabel(sitDown.confirmInWallet, working);
   const busy = sitDown.working;
 
   return (
     <div className="mb-24 flex max-h-full min-h-0 w-full max-w-4xl flex-col">
       <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-1 pb-2">
         {lobby.myTableId.status === "failed" ? (
-          <p className="flex flex-wrap items-center justify-center gap-3 text-base">
-            {lobbyCopy.yourTableProblem}
-            <ActionButton tone="quiet" size="small" icon="target" onClick={lobby.myTableId.retry}>
-              {lobbyCopy.tryAgain}
-            </ActionButton>
-          </p>
+          <ErrorState
+            className="justify-center"
+            message={lobbyCopy.yourTableProblem}
+            onRetry={lobby.myTableId.retry}
+          />
         ) : lobby.myTableId.status === "loading" ? (
           <p
             role="status"

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ONE_CHIP, formatChips, parseChips, whyUnaffordable } from "./chips";
+import { ONE_CHIP, formatChips, parseChips, toKnownBalance, whyUnaffordable } from "./chips";
 
 describe("formatChips", () => {
   it.each([
@@ -55,5 +55,23 @@ describe("whyUnaffordable", () => {
 
   it("allows a player with exactly enough", () => {
     expect(whyUnaffordable(25n * ONE_CHIP, { status: "ready", amount: 25n * ONE_CHIP })).toBeNull();
+  });
+});
+
+describe("toKnownBalance", () => {
+  it("keeps a balance that has been read", () => {
+    expect(toKnownBalance({ status: "ready", amount: 25n * ONE_CHIP })).toEqual({
+      status: "ready",
+      amount: 25n * ONE_CHIP,
+    });
+  });
+
+  it("is still loading while the balance is read", () => {
+    expect(toKnownBalance({ status: "loading" })).toEqual({ status: "loading" });
+  });
+
+  it("is unknown while the chips are hidden or could not be read", () => {
+    expect(toKnownBalance({ status: "hidden" })).toEqual({ status: "unknown" });
+    expect(toKnownBalance({ status: "failed" })).toEqual({ status: "unknown" });
   });
 });

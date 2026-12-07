@@ -8,6 +8,7 @@ import { PatternFrame } from "@/components/shared/pattern-band";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import type { Face } from "@busted/game";
 import { tableCopy } from "../copy";
+import { faceWord } from "../lib/face-words";
 
 interface RevealRow {
   seat: number;
@@ -38,7 +39,6 @@ export function RevealCard({
   onContinue: () => void;
   onGone?: (event: Event) => void;
 }) {
-  const faceWord = (face: number) => tableCopy.faceWords[face - 1] ?? String(face);
   const [last, setLast] = useState(reveal);
   if (reveal !== null && reveal !== last) setLast(reveal);
   const shown = reveal ?? last;
@@ -92,7 +92,7 @@ export function RevealCard({
                           <span
                             key={index}
                             role="img"
-                            aria-label={tableCopy.faceWords[face - 1]}
+                            aria-label={faceWord(face)}
                             className={cn(
                               "rounded-[24%]",
                               row.counting[index] ? "ring-3 ring-seat-green" : "opacity-55"

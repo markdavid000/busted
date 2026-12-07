@@ -415,11 +415,7 @@ export function useGame(id: bigint) {
       watching: mySeat < 0,
       stillIn,
       myTurn,
-      line: pendingShown
-        ? placeBid.confirmInWallet
-          ? tableCopy.confirmInWallet
-          : tableCopy.placingBid
-        : gameLine(table, mySeat, stillIn, nameOfSeat),
+      line: pendingShown ? placeBid.label : gameLine(table, mySeat, stillIn, nameOfSeat),
       bid,
       bidderName: pendingShown
         ? nameOfSeat(mySeat)

@@ -14,6 +14,7 @@ import { ACCOUNT_READ } from "@/lib/query-client";
 import { accountCopy } from "../copy";
 import { useNicknameTaken } from "./use-nickname-taken";
 import { usePlayer } from "./use-player";
+import { actionCopy } from "@/lib/copy";
 
 const SUGGEST_MS = 350;
 const CLAIM_CHECK_MS = 5_000;
@@ -56,7 +57,7 @@ export function useWelcome() {
   const sayClaimProblem = useEffectEvent(() =>
     notify.error(accountCopy.claimCheckProblem, {
       id: "claim-check",
-      action: { label: accountCopy.tryAgain, onPress: () => void nextClaim.refetch() },
+      action: { label: actionCopy.tryAgain, onPress: () => void nextClaim.refetch() },
     })
   );
   useEffect(() => {
