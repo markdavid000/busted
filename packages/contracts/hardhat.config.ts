@@ -9,6 +9,7 @@ import type { HardhatUserConfig } from "hardhat/config";
 import { vars } from "hardhat/config";
 import "solidity-coverage";
 
+import OPTIMIZER_RUNS from "./config/optimizer-runs.json";
 import "./tasks/accounts";
 import "./tasks/deploy";
 import "./tasks/upgrade";
@@ -16,8 +17,6 @@ import "./tasks/validate-layout";
 
 const MNEMONIC = vars.has("MNEMONIC") ? vars.get("MNEMONIC") : undefined;
 const SEPOLIA_RPC_URL = vars.get("SEPOLIA_RPC_URL", "https://ethereum-sepolia-rpc.publicnode.com");
-
-const BLUFF_OPTIMIZER_RUNS = 50;
 
 function compilerSettings(runs: number) {
   return {
@@ -53,17 +52,13 @@ const config: HardhatUserConfig = {
     tests: "./test",
   },
   solidity: {
-    compilers: [{ version: "0.8.27", settings: compilerSettings(800) }],
-    overrides: {
-      "contracts/Bluff.sol": {
-        version: "0.8.27",
-        settings: compilerSettings(BLUFF_OPTIMIZER_RUNS),
-      },
-      "contracts/mocks/BluffV2Mock.sol": {
-        version: "0.8.27",
-        settings: compilerSettings(BLUFF_OPTIMIZER_RUNS),
-      },
-    },
+    compilers: [{ version: "0.8.27", settings: compilerSettings(OPTIMIZER_RUNS.default) }],
+    overrides: Object.fromEntries(
+      Object.entries(OPTIMIZER_RUNS.overrides).map(([file, runs]) => [
+        file,
+        { version: "0.8.27", settings: compilerSettings(runs) },
+      ])
+    ),
   },
   typechain: {
     outDir: "types",
