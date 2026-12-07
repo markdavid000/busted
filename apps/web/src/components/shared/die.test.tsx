@@ -26,4 +26,15 @@ describe("DieFace", () => {
       unmount();
     }
   });
+
+  it("keeps the plain cowrie look unless asked for the red brand die", () => {
+    const { container, rerender } = render(<DieFace face={5} className="size-10" />);
+    expect(container.firstElementChild).toHaveClass("bg-cowrie");
+    expect(container.querySelectorAll(".bg-brand-pip")).toHaveLength(0);
+    rerender(<DieFace face={5} tone="brand" className="size-10" />);
+    expect(container.firstElementChild).toHaveClass("bg-brand-die");
+    expect(container.firstElementChild).not.toHaveClass("bg-cowrie");
+    expect(container.querySelectorAll(".bg-brand-pip")).toHaveLength(5);
+    expect(container.querySelectorAll(".bg-board")).toHaveLength(0);
+  });
 });
