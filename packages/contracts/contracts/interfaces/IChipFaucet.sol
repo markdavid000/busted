@@ -9,14 +9,12 @@ interface IChipFaucet {
     event ChipsClaimed(address indexed player, euint64 amount, uint64 nextClaimAt);
     event NicknameSet(address indexed player, string nickname);
     event AvatarSet(address indexed player, uint8 preset, string image);
-    event NicknameReserved(address indexed player, string nickname);
 
     error ZeroAddress();
     error ClaimTooSoon(uint64 nextClaimAt);
     error InvalidNickname();
     error NicknameTaken();
     error InvalidAvatar(uint8 avatar);
-    error InvalidAvatarImage();
 
     function claim(string calldata nickname) external;
 
@@ -25,10 +23,6 @@ interface IChipFaucet {
     function setNickname(string calldata nickname) external;
 
     function setAvatar(uint8 avatar) external;
-
-    function setAvatarImage(string calldata image) external;
-
-    function reserveExistingNicknames(address[] calldata players) external;
 
     function pause() external;
 
