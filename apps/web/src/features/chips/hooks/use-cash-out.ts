@@ -7,7 +7,7 @@ import { invalidateBalanceQueries } from "@zama-fhe/sdk/query";
 import { type Address, type Hex, parseEventLogs } from "viem";
 import { usePublicClient, useReadContract } from "wagmi";
 import { contracts, gameChain, publicRecordOfDollars } from "@/config/chain";
-import { useAction } from "@/hooks/use-action";
+import { anyConfirming, anyWorking, useAction } from "@/hooks/use-action";
 import { usePublicReveal } from "@/hooks/use-public-reveal";
 import { type MoveStep, useSendMove } from "@/hooks/use-send-move";
 import { CashOutWaitingError, MoveNotReadyError } from "@/lib/errors";
@@ -150,7 +150,7 @@ export function useCashOut({ onFinished }: { onFinished?: () => void } = {}) {
     publicRecord: account ? publicRecordOfDollars(account) : null,
     cashOut: cashOut.start,
     resume: resume.start,
-    working: cashOut.working || resume.working,
-    confirmInWallet: cashOut.confirmInWallet || resume.confirmInWallet,
+    working: anyWorking(cashOut, resume),
+    confirmInWallet: anyConfirming(cashOut, resume),
   };
 }

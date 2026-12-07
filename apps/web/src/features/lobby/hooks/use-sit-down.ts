@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { useAction } from "@/hooks/use-action";
+import { anyConfirming, anyWorking, useAction } from "@/hooks/use-action";
 import { callComputer } from "@/hooks/use-computer-call";
 import { useGoToNewSeat } from "@/hooks/use-go-to-table";
 import { type SeatRequest, useTakeSeat } from "@/hooks/use-take-seat";
@@ -92,18 +92,7 @@ export function useSitDown() {
     creating: create.working || createPaid.working || heading?.from === "create",
     findingSeat: quickPlay.working || heading?.from === "quick-play",
     callingComputer: playComputer.working || heading?.from === "computer",
-    working:
-      heading !== null ||
-      create.working ||
-      createPaid.working ||
-      join.working ||
-      quickPlay.working ||
-      playComputer.working,
-    confirmInWallet:
-      create.confirmInWallet ||
-      createPaid.confirmInWallet ||
-      join.confirmInWallet ||
-      quickPlay.confirmInWallet ||
-      playComputer.confirmInWallet,
+    working: heading !== null || anyWorking(create, createPaid, join, quickPlay, playComputer),
+    confirmInWallet: anyConfirming(create, createPaid, join, quickPlay, playComputer),
   };
 }

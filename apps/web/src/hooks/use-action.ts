@@ -17,6 +17,19 @@ export function workingLabel(confirmInWallet: boolean, working: string): string 
   return confirmInWallet ? actionCopy.confirmInWallet : working;
 }
 
+interface ActionProgress {
+  working: boolean;
+  confirmInWallet: boolean;
+}
+
+export function anyWorking(...actions: ActionProgress[]): boolean {
+  return actions.some((action) => action.working);
+}
+
+export function anyConfirming(...actions: ActionProgress[]): boolean {
+  return actions.some((action) => action.confirmInWallet);
+}
+
 interface ActionOptions<Args extends unknown[], Result> {
   id: string;
   working: string;
