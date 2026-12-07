@@ -1,3 +1,4 @@
+import { setTimeout as sleep } from "node:timers/promises";
 import { createChain } from "./chain";
 import { createChainWatch } from "./chain-watch";
 import { readConfig } from "./config";
@@ -10,10 +11,6 @@ import { startServer } from "./server";
 import { untilStarted } from "./startup";
 
 const log = createLog();
-
-function sleep(ms: number): Promise<void> {
-  return new Promise((resolve) => setTimeout(resolve, ms));
-}
 
 async function main() {
   const config = readConfig(process.env);

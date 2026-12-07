@@ -1,7 +1,7 @@
-import { type KeeperAction, type Table, keeperDuty } from "@busted/game";
+import { type KeeperAction, type Table, facesFrom, keeperDuty, sameAddress } from "@busted/game";
 import type { Address, Hex } from "viem";
 import type { Log } from "./log";
-import { facesFrom } from "./own-dice";
+import { type Sleep, retry } from "./retry";
 import { seatIntent } from "./seat-intent";
 import { chooseMove } from "./strategy";
 
@@ -69,7 +69,7 @@ export function createSeatRunner({
   log: Log;
   random: () => number;
   now: () => number;
-  sleep: (ms: number) => Promise<void>;
+  sleep: Sleep;
   onDone: () => void;
 }) {
   const table = tableId.toString();
@@ -85,25 +85,25 @@ export function createSeatRunner({
     if (block !== undefined && block > newestBlock) newestBlock = block;
   }
 
+  function atNewest(): bigint | undefined {
+    return newestBlock > 0n ? newestBlock : undefined;
+  }
+
   function read() {
-    return chain.readTable(tableId, newestBlock > 0n ? newestBlock : undefined);
+    return chain.readTable(tableId, atNewest());
   }
 
   async function send(call: BluffCall) {
     attempting = call.functionName;
-    const receipt = await chain.send(index, call, newestBlock > 0n ? newestBlock : undefined);
+    const receipt = await chain.send(index, call, atNewest());
     attempting = "";
-    if (receipt.blockNumber > newestBlock) newestBlock = receipt.blockNumber;
+    notice(receipt.blockNumber);
     log.info("moved", {
       table,
       player: address,
       action: call.functionName,
       block: receipt.blockNumber.toString(),
     });
-  }
-
-  function atNewest(): bigint | undefined {
-    return newestBlock > 0n ? newestBlock : undefined;
   }
 
   async function readOwnDice(timeoutMs: number, expected: number) {
@@ -115,23 +115,25 @@ export function createSeatRunner({
   }
 
   async function ownFaces(deadline: number, expected: number) {
-    for (;;) {
-      const timeLeft = deadline - TURN_MARGIN_MS - now();
-      try {
-        return await readOwnDice(Math.max(timeLeft, RETRY_MS), expected);
-      } catch (error) {
-        log.warn("dice not ready", { table, player: address, ms: timeLeft, error });
-        if (now() + RETRY_MS > deadline - TURN_MARGIN_MS) {
-          log.warn("turn lapsed", {
-            table,
-            player: address,
-            reason: "dice could not be read",
-            error,
-          });
-          return null;
+    const lastChance = deadline - TURN_MARGIN_MS;
+    let timeLeft = lastChance - now();
+    try {
+      return await retry(
+        () => {
+          timeLeft = lastChance - now();
+          return readOwnDice(Math.max(timeLeft, RETRY_MS), expected);
+        },
+        {
+          sleep,
+          waitAfter: (error) => {
+            log.warn("dice not ready", { table, player: address, ms: timeLeft, error });
+            return now() + RETRY_MS > lastChance ? null : RETRY_MS;
+          },
         }
-        await sleep(RETRY_MS);
-      }
+      );
+    } catch (error) {
+      log.warn("turn lapsed", { table, player: address, reason: "dice could not be read", error });
+      return null;
     }
   }
 
@@ -141,7 +143,7 @@ export function createSeatRunner({
     const thinking = THINKING_MS.least + random() * (THINKING_MS.most - THINKING_MS.least);
     log.info("thinking", { table, player: address, ms: deadline - now() });
     await sleep(Math.max(0, Math.min(thinking, deadline - now() - TURN_MARGIN_MS)));
-    const mine = current.seats.find((seat) => seat.player.toLowerCase() === address.toLowerCase());
+    const mine = current.seats.find((seat) => sameAddress(seat.player, address));
     const faces = await ownFaces(deadline, mine?.dice ?? 0);
     if (faces === null) {
       actedOn = key;
@@ -172,20 +174,24 @@ export function createSeatRunner({
 
   async function revealProof(action: KeeperAction) {
     const until = now() + REVEAL_PATIENCE_MS;
-    for (;;) {
-      const timeLeft = until - now();
-      try {
-        return await chain.revealProof(tableId, Math.max(timeLeft, RETRY_MS), atNewest());
-      } catch (error) {
-        if (revealNotedAt === null || now() - revealNotedAt >= REPEAT_NOTE_MS) {
-          revealNotedAt = now();
-          log.warn("reveal not ready", { table, player: address, ms: timeLeft, error });
-        }
-        if (!(await stillDue(action))) return null;
-        if (now() + RETRY_MS > until) throw error;
-        await sleep(RETRY_MS);
+    let timeLeft = until - now();
+    return retry(
+      async (attempt) => {
+        if (attempt > 1 && !(await stillDue(action))) return null;
+        timeLeft = until - now();
+        return chain.revealProof(tableId, Math.max(timeLeft, RETRY_MS), atNewest());
+      },
+      {
+        sleep,
+        waitAfter: (error) => {
+          if (revealNotedAt === null || now() - revealNotedAt >= REPEAT_NOTE_MS) {
+            revealNotedAt = now();
+            log.warn("reveal not ready", { table, player: address, ms: timeLeft, error });
+          }
+          return now() + RETRY_MS > until ? null : RETRY_MS;
+        },
       }
-    }
+    );
   }
 
   async function keep(current: Table) {

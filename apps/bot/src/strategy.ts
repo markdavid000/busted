@@ -1,4 +1,4 @@
-import { type Bid, type Face, bidChance, countMatching, legalBids } from "@busted/game";
+import { type Bid, type Face, bidChance, countMatching, isHigher, legalBids } from "@busted/game";
 
 export const STRATEGY = { callBelow: 0.35, openFrom: 0.5, bluffShare: 0.15 } as const;
 
@@ -20,21 +20,12 @@ function scored(bids: readonly Bid[], view: TurnView): Scored[] {
   return bids.map((bid) => ({ bid, chance: bidChance(bid, view.ownFaces, hidden) }));
 }
 
-function isLower(a: Bid, b: Bid): boolean {
-  return a.quantity < b.quantity || (a.quantity === b.quantity && a.face < b.face);
-}
-
 function opening(view: TurnView): Bid {
   const likely = scored(legalBids(null, view.diceInPlay), view).filter(
     ({ chance }) => chance >= STRATEGY.openFrom
   );
   const best = likely.reduce<Scored | null>(
-    (top, next) =>
-      top === null ||
-      next.bid.quantity > top.bid.quantity ||
-      (next.bid.quantity === top.bid.quantity && next.bid.face > top.bid.face)
-        ? next
-        : top,
+    (top, next) => (top === null || isHigher(next.bid, top.bid) ? next : top),
     null
   );
   if (best === null)
@@ -45,7 +36,7 @@ function opening(view: TurnView): Bid {
 function bluff(raises: readonly Bid[], view: TurnView): Bid | null {
   const unheld = raises.filter((raise) => countMatching(view.ownFaces, raise.face) === 0);
   return unheld.reduce<Bid | null>(
-    (low, next) => (low === null || isLower(next, low) ? next : low),
+    (low, next) => (low === null || isHigher(low, next) ? next : low),
     null
   );
 }
@@ -55,7 +46,7 @@ function safest(raises: readonly Bid[], view: TurnView): Bid {
   if (first === undefined) throw new Error("A raise was asked for when none is legal");
   return rest.reduce(
     (top, next) =>
-      next.chance > top.chance || (next.chance === top.chance && isLower(next.bid, top.bid))
+      next.chance > top.chance || (next.chance === top.chance && isHigher(top.bid, next.bid))
         ? next
         : top,
     first

@@ -1,3 +1,4 @@
+import { setTimeout as sleep } from "node:timers/promises";
 import { BaseError, InvalidParamsRpcError } from "viem";
 import type { Log } from "./log";
 
@@ -82,7 +83,7 @@ export function createChainWatch({
           } catch (error) {
             log.warn("watch failed", { error });
           }
-          await new Promise((resolve) => setTimeout(resolve, POLL_MS));
+          await sleep(POLL_MS);
         }
       };
       void loop();
