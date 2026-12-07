@@ -9,7 +9,7 @@ describe("admin", function () {
       expect(await bluff.owner()).to.equal(owner.address);
       expect(await bluff.cashier()).to.equal(await cashier.getAddress());
       expect(await bluff.invites()).to.equal(await invites.getAddress());
-      expect(await bluff.version()).to.equal("1.5.0");
+      expect(await bluff.version()).to.equal("1.6.0");
       expect(await invites.owner()).to.equal(owner.address);
       expect(await invites.bluff()).to.equal(await bluff.getAddress());
       expect(await invites.version()).to.equal("1.0.0");
@@ -21,7 +21,7 @@ describe("admin", function () {
       expect(await faucet.owner()).to.equal(owner.address);
       expect(await faucet.chips()).to.equal(await chips.getAddress());
       expect(await faucet.dollars()).to.equal(await dollars.getAddress());
-      expect(await faucet.version()).to.equal("1.2.0");
+      expect(await faucet.version()).to.equal("1.3.0");
     });
 
     it("refuses missing addresses", async function () {

@@ -117,7 +117,7 @@ contract Bluff is
     function startTable(uint256 id) external {
         BluffStorage storage $ = _getBluffStorage();
         Table storage table = _requireStatus($, id, TableStatus.Waiting);
-        if (table.host != msg.sender) revert NotHost(id);
+        _requireHost(table, id);
         if (table.playerCount < TableRules.MIN_SEATS) revert NotEnoughPlayers(id);
         Seat[] storage seats = $.seats[id];
         for (uint256 i = 0; i < seats.length; ++i) {
@@ -130,7 +130,7 @@ contract Bluff is
     function removeUnready(uint256 id, address player) external nonReentrant {
         BluffStorage storage $ = _getBluffStorage();
         Table storage table = _requireStatus($, id, TableStatus.Waiting);
-        if (table.host != msg.sender) revert NotHost(id);
+        _requireHost(table, id);
         if ($.tableOf[player] != id) revert NotAtTable(id);
         if (player == table.host) revert CannotRemoveHost(id);
         if ($.ready[id][player]) revert PlayerIsReady(id, player);
@@ -150,11 +150,7 @@ contract Bluff is
     }
 
     function cancelTable(uint256 id) external nonReentrant {
-        BluffStorage storage $ = _getBluffStorage();
-        Table storage table = _requireStatus($, id, TableStatus.Waiting);
-        if (block.timestamp <= table.deadline) revert DeadlineNotPassed(table.deadline);
-        _cancel($, id);
-        _refundAll($, id);
+        _cancelExpired(_getBluffStorage(), id, TableStatus.Waiting);
     }
 
     function confirmSeats(uint256 id, bytes calldata clearValues, bytes calldata proof) external {
@@ -165,7 +161,7 @@ contract Bluff is
         FHE.checkSignatures(handles, clearValues, proof);
         bool removed = false;
         for (uint256 i = handles.length; i > 0; --i) {
-            if (uint256(bytes32(clearValues[(i - 1) * 32:i * 32])) == 0) {
+            if (_word(clearValues, i - 1) == 0) {
                 address player = seats[i - 1].player;
                 _removeSeat($, id, player);
                 emit SeatRemoved(id, player);
@@ -180,17 +176,13 @@ contract Bluff is
     }
 
     function cancelVerification(uint256 id) external nonReentrant {
-        BluffStorage storage $ = _getBluffStorage();
-        Table storage table = _requireStatus($, id, TableStatus.Verifying);
-        if (block.timestamp <= table.deadline) revert DeadlineNotPassed(table.deadline);
-        _cancel($, id);
-        _refundAll($, id);
+        _cancelExpired(_getBluffStorage(), id, TableStatus.Verifying);
     }
 
     function placeBid(uint256 id, uint8 quantity, uint8 face) external {
         BluffStorage storage $ = _getBluffStorage();
         Table storage table = _requireStatus($, id, TableStatus.Playing);
-        if ($.seats[id][table.turn].player != msg.sender) revert NotYourTurn(id, table.turn);
+        _requireTurn($, id, table);
         if (!BidRules.isValidFace(face)) revert InvalidFace(face);
         if (!BidRules.isValidQuantity(quantity, table.diceInPlay)) revert InvalidQuantity(quantity, table.diceInPlay);
         if (!BidRules.isHigher(quantity, face, table.bidQuantity, table.bidFace)) {
@@ -200,18 +192,18 @@ contract Bluff is
         table.bidFace = face;
         table.bidder = table.turn;
         table.turn = _nextActiveSeat($, id, table.turn);
-        table.deadline = uint64(block.timestamp) + TableRules.TURN_LIMIT;
+        table.deadline = _deadlineAfter(TableRules.TURN_LIMIT);
         emit BidPlaced(id, table.round, msg.sender, quantity, face, table.turn, table.deadline);
     }
 
     function callBluff(uint256 id) external {
         BluffStorage storage $ = _getBluffStorage();
         Table storage table = _requireStatus($, id, TableStatus.Playing);
-        if ($.seats[id][table.turn].player != msg.sender) revert NotYourTurn(id, table.turn);
+        _requireTurn($, id, table);
         if (table.bidQuantity == 0) revert NoBidToCall(id);
         table.caller = table.turn;
         table.status = TableStatus.Revealing;
-        table.deadline = uint64(block.timestamp) + TableRules.STUCK_REVEAL_LIMIT;
+        table.deadline = _deadlineAfter(TableRules.STUCK_REVEAL_LIMIT);
         emit BluffCalled(id, table.round, msg.sender, table.deadline);
         Seat[] storage seats = $.seats[id];
         for (uint256 i = 0; i < seats.length; ++i) {
@@ -247,7 +239,7 @@ contract Bluff is
     function claimTimeout(uint256 id) external nonReentrant {
         BluffStorage storage $ = _getBluffStorage();
         Table storage table = _requireStatus($, id, TableStatus.Playing);
-        if (block.timestamp <= table.deadline) revert DeadlineNotPassed(table.deadline);
+        _requireDeadlinePassed(table);
         uint8 idle = table.turn;
         Seat storage seat = $.seats[id][idle];
         ++seat.missedTurns;
@@ -262,8 +254,7 @@ contract Bluff is
 
     function cancelStuckReveal(uint256 id) external nonReentrant {
         BluffStorage storage $ = _getBluffStorage();
-        Table storage table = _requireStatus($, id, TableStatus.Revealing);
-        if (block.timestamp <= table.deadline) revert DeadlineNotPassed(table.deadline);
+        _requireDeadlinePassed(_requireStatus($, id, TableStatus.Revealing));
         _endGame($, id, EndReason.StuckReveal);
     }
 
@@ -311,11 +302,11 @@ contract Bluff is
     function openTables(uint256 offset, uint256 limit) external view returns (TableView[] memory tables) {
         BluffStorage storage $ = _getBluffStorage();
         uint256 total = $.openTables.length();
-        uint256 end = offset + limit > total ? total : offset + limit;
-        uint256 count = offset < end ? end - offset : 0;
+        uint256 start = offset < total ? offset : total;
+        uint256 count = total - start < limit ? total - start : limit;
         tables = new TableView[](count);
         for (uint256 i = 0; i < count; ++i) {
-            tables[i] = _tableView($, $.openTables.at(offset + i));
+            tables[i] = _tableView($, $.openTables.at(start + i));
         }
     }
 
@@ -350,7 +341,7 @@ contract Bluff is
     }
 
     function version() external pure virtual returns (string memory) {
-        return "1.5.0";
+        return "1.6.0";
     }
 
     function _authorizeUpgrade(address newImplementation) internal view override onlyOwner {
@@ -377,7 +368,7 @@ contract Bluff is
         table.dicePerPlayer = TableRules.dicePerPlayer(seatCount);
         table.buyIn = buyIn;
         table.createdAt = uint64(block.timestamp);
-        table.deadline = uint64(block.timestamp) + TableRules.LOBBY_LIMIT;
+        table.deadline = _deadlineAfter(TableRules.LOBBY_LIMIT);
         if (!isPrivate) _list($, id);
         emit TableCreated(id, host, seatCount, table.dicePerPlayer, buyIn, isPrivate);
         if (isPrivate) $.invites.newCode(id, host);
@@ -416,8 +407,7 @@ contract Bluff is
     function _removeSeat(BluffStorage storage $, uint256 id, address player) private {
         Seat[] storage seats = $.seats[id];
         uint256 last = seats.length - 1;
-        uint256 index = 0;
-        while (seats[index].player != player) ++index;
+        uint256 index = _seatIndex($, id, player);
         for (uint256 i = index; i < last; ++i) {
             seats[i] = seats[i + 1];
         }
@@ -439,7 +429,7 @@ contract Bluff is
     function _startVerification(BluffStorage storage $, uint256 id) private {
         Table storage table = $.tables[id];
         table.status = TableStatus.Verifying;
-        table.deadline = uint64(block.timestamp) + TableRules.VERIFICATION_LIMIT;
+        table.deadline = _deadlineAfter(TableRules.VERIFICATION_LIMIT);
         emit SeatVerificationStarted(id, table.deadline);
         $.cashier.publishPayments(id, _players($, id));
     }
@@ -451,7 +441,7 @@ contract Bluff is
             return;
         }
         table.status = TableStatus.Waiting;
-        table.deadline = uint64(block.timestamp) + TableRules.LOBBY_LIMIT;
+        table.deadline = _deadlineAfter(TableRules.LOBBY_LIMIT);
         Seat[] storage seats = $.seats[id];
         for (uint256 i = 0; i < seats.length; ++i) delete $.ready[id][seats[i].player];
         _ensureHost($, id);
@@ -485,7 +475,7 @@ contract Bluff is
         table.turn = starter;
         table.bidQuantity = 0;
         table.bidFace = 0;
-        table.deadline = uint64(block.timestamp) + TableRules.TURN_LIMIT;
+        table.deadline = _deadlineAfter(TableRules.TURN_LIMIT);
         emit RoundStarted(id, table.round, starter, table.deadline);
     }
 
@@ -493,7 +483,7 @@ contract Bluff is
         delete seat.currentDice;
         if (!seat.isActive) return 0;
         for (uint256 i = 0; i < seat.dice; ++i) {
-            euint8 die = FHE.asEuint8(FHE.rem(FHE.randEuint16(), BidRules.FACES));
+            euint8 die = FHE.asEuint8(FHE.rem(FHE.randEuint16(), BidRules.MAX_FACE));
             seat.currentDice.push(FHE.allow(FHE.allowThis(die), seat.player));
         }
         return seat.dice;
@@ -530,7 +520,7 @@ contract Bluff is
         Table storage table = $.tables[id];
         if (table.status == TableStatus.Playing && table.turn == index) {
             table.turn = _nextActiveSeat($, id, index);
-            table.deadline = uint64(block.timestamp) + TableRules.TURN_LIMIT;
+            table.deadline = _deadlineAfter(TableRules.TURN_LIMIT);
             emit TurnPassed(id, table.turn, table.deadline);
         }
     }
@@ -589,6 +579,12 @@ contract Bluff is
         for (uint256 i = 0; i < seats.length; ++i) {
             $.cashier.refund(id, seats[i].player);
         }
+    }
+
+    function _cancelExpired(BluffStorage storage $, uint256 id, TableStatus status) private {
+        _requireDeadlinePassed(_requireStatus($, id, status));
+        _cancel($, id);
+        _refundAll($, id);
     }
 
     function _cancel(BluffStorage storage $, uint256 id) private {
@@ -705,6 +701,22 @@ contract Bluff is
         if (table.status != expected) revert WrongStatus(id, table.status);
     }
 
+    function _requireHost(Table storage table, uint256 id) private view {
+        if (table.host != msg.sender) revert NotHost(id);
+    }
+
+    function _requireTurn(BluffStorage storage $, uint256 id, Table storage table) private view {
+        if ($.seats[id][table.turn].player != msg.sender) revert NotYourTurn(id, table.turn);
+    }
+
+    function _requireDeadlinePassed(Table storage table) private view {
+        if (block.timestamp <= table.deadline) revert DeadlineNotPassed(table.deadline);
+    }
+
+    function _deadlineAfter(uint64 limit) private view returns (uint64) {
+        return uint64(block.timestamp) + limit;
+    }
+
     function _requireJoinable(
         BluffStorage storage $,
         uint256 id,
@@ -756,8 +768,12 @@ contract Bluff is
     function _decodeDice(bytes calldata clearValues, uint256 count) private pure returns (uint8[] memory values) {
         values = new uint8[](count);
         for (uint256 i = 0; i < count; ++i) {
-            values[i] = uint8(uint256(bytes32(clearValues[i * 32:(i + 1) * 32])));
+            values[i] = uint8(_word(clearValues, i));
         }
+    }
+
+    function _word(bytes calldata clearValues, uint256 index) private pure returns (uint256) {
+        return uint256(bytes32(clearValues[index * 32:(index + 1) * 32]));
     }
 
     function _faces(uint8[] memory values) private pure returns (uint8[] memory faces) {

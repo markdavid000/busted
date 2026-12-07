@@ -13,6 +13,7 @@ import {IChipFaucet} from "./interfaces/IChipFaucet.sol";
 import {IMintableERC20} from "./interfaces/IMintableERC20.sol";
 import {AvatarRules} from "./libraries/AvatarRules.sol";
 import {NicknameRules} from "./libraries/NicknameRules.sol";
+import {TableRules} from "./libraries/TableRules.sol";
 
 contract ChipFaucet is
     IChipFaucet,
@@ -33,7 +34,7 @@ contract ChipFaucet is
         mapping(bytes32 nameKey => address owner) nicknameOwners;
     }
 
-    uint64 public constant CLAIM_CHIPS = 100 * 1e6;
+    uint64 public constant CLAIM_CHIPS = 100 * TableRules.CHIP_UNIT;
     uint64 public constant CLAIM_INTERVAL = 24 hours;
 
     bytes32 private constant _CHIP_FAUCET_STORAGE_LOCATION =
@@ -81,27 +82,6 @@ contract ChipFaucet is
         _setAvatar(_getChipFaucetStorage(), avatar);
     }
 
-    function setAvatarImage(string calldata image) external {
-        if (!AvatarRules.isValidImage(image)) revert InvalidAvatarImage();
-        ChipFaucetStorage storage $ = _getChipFaucetStorage();
-        $.avatars[msg.sender] = 0;
-        $.avatarImages[msg.sender] = image;
-        emit AvatarSet(msg.sender, 0, image);
-    }
-
-    function reserveExistingNicknames(address[] calldata players) external onlyOwner {
-        ChipFaucetStorage storage $ = _getChipFaucetStorage();
-        for (uint256 i = 0; i < players.length; ++i) {
-            address player = players[i];
-            string memory nickname = $.nicknames[player];
-            if (bytes(nickname).length == 0) continue;
-            bytes32 key = NicknameRules.keyOf(nickname);
-            if ($.nicknameOwners[key] != address(0)) continue;
-            $.nicknameOwners[key] = player;
-            emit NicknameReserved(player, nickname);
-        }
-    }
-
     function pause() external onlyOwner {
         _pause();
     }
@@ -137,7 +117,7 @@ contract ChipFaucet is
     }
 
     function version() external pure virtual returns (string memory) {
-        return "1.2.0";
+        return "1.3.0";
     }
 
     function _authorizeUpgrade(address newImplementation) internal view override onlyOwner {
