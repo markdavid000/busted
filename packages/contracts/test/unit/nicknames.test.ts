@@ -1,7 +1,7 @@
 import { time } from "@nomicfoundation/hardhat-network-helpers";
 import { expect } from "chai";
 import { deployGameFixture } from "../fixtures";
-import { writeNicknameBeforeReservations } from "../helpers/nicknames";
+import { writeLegacyNickname } from "../helpers/legacy-profile";
 
 const DAY = 24 * 60 * 60;
 
@@ -74,65 +74,20 @@ describe("unique nicknames", function () {
     expect(await faucet.isNicknameTaken("MAKI", alice.address)).to.equal(false);
   });
 
-  describe("reserving nicknames set before this rule", function () {
-    it("reserves each listed player's nickname, first holder first, skipping duplicates", async function () {
-      const { owner, alice, bob, carol, faucet } = await deployGameFixture();
-      await writeNicknameBeforeReservations(faucet, alice.address, "Maki");
-      await writeNicknameBeforeReservations(faucet, bob.address, "maki");
-      await writeNicknameBeforeReservations(faucet, carol.address, "Kola");
-      expect(await faucet.nicknameOf(alice.address)).to.equal("Maki");
-      expect(await faucet.isNicknameTaken("Maki", carol.address)).to.equal(false);
-
-      await expect(
-        faucet.connect(owner).reserveExistingNicknames([alice.address, bob.address, carol.address])
-      )
-        .to.emit(faucet, "NicknameReserved")
-        .withArgs(alice.address, "Maki")
-        .and.to.emit(faucet, "NicknameReserved")
-        .withArgs(carol.address, "Kola");
-
-      expect(await faucet.isNicknameTaken("MAKI", carol.address)).to.equal(true);
-      expect(await faucet.isNicknameTaken("maki", alice.address)).to.equal(false);
-      expect(await faucet.isNicknameTaken("kola", alice.address)).to.equal(true);
-      expect(await faucet.nicknameOf(bob.address)).to.equal("maki");
-    });
-
-    it("lets a skipped duplicate keep their nickname until they choose a free one", async function () {
-      const { owner, alice, bob, faucet } = await deployGameFixture();
-      await writeNicknameBeforeReservations(faucet, alice.address, "Maki");
-      await writeNicknameBeforeReservations(faucet, bob.address, "Maki");
-      await faucet.connect(owner).reserveExistingNicknames([alice.address, bob.address]);
+  describe("nicknames saved before names were unique", function () {
+    it("lets a player change a name that someone else now holds without freeing it", async function () {
+      const { alice, bob, faucet } = await deployGameFixture();
+      await writeLegacyNickname(faucet, alice.address, "Maki");
+      await writeLegacyNickname(faucet, bob.address, "Maki");
+      await faucet.connect(alice).setNickname("Maki");
       expect(await faucet.nicknameOf(bob.address)).to.equal("Maki");
       await expect(faucet.connect(bob).setNickname("Maki")).to.be.revertedWithCustomError(
         faucet,
         "NicknameTaken"
       );
       await faucet.connect(bob).setNickname("Ada");
+      expect(await faucet.nicknameOf(bob.address)).to.equal("Ada");
       expect(await faucet.isNicknameTaken("maki", bob.address)).to.equal(true);
-    });
-
-    it("leaves names already reserved alone when run again", async function () {
-      const { owner, alice, faucet } = await deployGameFixture();
-      await faucet.connect(alice).setNickname("Maki");
-      await expect(faucet.connect(owner).reserveExistingNicknames([alice.address])).not.to.emit(
-        faucet,
-        "NicknameReserved"
-      );
-    });
-
-    it("skips players with no nickname", async function () {
-      const { owner, alice, faucet } = await deployGameFixture();
-      await expect(faucet.connect(owner).reserveExistingNicknames([alice.address])).not.to.emit(
-        faucet,
-        "NicknameReserved"
-      );
-    });
-
-    it("can be run only by the owner", async function () {
-      const { alice, faucet } = await deployGameFixture();
-      await expect(
-        faucet.connect(alice).reserveExistingNicknames([alice.address])
-      ).to.be.revertedWithCustomError(faucet, "OwnableUnauthorizedAccount");
     });
   });
 });

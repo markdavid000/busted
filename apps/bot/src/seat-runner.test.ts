@@ -50,7 +50,7 @@ function harness({
   refuse = () => null,
 }: {
   tables: Table[];
-  tableAt?: (block: bigint | undefined) => Table;
+  tableAt?: (block: bigint | undefined, time: number) => Table;
   dice?: (readonly unknown[] | Error)[];
   proofs?: ({ clearValues: `0x${string}`; proof: `0x${string}` } | Error)[];
   head?: bigint;
@@ -70,7 +70,7 @@ function harness({
   const chain: SeatChain = {
     readTable: async (_id, atBlock) => {
       reads.push(atBlock);
-      return tableAt ? tableAt(atBlock) : next(tables);
+      return tableAt ? tableAt(atBlock, clock) : next(tables);
     },
     blockNumber: async () => head,
     send: async (_index, call, atBlock) => {
@@ -338,6 +338,67 @@ describe("seat runner", () => {
     });
     await h.runner.update(150n);
     expect(h.sent).toEqual([]);
+  });
+
+  it("waits its turn after the proof arrives and stays out if the other player settles meanwhile", async () => {
+    const revealing = table({
+      status: "revealing",
+      deadline: NOW + 9 * 60_000,
+      caller: 1,
+      turn: 0,
+    });
+    const settled = table({ round: 2, turn: 0, bid: null });
+    const h = harness({
+      tables: [],
+      tableAt: (_block, time) => (time > NOW ? settled : revealing),
+    });
+    await h.runner.update(150n);
+    expect(h.sent).toEqual([]);
+    expect(h.spent()).toBe(8_000);
+    const entries = h.lines.map((line) => JSON.parse(line));
+    expect(entries).toContainEqual(
+      expect.objectContaining({ level: "info", event: "already settled", action: "settleReveal" })
+    );
+  });
+
+  it("settles once after waiting its turn when the reveal is still open", async () => {
+    const revealing = table({
+      status: "revealing",
+      deadline: NOW + 9 * 60_000,
+      caller: 1,
+      turn: 0,
+    });
+    const h = harness({ tables: [revealing] });
+    await h.runner.update(150n);
+    expect(h.sent).toEqual([{ functionName: "settleReveal", args: [12n, "0x01", "0x02"] }]);
+    expect(h.spent()).toBe(8_000);
+  });
+
+  it("confirms seats only after waiting its turn once the proof is in", async () => {
+    const verifying = table({
+      status: "verifying",
+      deadline: NOW + 9 * 60_000,
+      turn: 0,
+      bid: null,
+    });
+    const h = harness({ tables: [verifying] });
+    await h.runner.update(150n);
+    expect(h.sent).toEqual([{ functionName: "confirmSeats", args: [12n, "0x01", "0x02"] }]);
+    expect(h.spent()).toBe(8_000);
+  });
+
+  it("settles at once when it is first in line to keep the table", async () => {
+    const revealing = table({
+      status: "revealing",
+      deadline: NOW + 9 * 60_000,
+      caller: 0,
+      turn: 0,
+      seats: [seat(ME, { dice: 4 }), seat(HOST, { dice: 4 })],
+    });
+    const h = harness({ tables: [revealing] });
+    await h.runner.update(150n);
+    expect(h.sent).toEqual([{ functionName: "settleReveal", args: [12n, "0x01", "0x02"] }]);
+    expect(h.spent()).toBe(0);
   });
 
   it("says calmly that a reveal was already settled when the move check finds it so", async () => {
