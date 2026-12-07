@@ -28,6 +28,7 @@ import { TurnBanner } from "./turn-banner";
 import { RevealCard } from "./reveal-card";
 import { sameAddress } from "@/lib/address";
 import { workingLabel } from "@/hooks/use-action";
+import { routes } from "@/config/routes";
 
 type Game = NonNullable<ReturnType<typeof useGame>["view"]>;
 
@@ -149,7 +150,7 @@ export function GameView({ game }: { game: Game }) {
                   {tableCopy.watching}
                 </span>
               ) : null}
-              <TileLink href="/play" tone="quiet" size="small" icon="back">
+              <TileLink href={routes.play} tone="quiet" size="small" icon="back">
                 {tableCopy.backToLobby}
               </TileLink>
             </>

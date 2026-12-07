@@ -9,9 +9,9 @@ import { contracts } from "@/config/chain";
 import { markSeatGone } from "@/lib/left-tables";
 import { ACCOUNT_READ } from "@/lib/query-client";
 import { useMyAddress } from "./use-my-address";
+import { routes } from "@/config/routes";
 
 const REFRESH_MS = 30_000;
-const TABLE_PAGE = "/table/";
 
 export type MyTableId =
   | { status: "loading" }
@@ -20,7 +20,7 @@ export type MyTableId =
 
 export function useMyTableId(): MyTableId {
   const account = useMyAddress();
-  const onTablePage = (usePathname() ?? "").startsWith(TABLE_PAGE);
+  const onTablePage = (usePathname() ?? "").startsWith(`${routes.table}/`);
   const read = useReadContract({
     address: contracts.bluff,
     abi: bluffAbi,

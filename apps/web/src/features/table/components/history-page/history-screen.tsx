@@ -12,6 +12,7 @@ import { BackToLobby } from "../back-to-lobby";
 import { PastGameCard } from "./past-game-card";
 import { PastGameDialog } from "./past-game-dialog";
 import { ErrorState } from "@/components/shared/error-state";
+import { routes } from "@/config/routes";
 
 const PLACEHOLDERS = 4;
 
@@ -50,7 +51,7 @@ export function HistoryScreen() {
               <div className="flex flex-col items-center gap-5 py-6 text-center">
                 <p className="font-game text-2xl">{tableCopy.pastNone}</p>
                 <Link
-                  href="/play"
+                  href={routes.play}
                   className="inline-flex items-center gap-2 rounded-xl bg-seat-red px-5 py-3 font-game text-lg text-seat-foreground shadow-[0_5px_0_0_var(--color-seat-red-edge)] transition-[translate,box-shadow] hover:brightness-105 focus-visible:ring-4 focus-visible:ring-ring/60 focus-visible:outline-none active:translate-y-1 active:shadow-[0_1px_0_0_var(--color-seat-red-edge)]"
                 >
                   <GameIcon name="play" size={24} />

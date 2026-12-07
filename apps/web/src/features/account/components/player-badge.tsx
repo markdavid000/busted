@@ -15,6 +15,7 @@ import { FacePicker } from "./face-picker";
 import { NicknameInput } from "./nickname-input";
 import { RetryButton } from "@/components/shared/retry-button";
 import { workingLabel } from "@/hooks/use-action";
+import { routes } from "@/config/routes";
 
 export function PlayerBadge() {
   const { player, signOut, signingOut, open, setOpen, profile } = usePlayerBadge();
@@ -140,7 +141,7 @@ export function PlayerBadge() {
                   {accountCopy.changeFace}
                 </ActionButton>
                 <Link
-                  href="/history"
+                  href={routes.history}
                   onClick={() => setOpen(false)}
                   className="inline-flex items-center gap-2 rounded-xl bg-seat-blue px-4 py-2.5 font-game text-base text-seat-foreground shadow-[0_5px_0_0_var(--color-seat-blue-edge)] transition-[translate,box-shadow] hover:brightness-105 focus-visible:ring-4 focus-visible:ring-ring/60 focus-visible:outline-none active:translate-y-1 active:shadow-[0_1px_0_0_var(--color-seat-blue-edge)] calm:transition-none"
                 >

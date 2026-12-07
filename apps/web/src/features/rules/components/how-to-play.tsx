@@ -6,6 +6,7 @@ import { PatternFrame } from "@/components/shared/pattern-band";
 import { RaisedCard } from "@/components/shared/raised-card";
 import { TileLink } from "@/components/shared/tile-link";
 import { rulesCopy } from "../copy";
+import { routes } from "@/config/routes";
 
 const DICE_PER_PLAYER: readonly { players: number; faces: readonly Face[] }[] = [
   { players: 2, faces: [3, 5, 2, 6] },
@@ -119,10 +120,10 @@ export function HowToPlay() {
           <Points items={rulesCopy.fair} />
         </Section>
         <div className="flex flex-wrap justify-center gap-3 pt-2">
-          <TileLink href="/play" tone="red" icon="play">
+          <TileLink href={routes.play} tone="red" icon="play">
             {rulesCopy.play}
           </TileLink>
-          <TileLink href="/fairness" tone="blue" icon="lock">
+          <TileLink href={routes.fairness} tone="blue" icon="lock">
             {rulesCopy.whyFair}
           </TileLink>
         </div>

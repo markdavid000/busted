@@ -3,7 +3,7 @@ import { renderHook, waitFor } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type * as Chain from "@/config/chain";
-import { useGameHistory, useRoundHistory } from "./use-round-history";
+import { useTableRoundHistory, useRoundHistory } from "./use-round-history";
 
 vi.mock("@/config/env", () => ({
   publicEnv: { privyAppId: "test-app", sepoliaRpcUrl: "http://127.0.0.1:8545" },
@@ -74,7 +74,7 @@ describe("useRoundHistory", () => {
     expect(getLogs).not.toHaveBeenCalled();
   });
 
-  describe("useGameHistory", () => {
+  describe("useTableRoundHistory", () => {
     it("lists the player's own bid at once, while it's still on its way", async () => {
       const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
       const wrapper = ({ children }: { children: ReactNode }) => (
@@ -88,9 +88,9 @@ describe("useRoundHistory", () => {
         turn: 0,
         bid: null,
         seats: [],
-      } as unknown as Parameters<typeof useGameHistory>[0];
+      } as unknown as Parameters<typeof useTableRoundHistory>[0];
       const { result } = renderHook(
-        () => useGameHistory(table, true, { bid: { quantity: 2, face: 5 }, bidder: ADA }),
+        () => useTableRoundHistory(table, true, { bid: { quantity: 2, face: 5 }, bidder: ADA }),
         { wrapper }
       );
       await waitFor(() => expect(result.current.status).toBe("ready"));

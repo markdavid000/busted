@@ -3,7 +3,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { useTipsRequested } from "@/hooks/use-tips-requested";
 import { hideTips } from "@/lib/tips-request";
 import { DEFAULT_SETTINGS, type Settings } from "@/lib/settings-store";
-import { TIPS, useTipSteps, useTipsDialog, useTipsOnFirstVisit } from "./use-tips-dialog";
+import { TIPS } from "../lib/tips";
+import { useTipSteps, useTipsDialog, useTipsOnFirstVisit } from "./use-tips-dialog";
 
 let settings: Settings = DEFAULT_SETTINGS;
 const update = vi.fn((change: Partial<Settings>) => {

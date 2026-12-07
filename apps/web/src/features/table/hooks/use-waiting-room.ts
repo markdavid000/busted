@@ -35,6 +35,7 @@ import { useWorkingNotice } from "./use-working-notice";
 import { useTableKeeper } from "./use-table-keeper";
 import { useMyAddress } from "@/hooks/use-my-address";
 import { sameAddress } from "@/lib/address";
+import { routes } from "@/config/routes";
 
 const TICK_MS = 1_000;
 const MIN_PLAYERS = 2;
@@ -174,7 +175,7 @@ export function useWaitingRoom(id: bigint) {
       forgetMyTable(id);
       invalidateBalanceQueries(queryClient, contracts.chips);
       void queryClient.invalidateQueries({ queryKey: ["readContract"], predicate: isNotTableRead });
-      router.replace("/play");
+      router.replace(routes.play);
     },
   });
 
@@ -192,7 +193,7 @@ export function useWaitingRoom(id: bigint) {
       markLeftTable(id);
       forgetMyTable(id);
       invalidateBalanceQueries(queryClient, contracts.chips);
-      router.replace("/play");
+      router.replace(routes.play);
     },
   });
 

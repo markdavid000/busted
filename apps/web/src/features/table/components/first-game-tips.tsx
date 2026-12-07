@@ -7,7 +7,8 @@ import { GameIcon } from "@/components/shared/game-icon";
 import { PatternFrame } from "@/components/shared/pattern-band";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { tableCopy } from "../copy";
-import { type Tip, useTipSteps, useTipsDialog } from "../hooks/use-tips-dialog";
+import { useTipSteps, useTipsDialog } from "../hooks/use-tips-dialog";
+import type { Tip } from "../lib/tips";
 
 function TipPicture({ tip }: { tip: Tip }) {
   if (tip === "call-bluff") return <GameIcon name="megaphone" size={56} />;

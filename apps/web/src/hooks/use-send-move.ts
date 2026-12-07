@@ -14,7 +14,7 @@ import { gameChain } from "@/config/chain";
 import { seeBlock } from "@/lib/block-clock";
 import { MoveNotReadyError, refusedWithoutReason } from "@/lib/errors";
 import { pause } from "@/lib/pause";
-import { useEnsureGameChain } from "./use-game-chain";
+import { useEnsureGameChain } from "./use-ensure-game-chain";
 import { useMovesSponsored } from "./use-moves-sponsored";
 import { useMyAddress } from "./use-my-address";
 

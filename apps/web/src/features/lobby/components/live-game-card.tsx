@@ -4,6 +4,7 @@ import { lobbyCopy } from "../copy";
 import type { LiveGame } from "../lib/live-games";
 import { buyInLabel } from "./buy-in-picker";
 import { SeatDots } from "./seat-dots";
+import { tablePath } from "@/lib/table-links";
 
 export function LiveGameCard({ game }: { game: LiveGame }) {
   const name = lobbyCopy.tableName(game.id.toString());
@@ -27,7 +28,7 @@ export function LiveGameCard({ game }: { game: LiveGame }) {
         ) : null}
       </div>
       <TileLink
-        href={`/table/${game.id}`}
+        href={tablePath(game.id)}
         tone="green"
         size="small"
         icon="zoom"

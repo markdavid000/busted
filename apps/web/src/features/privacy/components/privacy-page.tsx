@@ -3,6 +3,7 @@ import { PatternFrame } from "@/components/shared/pattern-band";
 import { RaisedCard } from "@/components/shared/raised-card";
 import { TileLink } from "@/components/shared/tile-link";
 import { privacyCopy } from "../copy";
+import { routes } from "@/config/routes";
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -69,10 +70,10 @@ export function PrivacyPage() {
           <p className="text-muted-foreground">{privacyCopy.updated}</p>
         </Section>
         <div className="flex flex-wrap justify-center gap-3 pt-2">
-          <TileLink href="/play" tone="red" icon="play">
+          <TileLink href={routes.play} tone="red" icon="play">
             {privacyCopy.play}
           </TileLink>
-          <TileLink href="/how-to-play" tone="yellow" icon="chat-bubble">
+          <TileLink href={routes.howToPlay} tone="yellow" icon="chat-bubble">
             {privacyCopy.howToPlay}
           </TileLink>
         </div>

@@ -4,10 +4,7 @@ import { useEffect, useState } from "react";
 import { useSettings } from "@/hooks/use-settings";
 import { useTipsRequested } from "@/hooks/use-tips-requested";
 import { hideTips, showTips } from "@/lib/tips-request";
-
-export const TIPS = ["wild-ones", "at-least", "how-to-raise", "call-bluff"] as const;
-
-export type Tip = (typeof TIPS)[number];
+import { TIPS } from "../lib/tips";
 
 export function useTipsOnFirstVisit() {
   const { settings } = useSettings();

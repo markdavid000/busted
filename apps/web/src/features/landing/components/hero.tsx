@@ -7,6 +7,7 @@ import { TileLink } from "@/components/shared/tile-link";
 import { TumblingDie } from "@/components/shared/tumbling-die";
 import { siteConfig } from "@/config/site";
 import { landingCopy } from "../copy";
+import { routes } from "@/config/routes";
 
 function RollArt() {
   return (
@@ -60,7 +61,7 @@ export function Hero({ table }: { table: ReactNode }) {
           </div>
           <p className="font-game text-2xl sm:text-3xl">{landingCopy.tagline}</p>
           <p className="max-w-xl text-lg text-muted-foreground">{landingCopy.explainer}</p>
-          <TileLink href="/play" tone="red" size="large" icon="play">
+          <TileLink href={routes.play} tone="red" size="large" icon="play">
             {landingCopy.play}
           </TileLink>
         </div>

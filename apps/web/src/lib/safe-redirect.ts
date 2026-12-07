@@ -1,4 +1,6 @@
-export const DEFAULT_AFTER_SIGN_IN = "/play";
+import { routes } from "@/config/routes";
+
+export const DEFAULT_AFTER_SIGN_IN = routes.play;
 
 export function safeNextPath(value: string | null | undefined): string {
   if (!value) return DEFAULT_AFTER_SIGN_IN;

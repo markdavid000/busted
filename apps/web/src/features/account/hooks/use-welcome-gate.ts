@@ -11,8 +11,7 @@ import { tablePath } from "@/lib/table-links";
 import { closeSession } from "../lib/session-client";
 import { usePlayer } from "./use-player";
 import { useSigningOut } from "./use-signing-out";
-
-const WELCOME = "/welcome";
+import { routes } from "@/config/routes";
 
 type GateView = "waiting" | "failed" | "page";
 
@@ -22,7 +21,7 @@ export function useWelcomeGate() {
   const player = usePlayer();
   const [closeAttempt, setCloseAttempt] = useState(0);
   const [closeFailed, setCloseFailed] = useState(false);
-  const onWelcome = pathname === WELCOME;
+  const onWelcome = pathname === routes.welcome;
   const signingOut = useSigningOut();
   const signedOut = player.status === "signed-out" && !signingOut;
   const seat = useMyTableId();
@@ -84,7 +83,9 @@ export function useWelcomeGate() {
     } else if (goTo === "onward") {
       router.replace(safeNextPath(new URLSearchParams(window.location.search).get("next")));
     } else if (goTo === "welcome") {
-      router.replace(`${WELCOME}?next=${encodeURIComponent(`${pathname}${window.location.hash}`)}`);
+      router.replace(
+        `${routes.welcome}?next=${encodeURIComponent(`${pathname}${window.location.hash}`)}`
+      );
     }
   }, [goTo, myTable, pathname, router]);
 

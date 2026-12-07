@@ -4,6 +4,7 @@ import { RaisedCard } from "@/components/shared/raised-card";
 import { TileLink } from "@/components/shared/tile-link";
 import { fairnessCopy } from "../copy";
 import { type CheckLink, codeLinks, contractLinks } from "../lib/check-links";
+import { routes } from "@/config/routes";
 
 function OutsideLinks({ links }: { links: readonly CheckLink[] }) {
   return (
@@ -65,10 +66,10 @@ export function FairnessPage() {
           </section>
         </RaisedCard>
         <div className="flex flex-wrap justify-center gap-3 pt-2">
-          <TileLink href="/play" tone="red" icon="play">
+          <TileLink href={routes.play} tone="red" icon="play">
             {fairnessCopy.play}
           </TileLink>
-          <TileLink href="/how-to-play" tone="yellow" icon="chat-bubble">
+          <TileLink href={routes.howToPlay} tone="yellow" icon="chat-bubble">
             {fairnessCopy.howToPlay}
           </TileLink>
         </div>

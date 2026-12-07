@@ -1,9 +1,10 @@
 import { safeNextPath } from "./safe-redirect";
 import type { SessionCheck } from "./session-token";
+import { routes } from "@/config/routes";
 
-const PROTECTED_PREFIXES = ["/play", "/welcome", "/table", "/history"] as const;
+const PROTECTED_PREFIXES = [routes.play, routes.welcome, routes.table, routes.history] as const;
 
-const SIGN_IN_PAGES = ["/sign-in", "/refresh"] as const;
+const SIGN_IN_PAGES = [routes.signIn, routes.refresh] as const;
 
 const PRIVY_OAUTH_PARAMS = ["privy_oauth_code", "privy_oauth_state", "privy_oauth_provider"];
 
@@ -30,6 +31,6 @@ export function decideRoute(
   if (session.status === "valid") return { action: "allow" };
   const query = search.toString();
   const next = encodeURIComponent(query ? `${pathname}?${query}` : pathname);
-  const page = session.status === "expired" ? "/refresh" : "/sign-in";
+  const page = session.status === "expired" ? routes.refresh : routes.signIn;
   return { action: "redirect", to: `${page}?next=${next}` };
 }

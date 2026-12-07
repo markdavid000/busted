@@ -10,7 +10,7 @@ import { contracts } from "@/config/chain";
 import { sameAddress } from "@/lib/address";
 import { MoveNotReadyError } from "@/lib/errors";
 import { useAction } from "./use-action";
-import { useEnsureGameChain } from "./use-game-chain";
+import { useEnsureGameChain } from "./use-ensure-game-chain";
 
 const HIDDEN_VALUE_CONTRACTS = [contracts.chips, contracts.bluff, contracts.invites];
 

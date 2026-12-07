@@ -23,7 +23,7 @@ import { useCoachTips } from "./use-coach-tips";
 import { useGameEnd } from "./use-game-end";
 import { useOwnDice } from "./use-own-dice";
 import { useRoundResultCatchUp } from "./use-round-result-catch-up";
-import { useGameHistory } from "./use-round-history";
+import { useTableRoundHistory } from "./use-round-history";
 import { type PlacedBid, type RoundResult, useTableEvents } from "./use-table-events";
 import { useTable } from "./use-table";
 import { useTableKeeper } from "./use-table-keeper";
@@ -299,7 +299,7 @@ export function useGame(id: bigint) {
     : table?.bid
       ? (table.seats[table.bid.bidder]?.player ?? null)
       : null;
-  const history = useGameHistory(table, table?.status === "playing", {
+  const history = useTableRoundHistory(table, table?.status === "playing", {
     bid: shownBid,
     bidder: shownBidder,
   });

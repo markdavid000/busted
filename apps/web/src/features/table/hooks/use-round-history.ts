@@ -62,7 +62,7 @@ export function useRoundHistory({
   return { status: "loading" };
 }
 
-export function useGameHistory(
+export function useTableRoundHistory(
   table: Table | null,
   enabled: boolean,
   shown: { bid: Bid | null; bidder: string | null }

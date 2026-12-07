@@ -4,7 +4,7 @@ import { PrivyProvider } from "@privy-io/react-auth";
 import { WagmiProvider, createConfig } from "@privy-io/wagmi";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { useState, type ReactNode } from "react";
-import { GameToaster } from "@/components/shared/notify";
+import { GameToaster } from "@/components/shared/game-toaster";
 import { gameChain, gameTransport } from "@/config/chain";
 import { publicEnv } from "@/config/env";
 import { SessionKeeper } from "@/features/account";
