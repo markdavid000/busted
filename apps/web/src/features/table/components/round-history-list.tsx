@@ -6,7 +6,7 @@ import { tableCopy } from "../copy";
 import type { RoundHistoryState } from "../hooks/use-round-history";
 import type { RoundEnd } from "../lib/round-history";
 import { HistoryBidLine } from "./history-bid-line";
-import { HISTORY_SLIP } from "./history-slip";
+import { historySlipVariants } from "./table-variants";
 
 type NameOf = (player: string) => string;
 
@@ -63,7 +63,7 @@ export function RoundHistoryList({ history, nameOf }: RoundHistoryListProps) {
             ) : round.end ? null : (
               <p
                 className={cn(
-                  HISTORY_SLIP,
+                  historySlipVariants(),
                   "border border-dashed border-cowrie/30 bg-transparent text-cowrie/70 shadow-none"
                 )}
               >
@@ -72,7 +72,9 @@ export function RoundHistoryList({ history, nameOf }: RoundHistoryListProps) {
             )
           ) : null}
           {round.end ? (
-            <p className={cn(HISTORY_SLIP, "leading-snug")}>{endLine(round.end, nameOf)}</p>
+            <p className={cn(historySlipVariants(), "leading-snug")}>
+              {endLine(round.end, nameOf)}
+            </p>
           ) : null}
         </section>
       ))}

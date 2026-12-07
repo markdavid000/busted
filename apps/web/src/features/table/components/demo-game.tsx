@@ -12,7 +12,7 @@ import { seatLayout } from "../lib/seat-layout";
 import { BoardPlaceholder, GameBoard } from "./board/game-board";
 import { CurrentBid } from "./current-bid";
 import { GameSeat } from "./game-seat";
-import { seatSlotVariants } from "./seat-slot-variants";
+import { seatSlotVariants } from "./table-variants";
 
 const FIVES = 5;
 const LAYOUT = seatLayout(4, 0);

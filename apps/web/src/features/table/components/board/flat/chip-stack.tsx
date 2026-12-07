@@ -1,6 +1,6 @@
 import { cn } from "cn";
 import type { SeatColor } from "../../../lib/seat-layout";
-import { SEAT_FILL } from "./seat-fill";
+import { seatFillVariants } from "../../table-variants";
 
 const STACK_SHOWN = 5;
 
@@ -20,7 +20,7 @@ export function ChipStack({ color, count, place }: ChipStackProps) {
         <span
           key={level}
           style={{ transform: `translateY(${-level * 18}%)` }}
-          className={cn("absolute inset-0 rounded-full border-2", SEAT_FILL[color])}
+          className={cn("absolute inset-0 rounded-full border-2", seatFillVariants({ color }))}
         />
       ))}
     </div>

@@ -5,7 +5,7 @@ import { Appear } from "@/components/shared/appear";
 import { tableCopy } from "../copy";
 import { useTable } from "../hooks/use-table";
 import { GameScreen } from "./game-screen";
-import { SCREEN_FRAME } from "./screen-frame";
+import { screenFrameVariants } from "./table-variants";
 import { TableLoading } from "./table-loading";
 import { WaitingScreen } from "./waiting-screen";
 import { ErrorState } from "@/components/shared/error-state";
@@ -27,7 +27,7 @@ export function TableScreen({ id }: TableScreenProps) {
 
   const inGame = IN_GAME.has(read.table.status);
   return (
-    <Appear show swapKey={inGame ? "game" : "waiting"} className={SCREEN_FRAME}>
+    <Appear show swapKey={inGame ? "game" : "waiting"} className={screenFrameVariants()}>
       {inGame ? <GameScreen id={id} /> : <WaitingScreen id={id} />}
     </Appear>
   );

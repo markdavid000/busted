@@ -8,7 +8,7 @@ import { isValidFace } from "@busted/game";
 import { tableCopy } from "../copy";
 import type { HistoryBid } from "../lib/round-history";
 import { bidWords } from "../lib/face-words";
-import { HISTORY_SLIP } from "./history-slip";
+import { historySlipVariants } from "./table-variants";
 
 interface HistoryBidLineProps {
   bid: HistoryBid;
@@ -25,7 +25,7 @@ export function HistoryBidLine({ bid, nameOf, latest }: HistoryBidLineProps) {
       transition={{ type: "spring", stiffness: 420, damping: 22 }}
       className={cn(
         "flex items-center gap-2",
-        HISTORY_SLIP,
+        historySlipVariants(),
         latest && "bg-seat-yellow text-seat-yellow-foreground"
       )}
     >

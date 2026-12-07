@@ -22,7 +22,7 @@ import { RemoveGuestButton } from "./remove-guest-button";
 import { CopyInviteButton } from "./copy-invite-button";
 import { InviteSeat } from "./invite-seat";
 import { SeatBadge } from "./seat-badge";
-import { seatSlotVariants } from "./seat-slot-variants";
+import { seatSlotVariants } from "./table-variants";
 import { workingLabel } from "@/hooks/use-action";
 
 interface WaitingRoomProps {

@@ -8,7 +8,7 @@ import { CORNERS, CORNER_COLORS, type Corner, type SeatPlacement } from "../../l
 import { ChipStack } from "./flat/chip-stack";
 import { Cup } from "./flat/cup";
 import { DiceRow } from "./flat/dice-row";
-import { SEAT_FILL } from "./flat/seat-fill";
+import { seatFillVariants } from "../table-variants";
 
 const CORNER_PLACES: Record<Corner, string> = {
   "near-left": "bottom-[6%] left-[6%]",
@@ -60,7 +60,7 @@ export function FlatBoard({
             key={corner}
             className={cn(
               "absolute size-[13%] rounded-md border-2 opacity-90",
-              SEAT_FILL[CORNER_COLORS[corner]],
+              seatFillVariants({ color: CORNER_COLORS[corner] }),
               CORNER_PLACES[corner]
             )}
           />

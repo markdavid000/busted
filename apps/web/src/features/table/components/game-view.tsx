@@ -34,7 +34,7 @@ import { RoundHistory } from "./round-history";
 import { RoundHistoryList } from "./round-history-list";
 import { TurnBanner } from "./turn-banner";
 import { RevealCard } from "./reveal-card";
-import { seatSlotVariants } from "./seat-slot-variants";
+import { seatSlotVariants } from "./table-variants";
 import { sameAddress } from "@busted/game";
 import { workingLabel } from "@/hooks/use-action";
 import { routes } from "@/config/routes";
