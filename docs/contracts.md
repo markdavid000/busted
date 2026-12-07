@@ -101,7 +101,7 @@ Errors: `UnauthorizedCallback`, `InvalidCallbackData`, `NotBluff`, `ZeroAddress`
 Also, from 1.2.0:
 
 - `isNicknameTaken(nickname, asker)` is true when someone other than `asker` holds the name, ignoring letter case. The app checks it while a player types.
-- `reserveExistingNicknames(players)` (owner) reserves nicknames set before 1.2.0, first holder first, and skips duplicates. Run it once after the upgrade with `pnpm --filter @busted/contracts exec hardhat reserve-nicknames --network sepolia`, which finds every player from `NicknameSet` events and lists the duplicates. It searches logs 5,000 blocks at a time, which free Alchemy and publicnode can't serve, so point that one run at an RPC that can, for example `HARDHAT_VAR_SEPOLIA_RPC_URL=https://sepolia.gateway.tenderly.co`. It ran on 2026-11-16 and reserved 3 nicknames, with no duplicates.
+- `reserveExistingNicknames(players)` (owner) reserves nicknames set before 1.2.0, first holder first, and skips duplicates. A one-off `reserve-nicknames` task ran it on Sepolia on 2026-11-16, after the upgrade, and reserved 3 nicknames with no duplicates; the task was then removed.
 
 Events: `ChipsClaimed`, `NicknameSet`, `NicknameReserved`, `AvatarSet`. Errors: `ClaimTooSoon`, `InvalidNickname`, `NicknameTaken`, `InvalidAvatar`, `InvalidAvatarImage`, `ZeroAddress`. Version 1.1.0 adds avatars and 1.2.0 adds unique nicknames ([ADR-2026-11-16-unique-nicknames](adr/ADR-2026-11-16-unique-nicknames.md)); both only append to `bluff.storage.ChipFaucet`.
 

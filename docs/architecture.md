@@ -193,7 +193,7 @@ packages/contracts/
 │   └── mocks/                contracts that exist only for tests
 ├── config/                   chip token addresses per network
 ├── deployments/              proxy and implementation addresses per network
-├── tasks/                    Hardhat tasks: deploy, deploy-invites, link-invites, upgrade, accounts
+├── tasks/                    Hardhat tasks: deploy, upgrade, validate-layout, accounts
 ├── scripts/                  checks for this package: coverage gate, Slither
 └── test/
     ├── fixtures.ts           deploys what each test needs

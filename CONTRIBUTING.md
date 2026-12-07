@@ -96,8 +96,6 @@ Package scripts, run with `pnpm --filter <package> <script>`:
 | `@busted/contracts` | `slither`                                                                    | Static analysis of every non-mock contract; fails on medium severity or higher                                 |
 | `@busted/contracts` | `deploy:local`                                                               | Deploy all four proxies with mock chips to a local `hardhat node`                                              |
 | `@busted/contracts` | `deploy:sepolia`                                                             | Deploy all four proxies to Sepolia against Zama's cUSDT, record and verify them                                |
-| `@busted/contracts` | `deploy-invites:sepolia`                                                     | Deploy `BluffInvites` beside an already deployed `Bluff` and record it                                         |
-| `@busted/contracts` | `link-invites:sepolia`                                                       | Point the recorded `Bluff` at the recorded `BluffInvites`                                                      |
 | `@busted/contracts` | `upgrade:sepolia --contract <Bluff\|BluffCashier\|BluffInvites\|ChipFaucet>` | Validate the storage layout and upgrade one proxy in place                                                     |
 | `@busted/contracts` | `validate-layout:sepolia`                                                    | Check the current source is a safe upgrade of every deployed proxy                                             |
 

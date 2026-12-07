@@ -1,11 +1,5 @@
 import { task, types } from "hardhat/config";
-import {
-  PROXY_NAMES,
-  type ProxyName,
-  readDeployment,
-  recordedProxy,
-  writeDeployment,
-} from "./deployments";
+import { PROXY_NAMES, type ProxyName, readDeployment, writeDeployment } from "./deployments";
 import { landedImplementation, liveOwner, versionAt } from "./chain";
 import { verifyImplementation } from "./verify";
 
@@ -21,7 +15,7 @@ task("upgrade", "Validates and upgrades one proxy to the current source")
     }
     await liveOwner(hre);
     const record = readDeployment(hre.network.name);
-    const current = recordedProxy(record, contract);
+    const current = record.contracts[contract];
     const factory = await hre.ethers.getContractFactory(contract);
     const prepared = await hre.upgrades.prepareUpgrade(current.proxy, factory, { kind: "uups" });
     if (typeof prepared !== "string") throw new Error("Expected the new implementation's address.");

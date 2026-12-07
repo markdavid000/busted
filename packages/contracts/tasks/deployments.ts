@@ -14,8 +14,7 @@ export interface DeploymentRecord {
   deployedAt: string;
   chips: string;
   dollars: string;
-  contracts: Record<"Bluff" | "BluffCashier" | "ChipFaucet", ProxyRecord> &
-    Partial<Record<"BluffInvites", ProxyRecord>>;
+  contracts: Record<"Bluff" | "BluffCashier" | "BluffInvites" | "ChipFaucet", ProxyRecord>;
 }
 
 export type ProxyName = keyof DeploymentRecord["contracts"];
@@ -39,14 +38,6 @@ export function readDeployment(network: string): DeploymentRecord {
     throw new Error(`No deployment recorded for ${network}. Run the deploy task first.`);
   }
   return JSON.parse(readFileSync(file, "utf8")) as DeploymentRecord;
-}
-
-export function recordedProxy(record: DeploymentRecord, name: ProxyName): ProxyRecord {
-  const entry = record.contracts[name];
-  if (!entry) {
-    throw new Error(`${name} is not recorded on ${record.network}. Run deploy-invites first.`);
-  }
-  return entry;
 }
 
 export function writeDeployment(record: DeploymentRecord): string {
