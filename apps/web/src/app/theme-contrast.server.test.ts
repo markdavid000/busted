@@ -4,6 +4,7 @@ import { contrastRatio } from "@/lib/contrast";
 
 const css = readFileSync(new URL("./globals.css", import.meta.url), "utf8");
 const AA = 4.5;
+const NON_TEXT = 3;
 
 function tokens(selector: RegExp): Record<string, string> {
   const block = selector.exec(css)?.[1];
@@ -36,11 +37,26 @@ const PAIRS: readonly [string, string][] = [
   ["destructive-text", "background"],
 ];
 
+const SHAPE_PAIRS: readonly [string, string][] = [
+  ["brand-pip", "brand-die"],
+  ["brand-die", "background"],
+  ["brand-die", "card"],
+];
+
 describe.each(Object.entries(THEMES))("the %s theme", (_, theme) => {
   it.each(PAIRS)("keeps %s on %s readable (WCAG AA)", (text, surface) => {
     const fore = theme[text];
     const back = theme[surface];
     if (!fore || !back) throw new Error(`Missing --${fore ? surface : text}.`);
     expect(contrastRatio(fore, back)).toBeGreaterThanOrEqual(AA);
+  });
+});
+
+describe.each(Object.entries(THEMES))("the brand die in the %s theme", (_, theme) => {
+  it.each(SHAPE_PAIRS)("keeps %s distinct from %s (WCAG non-text)", (shape, surface) => {
+    const fore = theme[shape];
+    const back = theme[surface];
+    if (!fore || !back) throw new Error(`Missing --${fore ? surface : shape}.`);
+    expect(contrastRatio(fore, back)).toBeGreaterThanOrEqual(NON_TEXT);
   });
 });

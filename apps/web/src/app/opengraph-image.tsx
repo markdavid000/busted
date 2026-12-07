@@ -1,42 +1,19 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
+import { brandColours } from "@/config/brand";
 import { siteConfig } from "@/config/site";
 import { landingCopy } from "@/features/landing";
+import { BrandCube } from "./brand-cube";
 
 export const alt = `${siteConfig.name}: ${landingCopy.tagline}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const NIGHT = "#10132c";
-const CREAM = "#f3ead9";
-const OCHRE = "#dc932e";
-const DICE: readonly { colour: string; pips: readonly (readonly [number, number])[] }[] = [
-  { colour: "#db423c", pips: [[50, 50]] },
-  {
-    colour: "#348f4f",
-    pips: [
-      [28, 28],
-      [72, 72],
-    ],
-  },
-  {
-    colour: "#f3c443",
-    pips: [
-      [26, 26],
-      [50, 50],
-      [74, 74],
-    ],
-  },
-  {
-    colour: "#3673cb",
-    pips: [
-      [26, 26],
-      [74, 26],
-      [50, 50],
-      [26, 74],
-      [74, 74],
-    ],
-  },
-];
+const [irishGrover, nunitoBold] = await Promise.all([
+  readFile(join(process.cwd(), "assets/fonts/IrishGrover-Regular.ttf")),
+  readFile(join(process.cwd(), "assets/fonts/Nunito-Bold.ttf")),
+]);
 
 export default function OpenGraphImage() {
   return new ImageResponse(
@@ -47,60 +24,54 @@ export default function OpenGraphImage() {
         display: "flex",
         flexDirection: "column",
         justifyContent: "space-between",
-        background: NIGHT,
-        color: CREAM,
+        background: brandColours.night,
+        backgroundImage: `radial-gradient(circle at 76% 52%, ${brandColours.die}66 0%, ${brandColours.night}00 46%)`,
+        color: brandColours.pip,
       }}
     >
-      <div style={{ height: 24, background: OCHRE, display: "flex" }} />
+      <div style={{ height: 24, background: brandColours.ochre, display: "flex" }} />
       <div
         style={{
           display: "flex",
           alignItems: "center",
-          justifyContent: "center",
-          gap: 72,
+          justifyContent: "space-between",
           padding: "0 80px",
+          gap: 48,
         }}
       >
-        <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-          <div style={{ fontSize: 180, fontWeight: 800, lineHeight: 1 }}>{siteConfig.name}</div>
-          <div style={{ fontSize: 44, maxWidth: 560, lineHeight: 1.25 }}>{landingCopy.tagline}</div>
+        <div style={{ display: "flex", flexDirection: "column", gap: 28 }}>
+          <div
+            style={{
+              fontFamily: "Irish Grover",
+              fontSize: 176,
+              lineHeight: 1,
+              textShadow: `0 10px 0 ${brandColours.die}`,
+            }}
+          >
+            {siteConfig.name}
+          </div>
+          <div
+            style={{
+              fontFamily: "Nunito",
+              fontWeight: 700,
+              fontSize: 46,
+              lineHeight: 1.3,
+              maxWidth: 560,
+            }}
+          >
+            {landingCopy.tagline}
+          </div>
         </div>
-        <div style={{ display: "flex", flexWrap: "wrap", gap: 28, width: 316 }}>
-          {DICE.map(({ colour, pips }) => (
-            <div
-              key={colour}
-              style={{
-                width: 144,
-                height: 144,
-                borderRadius: 28,
-                background: colour,
-                position: "relative",
-                display: "flex",
-                boxShadow: "0 10px 0 rgba(0,0,0,0.35)",
-              }}
-            >
-              {pips.map(([left, top]) => (
-                <div
-                  key={`${left}-${top}`}
-                  style={{
-                    position: "absolute",
-                    left: `${left}%`,
-                    top: `${top}%`,
-                    width: 24,
-                    height: 24,
-                    marginLeft: -12,
-                    marginTop: -12,
-                    borderRadius: 12,
-                    background: CREAM,
-                  }}
-                />
-              ))}
-            </div>
-          ))}
-        </div>
+        <BrandCube width={380} />
       </div>
-      <div style={{ height: 24, background: OCHRE, display: "flex" }} />
+      <div style={{ height: 24, background: brandColours.ochre, display: "flex" }} />
     </div>,
-    size
+    {
+      ...size,
+      fonts: [
+        { name: "Irish Grover", data: irishGrover, style: "normal", weight: 400 },
+        { name: "Nunito", data: nunitoBold, style: "normal", weight: 700 },
+      ],
+    }
   );
 }
