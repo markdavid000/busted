@@ -8,7 +8,7 @@ Busted makes it possible with the [Zama Protocol](https://docs.zama.org/protocol
 
 |                     |                                                                                                                 |
 | ------------------- | --------------------------------------------------------------------------------------------------------------- |
-| **Play it**         | **https://busted-game.vercel.app**                                                                              |
+| **Play it**         | **https://busted-dice.vercel.app**                                                                              |
 | **Network**         | Ethereum Sepolia (chain id 11155111)                                                                            |
 | **Confidentiality** | Zama FHEVM: encrypted types (`euint8`, `euint64`, `ebool`), access control lists, public decryption with proofs |
 | **Chips**           | Zama's confidential USDT (`cUSDTMock`, an ERC-7984 confidential token)                                          |
@@ -159,7 +159,7 @@ The table ids are random, but they aren't secret. The invite code is what keeps 
 
 **Keeping a table moving.** Anyone may send the "keep it moving" calls: settling a reveal, confirming seats, or claiming a timeout from an idle player. Every open browser at the table sends them automatically, and so does the computer service. A game never depends on one person staying online.
 
-The full rules for players are in [`docs/how-to-play.md`](docs/how-to-play.md), and in the game at [`/how-to-play`](https://busted-game.vercel.app/how-to-play). The [`/fairness`](https://busted-game.vercel.app/fairness) page explains the confidentiality in plain language, with links to verify it.
+The full rules for players are in [`docs/how-to-play.md`](docs/how-to-play.md), and in the game at [`/how-to-play`](https://busted-dice.vercel.app/how-to-play). The [`/fairness`](https://busted-dice.vercel.app/fairness) page explains the confidentiality in plain language, with links to verify it.
 
 ---
 
@@ -252,7 +252,7 @@ More detail: [`docs/architecture.md`](docs/architecture.md).
 
 | Service                            | Used for                                                                                                                                                                                   |
 | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| [Vercel](https://vercel.com)       | Hosting the website: `main` is production (https://busted-game.vercel.app); `staging` is a protected test site (https://busted-game-staging.vercel.app); every pull request gets a preview |
+| [Vercel](https://vercel.com)       | Hosting the website: `main` is production (https://busted-dice.vercel.app); `staging` is a protected test site (https://busted-game-staging.vercel.app); every pull request gets a preview |
 | [Alchemy](https://www.alchemy.com) | Sepolia RPC for the website and the computer                                                                                                                                               |
 | Zama relayer                       | Encrypted inputs and decryption on Sepolia                                                                                                                                                 |
 | GitHub Actions                     | CI on every pull request: format, comments, plain-language copy, lint, typecheck, tests, contract coverage, Slither, upgrade safety, production build, smoke test, gitleaks secret scan    |
@@ -283,7 +283,7 @@ Every function, event, error and encrypted value is listed in [`docs/contracts.m
 
 ## 7. Run it locally (port 3002)
 
-You can play the live game at **https://busted-game.vercel.app** without installing anything. To run it on your own machine:
+You can play the live game at **https://busted-dice.vercel.app** without installing anything. To run it on your own machine:
 
 ### 7.1 What you need
 
