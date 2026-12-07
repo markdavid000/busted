@@ -1,5 +1,5 @@
 import { AppHeader } from "@/components/layout/app-header";
-import { StreetBackdrop } from "@/components/shared/street-backdrop";
+import { StreetBackdrop } from "@/components/shared/street-backdrop/street-backdrop";
 import { WelcomeGate } from "@/features/account";
 import { Providers } from "../providers";
 

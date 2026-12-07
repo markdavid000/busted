@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { ScreenControls } from "@/components/shared/screen-controls";
-import { StreetBackdrop } from "@/components/shared/street-backdrop";
+import { StreetBackdrop } from "@/components/shared/street-backdrop/street-backdrop";
 import { Hero } from "@/features/landing";
 import { DemoGame } from "@/features/table";
 import { siteConfig } from "@/config/site";
