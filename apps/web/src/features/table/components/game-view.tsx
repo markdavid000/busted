@@ -26,7 +26,7 @@ import { RoundBadge } from "./round-badge";
 import { RoundHistory, RoundHistoryList } from "./round-history";
 import { TurnBanner } from "./turn-banner";
 import { RevealCard } from "./reveal-card";
-import { sameAddress } from "@/lib/address";
+import { sameAddress } from "@busted/game";
 import { workingLabel } from "@/hooks/use-action";
 import { routes } from "@/config/routes";
 

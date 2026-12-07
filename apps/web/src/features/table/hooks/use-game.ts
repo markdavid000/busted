@@ -12,7 +12,16 @@ import { usePlayerProfiles } from "@/hooks/use-player-profiles";
 import { useForgetMyTable } from "@/hooks/use-my-table-id";
 import { useSendMove } from "@/hooks/use-send-move";
 import { isComputerPlayer } from "@/lib/computer-players";
-import { bidChance, bidRisk, type Bid, isValidFace, quickPicks } from "@busted/game";
+import {
+  GAME_CLOCK_MS,
+  WILD_FACE,
+  bidChance,
+  bidRisk,
+  type Bid,
+  isValidFace,
+  quickPicks,
+  sameAddress,
+} from "@busted/game";
 import { tableCopy } from "../copy";
 import type { GameEnding } from "../lib/game-end";
 import { gameLine } from "../lib/game-line";
@@ -30,15 +39,12 @@ import { useTableKeeper } from "./use-table-keeper";
 import { useWorkingNotice } from "./use-working-notice";
 import { revealNotice } from "../lib/reveal-notice";
 import { useMyAddress } from "@/hooks/use-my-address";
-import { sameAddress } from "@/lib/address";
 
 const TICK_MS = 1_000;
 const TURN_GRACE_MS = 15_000;
 const TIME_LOW_MS = 10_000;
-const GAME_CLOCK_MS = 15 * 60 * 1000;
 const RESULT_SHOWN_MS = 6_000;
 const TURN_SHOWN_MS = 60_000;
-const WILD_FACE = 1;
 const LAST_REVEAL_WAIT_MS = 3_000;
 const RESULT_WAIT_MS = 6_000;
 

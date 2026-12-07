@@ -1,6 +1,5 @@
-import type { Table } from "@busted/game";
+import { type Table, sameAddress } from "@busted/game";
 import { isComputerPlayer } from "@/lib/computer-players";
-import { sameAddress } from "@/lib/address";
 
 export interface LiveGame {
   id: bigint;

@@ -1,8 +1,5 @@
 import { tableCopy } from "../copy";
-import { type Table, notReady } from "@busted/game";
-import { sameAddress } from "@/lib/address";
-
-const MIN_PLAYERS = 2;
+import { MIN_PLAYERS, type Table, notReady, sameAddress } from "@busted/game";
 
 export type Role = "host" | "guest" | "visitor";
 

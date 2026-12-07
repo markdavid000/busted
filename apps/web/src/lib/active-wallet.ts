@@ -1,4 +1,4 @@
-import { sameAddress } from "./address";
+import { sameAddress } from "@busted/game";
 
 interface WalletLike {
   address: string;

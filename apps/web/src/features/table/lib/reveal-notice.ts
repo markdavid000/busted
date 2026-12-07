@@ -1,5 +1,5 @@
 import { tableCopy } from "../copy";
-import { sameAddress } from "@/lib/address";
+import { sameAddress } from "@busted/game";
 
 interface CalledBid {
   bidder: string | null;

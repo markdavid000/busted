@@ -5,7 +5,7 @@ import { getAddress } from "viem";
 import { usePublicClient, useWatchContractEvent } from "wagmi";
 import { contracts, gameChain } from "@/config/chain";
 import { usePageVisible } from "@/hooks/use-page-visible";
-import { sameAddress } from "@/lib/address";
+import { sameAddress } from "@busted/game";
 import { seeBlock } from "@/lib/block-clock";
 import { notify } from "@/lib/notify";
 import { plainName } from "@/lib/player-tag";

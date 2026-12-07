@@ -1,4 +1,4 @@
-import { sameAddress } from "@/lib/address";
+import { sameAddress } from "@busted/game";
 
 export interface HistoryEvent {
   eventName: string;

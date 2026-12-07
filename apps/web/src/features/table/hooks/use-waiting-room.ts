@@ -26,7 +26,14 @@ import { tableCopy } from "../copy";
 import { useComputerArrival } from "./use-computer-arrival";
 import { computerSatAt, rememberComputerAt } from "../lib/remembered-computer";
 import { type Role, nextStep } from "../lib/next-step";
-import { COMPUTER_WAIT_MS, type Table, freeSeats, notReady } from "@busted/game";
+import {
+  COMPUTER_WAIT_MS,
+  MIN_PLAYERS,
+  type Table,
+  freeSeats,
+  notReady,
+  sameAddress,
+} from "@busted/game";
 import { useInviteCode } from "./use-invite-code";
 import { useLinkInvite } from "./use-link-invite";
 import { isNotTableRead, useTable } from "./use-table";
@@ -34,11 +41,9 @@ import { useTableEvents } from "./use-table-events";
 import { useWorkingNotice } from "./use-working-notice";
 import { useTableKeeper } from "./use-table-keeper";
 import { useMyAddress } from "@/hooks/use-my-address";
-import { sameAddress } from "@/lib/address";
 import { routes } from "@/config/routes";
 
 const TICK_MS = 1_000;
-const MIN_PLAYERS = 2;
 
 function roleOf(table: Table, me: string | undefined): Role {
   const seat = table.seats.find((entry) => sameAddress(entry.player, me));

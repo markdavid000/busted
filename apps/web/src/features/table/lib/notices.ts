@@ -1,6 +1,6 @@
 import { isComputerPlayer } from "@/lib/computer-players";
 import { tableCopy } from "../copy";
-import { sameAddress } from "@/lib/address";
+import { sameAddress } from "@busted/game";
 
 export interface TableEvent {
   eventName: string;

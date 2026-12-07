@@ -1,7 +1,6 @@
 import type { GameEnding } from "./game-end";
 import { potOf, shareOf } from "./payout";
-import type { Table } from "@busted/game";
-import { sameAddress } from "@/lib/address";
+import { type Table, sameAddress } from "@busted/game";
 
 export interface FoundGame {
   id: bigint;
