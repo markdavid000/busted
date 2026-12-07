@@ -1,4 +1,5 @@
 import { PublicHeader } from "@/components/layout/public-header";
+import { Disclaimer } from "@/components/shared/disclaimer";
 import { StreetBackdrop } from "@/components/shared/street-backdrop/street-backdrop";
 
 export default function LearnLayout({ children }: LayoutProps<"/">) {
@@ -13,6 +14,7 @@ export default function LearnLayout({ children }: LayoutProps<"/">) {
       >
         {children}
       </main>
+      <Disclaimer className="shrink-0 px-4 pb-3" />
     </div>
   );
 }

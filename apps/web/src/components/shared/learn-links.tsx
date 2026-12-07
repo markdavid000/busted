@@ -1,6 +1,7 @@
 import { cn } from "cn";
 import Link from "next/link";
 import { sharedCopy } from "./copy";
+import { Disclaimer } from "./disclaimer";
 import { TileLink } from "./tile-link";
 import { routes } from "@/config/routes";
 
@@ -26,6 +27,7 @@ export function LearnLinks({ className }: LearnLinksProps) {
       >
         {sharedCopy.privacy}
       </Link>
+      <Disclaimer className="basis-full" />
     </nav>
   );
 }
