@@ -4,7 +4,7 @@ import type { TableEvent } from "./notices";
 
 type BluffAbi = typeof bluffAbi;
 
-export type BluffEventName = ContractEventName<BluffAbi>;
+type BluffEventName = ContractEventName<BluffAbi>;
 
 export type BluffEventArgs<Name extends BluffEventName> = ContractEventArgsFromTopics<
   BluffAbi,

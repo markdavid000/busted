@@ -3,7 +3,7 @@ import type { Vector } from "@/lib/dice-geometry";
 
 export type SeatColor = "red" | "green" | "yellow" | "blue";
 
-export type Side = "bottom" | "left" | "top" | "right";
+type Side = "bottom" | "left" | "top" | "right";
 
 export type Corner = "near-left" | "far-left" | "far-right" | "near-right";
 

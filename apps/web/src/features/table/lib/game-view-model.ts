@@ -26,7 +26,7 @@ export function revealSnapshot(table: Table, seenAt: bigint): RevealSnapshot {
   };
 }
 
-export interface RevealRow {
+interface RevealRow {
   seat: number;
   name: string;
   isMe: boolean;
