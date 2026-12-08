@@ -112,8 +112,8 @@ importers:
         specifier: 5.107.1
         version: 5.107.1(@types/react@19.3.3)(react@19.3.1)
       '@zama-fhe/react-sdk':
-        specifier: 3.7.2
-        version: 3.7.2(2e6fb547cf4cca13ad020fa8e93079cf)
+        specifier: 3.9.2
+        version: 3.9.2(2e6fb547cf4cca13ad020fa8e93079cf)
       '@zama-fhe/sdk':
         specifier: 3.7.2
         version: 3.7.2(@tanstack/query-core@5.107.1)(ethers@6.17.0(bufferutil@4.2.0)(utf-8-validate@5.0.10))(typescript@5.9.3)(viem@2.57.17(bufferutil@4.2.0)(typescript@5.9.3)(utf-8-validate@5.0.10)(zod@3.25.76))
@@ -4060,12 +4060,12 @@ packages:
   '@x402/evm@2.32.0':
     resolution: {integrity: sha512-dgsBYsUGs2Qem2NVV5QkhpyWJ4dssigE4LJ662LKcN1+9PKxBbX2Q5l2dpzkmHmXXzUoyapG5yBkYhMkckRZ7Q==}
 
-  '@zama-fhe/react-sdk@3.7.2':
-    resolution: {integrity: sha512-w0wn7v3IxR0GrwF0v8o63wTKh53REIsJw2oR+lvZcYgImTc6NjRGfrKCDdfAS6VyC34BxVYX7foD6kHYXaeE5A==}
+  '@zama-fhe/react-sdk@3.9.2':
+    resolution: {integrity: sha512-3gN9fkvCypHmhghbpKK/eS41PQ1JiikY5zJGzUZ5mucD/Qu3QAZozhv7F5q+MVhdZGJD1r2H16LZwKhe6iqxlQ==}
     engines: {node: '>=22'}
     peerDependencies:
       '@tanstack/react-query': '>=5'
-      '@zama-fhe/sdk': ^3.7.2
+      '@zama-fhe/sdk': ^3.9.2
       react: '>=18'
       viem: '>=2'
       wagmi: '>=2'
@@ -13310,7 +13310,7 @@ snapshots:
       - typescript
       - utf-8-validate
 
-  '@zama-fhe/react-sdk@3.7.2(2e6fb547cf4cca13ad020fa8e93079cf)':
+  '@zama-fhe/react-sdk@3.9.2(2e6fb547cf4cca13ad020fa8e93079cf)':
     dependencies:
       '@tanstack/react-query': 5.107.1(@types/react@19.3.3)(react@19.3.1)
       '@zama-fhe/sdk': 3.7.2(@tanstack/query-core@5.107.1)(ethers@6.17.0(bufferutil@4.2.0)(utf-8-validate@5.0.10))(typescript@5.9.3)(viem@2.57.17(bufferutil@4.2.0)(typescript@5.9.3)(utf-8-validate@5.0.10)(zod@3.25.76))
