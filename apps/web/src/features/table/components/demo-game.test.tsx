@@ -5,6 +5,8 @@ import { tableCopy } from "../copy";
 import type { DemoStep } from "../hooks/use-demo-round";
 import { DemoGame } from "./demo-game";
 
+let phone = false;
+vi.mock("@/hooks/use-media-query", () => ({ useMediaQuery: () => phone }));
 vi.mock("@/hooks/use-calm-motion", () => ({ useCalmMotion: () => false }));
 vi.mock("@/hooks/use-sound", () => ({ useSound: () => ({ play: vi.fn(), stop: vi.fn() }) }));
 vi.mock("@/hooks/use-theme-colors", () => ({ useThemeColors: () => null }));
@@ -138,6 +140,14 @@ describe("DemoGame", () => {
     expect(
       screen.getByRole("img", { name: tableCopy.faceWords[2], hidden: true })
     ).toBeInTheDocument();
+  });
+
+  it("keeps your shown dice the same size as everyone's hidden dice on a phone held sideways", () => {
+    phone = true;
+    show("bid1");
+    const own = screen.getByRole("img", { name: tableCopy.faceWords[4], hidden: true });
+    expect(own.firstElementChild?.className).toContain("phone:size-5");
+    phone = false;
   });
 
   it("raises the bid each turn, then you call the bluff", () => {

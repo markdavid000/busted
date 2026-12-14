@@ -51,7 +51,7 @@ export function CreateTableDialog({
       <DialogContent>
         <PatternFrame roomy>
           <form
-            className="flex flex-col gap-8"
+            className="flex flex-col gap-8 phone:gap-4"
             onSubmit={(event) => {
               event.preventDefault();
               onCreate(form.seatCount, form.isPrivate);
@@ -60,15 +60,17 @@ export function CreateTableDialog({
             <DialogTitle>{lobbyCopy.createTitle}</DialogTitle>
             <DialogDescription className="sr-only">{lobbyCopy.createTable}</DialogDescription>
             <fieldset role="radiogroup" className="flex flex-col gap-3" disabled={working}>
-              <legend className="mb-3 font-game text-lg">{lobbyCopy.seats}</legend>
-              <div className="flex flex-wrap gap-3">
+              <legend className="mb-3 font-game text-lg phone:mb-1.5 phone:text-base">
+                {lobbyCopy.seats}
+              </legend>
+              <div className="flex flex-wrap gap-3 phone:flex-nowrap phone:gap-2">
                 {SEAT_COUNTS.map((count) => {
                   const checked = form.seatCount === count;
                   return (
                     <label
                       key={count}
                       className={cn(
-                        "flex cursor-pointer flex-col gap-0.5 rounded-xl border-2 px-5 py-3 select-none has-focus-visible:ring-4 has-focus-visible:ring-ring/60",
+                        "flex cursor-pointer flex-col gap-0.5 rounded-xl border-2 px-5 py-3 select-none has-focus-visible:ring-4 has-focus-visible:ring-ring/60 phone:flex-1 phone:px-3 phone:py-2",
                         checked
                           ? "border-seat-yellow-edge bg-seat-yellow text-seat-yellow-foreground"
                           : "border-tile-edge/50 bg-tile text-tile-foreground"

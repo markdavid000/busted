@@ -57,6 +57,24 @@ describe("ResultsCard", () => {
     expect(screen.queryByRole("button", { name: /join/i })).not.toBeInTheDocument();
   });
 
+  it("puts the final dice beside the result and buttons on a phone held sideways", () => {
+    render(
+      <ResultsCard
+        game={gameView({
+          table: finished(),
+          end: { status: "ready", reason: "last-standing", winners: [ME] },
+          winnerNames: [tableCopy.you],
+          iWon: true,
+        })}
+      />
+    );
+    const dice = screen.getByRole("heading", { name: tableCopy.finalDice }).closest("section");
+    expect(dice?.className).toContain("phone:col-start-2");
+    expect(screen.getByRole("heading", { name: tableCopy.youWin }).className).toContain(
+      "phone:col-start-1"
+    );
+  });
+
   it("tells the player they won, not their own name, and lists everyone's dice", () => {
     render(
       <ResultsCard

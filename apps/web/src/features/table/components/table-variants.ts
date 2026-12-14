@@ -15,20 +15,34 @@ export const seatSlotVariants = cva("", {
   },
 });
 
-export const badgeVariants = cva("inline-flex h-12 items-center rounded-2xl border-2", {
+export const phoneSeatSlotVariants = cva("", {
   variants: {
-    tone: {
-      wooden:
-        "border-board-edge bg-board text-cowrie shadow-[inset_0_1px_0_rgb(255_255_255/0.15),0_4px_0_0_var(--color-board-edge),0_8px_14px_-6px_rgb(0_0_0/0.4)]",
-      urgent:
-        "border-[color-mix(in_oklab,var(--destructive)_65%,black)] bg-destructive text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.25),0_4px_0_0_color-mix(in_oklab,var(--destructive)_65%,black),0_8px_14px_-6px_rgb(0_0_0/0.4)]",
+    side: {
+      top: "phone:col-start-1 phone:row-start-1 phone:justify-self-start",
+      left: "phone:col-start-1 phone:row-start-2 phone:justify-self-start",
+      right: "phone:col-start-3 phone:row-start-1 phone:justify-self-start",
+      bottom: "phone:col-start-3 phone:row-start-2 phone:justify-self-start",
     },
   },
-  defaultVariants: { tone: "wooden" },
 });
 
+export const badgeVariants = cva(
+  "inline-flex h-12 items-center rounded-2xl border-2 phone:h-8 phone:rounded-xl",
+  {
+    variants: {
+      tone: {
+        wooden:
+          "border-board-edge bg-board text-cowrie shadow-[inset_0_1px_0_rgb(255_255_255/0.15),0_4px_0_0_var(--color-board-edge),0_8px_14px_-6px_rgb(0_0_0/0.4)]",
+        urgent:
+          "border-[color-mix(in_oklab,var(--destructive)_65%,black)] bg-destructive text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.25),0_4px_0_0_color-mix(in_oklab,var(--destructive)_65%,black),0_8px_14px_-6px_rgb(0_0_0/0.4)]",
+      },
+    },
+    defaultVariants: { tone: "wooden" },
+  }
+);
+
 export const badgeLabelVariants = cva(
-  "text-[0.6rem] font-bold tracking-wider uppercase opacity-80"
+  "text-[0.6rem] font-bold tracking-wider uppercase opacity-80 phone:text-[0.5rem]"
 );
 
 export const historySlipVariants = cva(

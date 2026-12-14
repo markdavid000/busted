@@ -12,7 +12,11 @@ interface FacePickerProps {
 
 export function FacePicker({ faces, chosen, onChoose, disabled = false }: FacePickerProps) {
   return (
-    <div role="radiogroup" aria-label={accountCopy.faceLabel} className="grid grid-cols-6 gap-2">
+    <div
+      role="radiogroup"
+      aria-label={accountCopy.faceLabel}
+      className="grid grid-cols-6 gap-2 phone:max-w-[21rem] phone:gap-1.5"
+    >
       {faces.map((face) => {
         const selected = chosen === face;
         return (

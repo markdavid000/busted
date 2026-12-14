@@ -21,5 +21,9 @@ export const sharedCopy = {
   howToPlay: "How to play",
   whyFair: "Why it's fair",
   privacy: "Privacy",
+  menu: "Menu",
+  closeMenu: "Close the menu",
+  turnTitle: "Abeg, turn your phone sideways",
+  turnBody: "The table needs the whole width. Turn your phone and we'll carry on from here.",
   disclaimer: "This project is not audited, endorsed or operated by Zama. Use at your own risk.",
 } as const;
