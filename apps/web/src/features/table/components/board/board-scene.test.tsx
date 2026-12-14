@@ -15,6 +15,8 @@ vi.mock("@react-three/fiber", async (importOriginal) => ({
     return null;
   },
 }));
+let phone = false;
+vi.mock("@/hooks/use-media-query", () => ({ useMediaQuery: () => phone }));
 vi.mock("../../lib/dice-textures", () => ({ dieFaceTexture: () => new Texture() }));
 
 const COLORS = new Proxy({}, { get: () => "#808080" }) as ComponentProps<
@@ -32,6 +34,7 @@ const props = {
 
 afterEach(() => {
   canvas = {};
+  phone = false;
 });
 
 describe("BoardScene", () => {
@@ -40,9 +43,16 @@ describe("BoardScene", () => {
     expect(canvas.frameloop).toBe("demand");
   });
 
-  it("keeps the drawing sharp without drawing more pixels than a phone needs", () => {
+  it("keeps the drawing sharp on a laptop without drawing more pixels than it needs", () => {
     render(<BoardScene {...props} />);
     expect(canvas.dpr).toEqual([1, 1.5]);
+  });
+
+  it("draws at the phone's full sharpness, since the board is small there", () => {
+    phone = true;
+    render(<BoardScene {...props} />);
+    expect(canvas.dpr).toEqual([1, 3]);
+    phone = false;
   });
 
   it("draws nothing at all while paused", () => {

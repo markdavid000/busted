@@ -82,9 +82,9 @@ export function Lobby({ greeting }: LobbyProps) {
                   </Appear>
                 </div>
               </div>
-              <div className="flex flex-col gap-5 py-6 phone:col-start-2 phone:gap-3 phone:py-0">
+              <div className="flex flex-col gap-5 py-6 phone:[container-type:inline-size] phone:col-start-2 phone:gap-3 phone:py-0">
                 <BuyInPicker value={lobby.buyIn} onChange={lobby.chooseBuyIn} disabled={busy} />
-                <div className="flex flex-wrap gap-3 phone:flex-nowrap phone:gap-2 phone:[&_button]:px-3 phone:[&_button]:text-sm">
+                <div className="flex flex-wrap gap-3 @max-[30rem]:gap-1.5 phone:flex-nowrap phone:gap-2 @max-[30rem]:[&_button]:px-2 @max-[30rem]:[&_button]:text-xs phone:[&_button]:px-3 phone:[&_button]:text-sm @max-[30rem]:[&_img]:size-4">
                   <ActionButton
                     tone="blue"
                     icon="plus"

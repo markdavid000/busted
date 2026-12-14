@@ -24,14 +24,14 @@ export function BuyInPicker({ value, onChange, disabled }: BuyInPickerProps) {
       <legend className="mb-2 font-game text-lg phone:mb-1 phone:text-base">
         {lobbyCopy.buyIn}
       </legend>
-      <div className="flex flex-wrap gap-2 phone:gap-1.5">
+      <div className="flex flex-wrap gap-2 @max-[22rem]:gap-1 phone:gap-1.5">
         {BUY_INS.map((buyIn) => {
           const checked = buyIn === value;
           return (
             <label
               key={buyIn.toString()}
               className={cn(
-                "flex cursor-pointer items-center gap-1.5 rounded-xl border-2 px-3 py-2 font-game text-base transition-[translate,box-shadow] select-none phone:min-h-10 phone:gap-1 phone:px-2.5 phone:py-1 phone:text-sm phone:whitespace-nowrap",
+                "flex cursor-pointer items-center gap-1.5 rounded-xl border-2 px-3 py-2 font-game text-base transition-[translate,box-shadow] select-none @max-[22rem]:px-2 @max-[22rem]:text-xs phone:min-h-10 phone:gap-1 phone:px-2.5 phone:py-1 phone:text-sm phone:whitespace-nowrap",
                 "has-focus-visible:ring-4 has-focus-visible:ring-ring/60",
                 checked
                   ? "translate-y-0.5 border-seat-yellow-edge bg-seat-yellow text-seat-yellow-foreground shadow-[0_2px_0_0_var(--color-seat-yellow-edge)]"

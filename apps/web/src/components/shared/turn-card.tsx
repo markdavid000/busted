@@ -26,13 +26,13 @@ export function TurnCard() {
       role="dialog"
       aria-modal="true"
       aria-labelledby={TITLE_ID}
-      className="fixed inset-0 z-[100] hidden flex-col items-center justify-center overflow-hidden bg-background px-6 phone-upright:flex"
+      className="fixed inset-0 z-[100] hidden flex-col items-center justify-center overflow-hidden bg-background px-6 phone-upright:flex phone-upright:justify-start phone-upright:overflow-y-auto phone-upright:py-6"
     >
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 glow-backdrop" />
       <PatternBackdrop className="-z-10 text-pattern opacity-[0.07]" />
       <PatternBand className="absolute inset-x-0 top-0 h-3 w-full" />
       <PatternFrame
-        className="w-full max-w-sm"
+        className="w-full max-w-sm phone-upright:my-auto phone-upright:shrink-0"
         bodyClassName="flex flex-col items-center gap-4 px-6 py-6 text-center"
       >
         <TippingPhone />

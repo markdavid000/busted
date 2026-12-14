@@ -3,7 +3,9 @@
 import { ContactShadows, OrbitControls } from "@react-three/drei";
 import { Canvas } from "@react-three/fiber";
 import { useEffect } from "react";
+import { PHONE_GAME_QUERY, PHONE_UPRIGHT_QUERY } from "@/config/phone";
 import { useCalmMotion } from "@/hooks/use-calm-motion";
+import { useMediaQuery } from "@/hooks/use-media-query";
 import type { ThemeColors } from "@/hooks/use-theme-colors";
 import type { ThrowState } from "../../hooks/use-dice-throw";
 import { cupMotion } from "../../lib/cup-motion";
@@ -15,6 +17,9 @@ import { Pot } from "./scene/pot";
 import { RevealedRow } from "./scene/revealed-row";
 import { Seat } from "./scene/seat";
 import { ThrownDice } from "./scene/thrown-dice";
+
+const DESK_DPR: [number, number] = [1, 1.5];
+const PHONE_DPR: [number, number] = [1, 3];
 
 interface BoardSceneProps {
   colors: ThemeColors;
@@ -42,6 +47,9 @@ export function BoardScene({
   label,
 }: BoardSceneProps) {
   const calm = useCalmMotion();
+  const sideways = useMediaQuery(PHONE_GAME_QUERY);
+  const upright = useMediaQuery(PHONE_UPRIGHT_QUERY);
+  const sharpness: [number, number] = sideways || upright ? PHONE_DPR : DESK_DPR;
   const materials = diceMaterials(colors);
   const glowing = diceMaterials(colors, true);
   useEffect(
@@ -59,7 +67,7 @@ export function BoardScene({
       className="aspect-square w-full cursor-grab active:cursor-grabbing"
     >
       <Canvas
-        dpr={[1, 1.5]}
+        dpr={sharpness}
         frameloop={paused ? "never" : "demand"}
         camera={{ position: [0, 10.4, 8.2], fov: 38 }}
         onCreated={({ camera }) => camera.lookAt(0, 0, 0.35)}

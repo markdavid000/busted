@@ -112,7 +112,7 @@ export function WaitingRoom({ room }: WaitingRoomProps) {
   return (
     <div
       data-table-screen
-      className="flex max-h-full min-h-0 w-full max-w-4xl flex-1 flex-col items-center gap-4 overflow-hidden px-2 pt-1 pb-4 max-[40rem]:gap-2 max-[40rem]:px-0 max-[40rem]:pb-2 phone:relative phone:grid phone:max-w-none phone:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] phone:content-center phone:items-center phone:gap-x-6 phone:gap-y-3 phone:pb-1"
+      className="flex max-h-full min-h-0 w-full max-w-4xl flex-1 flex-col items-center gap-4 overflow-hidden px-2 pt-1 pb-4 max-[40rem]:gap-2 max-[40rem]:px-0 max-[40rem]:pb-2 phone:relative phone:grid phone:max-w-none phone:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] phone:content-center phone:items-center phone:gap-x-6 phone:gap-y-3 phone:overflow-y-auto phone:pb-1"
     >
       <MenuSheet className="absolute top-1 right-1 z-10" />
       {phone ? (

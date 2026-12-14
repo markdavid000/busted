@@ -13,12 +13,12 @@ interface SignInSceneProps {
 
 export function SignInScene({ next }: SignInSceneProps) {
   return (
-    <div className="relative isolate flex min-h-0 w-full flex-1 items-center justify-center overflow-hidden px-4 py-6 phone:py-2 phone:pr-[max(1rem,env(safe-area-inset-right))] phone:pl-[max(1.25rem,env(safe-area-inset-left))]">
+    <div className="relative isolate flex min-h-0 w-full flex-1 items-center justify-center overflow-hidden px-4 py-6 phone:min-h-full phone:flex-none phone:overflow-visible phone:py-2 phone:pr-[max(1rem,env(safe-area-inset-right))] phone:pl-[max(1.25rem,env(safe-area-inset-left))]">
       <div aria-hidden className="absolute inset-0 -z-20 glow-backdrop" />
       <PatternBackdrop className="-z-10 text-pattern opacity-[0.07]" />
       <ScreenControls className="absolute top-4 right-4 phone:hidden" />
       <MenuSheet className="absolute top-2 right-[max(0.75rem,env(safe-area-inset-right))] z-10" />
-      <div className="grid w-full max-w-6xl items-center gap-6 lg:grid-cols-[1.1fr_1fr] lg:gap-10 phone:h-full phone:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] phone:gap-5">
+      <div className="grid w-full max-w-6xl items-center gap-6 lg:grid-cols-[1.1fr_1fr] lg:gap-10 phone:min-h-full phone:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] phone:gap-5">
         <section
           aria-labelledby="welcome-title"
           className="flex flex-col gap-8 phone:h-full phone:justify-center phone:gap-4"
@@ -47,7 +47,7 @@ export function SignInScene({ next }: SignInSceneProps) {
           </div>
           <Disclaimer className="hidden text-left phone:block" />
         </section>
-        <div className="flex justify-center lg:justify-end phone:h-full phone:items-center phone:pr-12">
+        <div className="flex justify-center lg:justify-end phone:items-center phone:pr-12">
           <SignInPanel next={next} />
         </div>
       </div>
