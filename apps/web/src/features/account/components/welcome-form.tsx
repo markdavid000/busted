@@ -22,8 +22,8 @@ export function WelcomeForm() {
   const helpId = useId();
 
   return (
-    <div className="flex max-h-full w-full max-w-2xl flex-col items-center gap-4">
-      <div aria-hidden className="flex items-center justify-center gap-4 sm:gap-8">
+    <div className="flex max-h-full w-full max-w-2xl flex-col items-center gap-4 phone:max-w-3xl phone:gap-2">
+      <div aria-hidden className="flex items-center justify-center gap-4 sm:gap-8 phone:hidden">
         <AnimatePresence mode="popLayout" initial={false}>
           <motion.div
             key={welcome.avatar}
@@ -46,14 +46,14 @@ export function WelcomeForm() {
       </div>
       <PatternFrame className="min-h-0 w-full overflow-y-auto">
         <form
-          className="flex flex-col gap-5 py-1"
+          className="flex flex-col gap-5 py-1 phone:gap-3"
           onSubmit={(event) => {
             event.preventDefault();
             welcome.submit();
           }}
         >
           <div className="flex flex-col gap-1 text-center">
-            <h1 className="text-3xl sm:text-4xl">{accountCopy.welcomeHeading}</h1>
+            <h1 className="text-3xl sm:text-4xl phone:text-2xl">{accountCopy.welcomeHeading}</h1>
             <p className="text-sm text-muted-foreground sm:text-base">{accountCopy.welcomeIntro}</p>
           </div>
 

@@ -29,10 +29,12 @@ export function SignInPanel({ next }: SignInPanelProps) {
 
   return (
     <PatternFrame className="w-full max-w-md">
-      <div className="flex flex-col gap-5 py-2">
-        <h2 className="text-center text-4xl">{accountCopy.signInTitle}</h2>
-        <p className="text-center text-base text-muted-foreground">{accountCopy.signInIntro}</p>
-        <div className="flex flex-col gap-4" aria-busy={busy}>
+      <div className="flex flex-col gap-5 py-2 phone:gap-2 phone:py-0">
+        <h2 className="text-center text-4xl phone:text-2xl">{accountCopy.signInTitle}</h2>
+        <p className="text-center text-base text-muted-foreground phone:text-sm">
+          {accountCopy.signInIntro}
+        </p>
+        <div className="flex flex-col gap-4 phone:gap-2" aria-busy={busy}>
           {METHODS.map(({ method, label, tone, icon }) => (
             <ActionButton
               key={method}

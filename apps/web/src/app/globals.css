@@ -2,6 +2,11 @@
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
+@custom-variant phone {
+  @media (pointer: coarse) and (max-height: 500px) and (orientation: landscape) {
+    @slot;
+  }
+}
 @custom-variant calm {
   @media (prefers-reduced-motion: reduce) {
     @slot;

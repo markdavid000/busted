@@ -28,8 +28,8 @@ export function Lobby({ greeting }: LobbyProps) {
   const busy = sitDown.working;
 
   return (
-    <div className="mb-24 flex max-h-full min-h-0 w-full max-w-4xl flex-col">
-      <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-1 pb-2">
+    <div className="mb-24 flex max-h-full min-h-0 w-full max-w-4xl flex-col phone:mb-0">
+      <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-1 pb-2 phone:pb-0">
         {lobby.myTableId.status === "failed" ? (
           <ErrorState
             className="justify-center"
@@ -46,7 +46,7 @@ export function Lobby({ greeting }: LobbyProps) {
         ) : (
           <PatternFrame className="w-full">
             <div className="flex flex-col divide-y-2 divide-dashed divide-tile-edge/30">
-              <div className="flex flex-col gap-8 pb-7">
+              <div className="flex flex-col gap-8 pb-7 phone:gap-3 phone:pb-3">
                 {greeting}
                 <div className="flex flex-col gap-3">
                   <div className="flex flex-wrap justify-center gap-3">
@@ -82,7 +82,7 @@ export function Lobby({ greeting }: LobbyProps) {
                   </Appear>
                 </div>
               </div>
-              <div className="flex flex-col gap-5 py-6">
+              <div className="flex flex-col gap-5 py-6 phone:gap-3 phone:py-3">
                 <BuyInPicker value={lobby.buyIn} onChange={lobby.chooseBuyIn} disabled={busy} />
                 <div className="flex flex-wrap gap-3">
                   <ActionButton
@@ -105,7 +105,7 @@ export function Lobby({ greeting }: LobbyProps) {
                   />
                 </div>
               </div>
-              <div className="pt-6">
+              <div className="pt-6 phone:pt-3">
                 <JoinLinkForm
                   text={lobby.joinLink.text}
                   invalid={lobby.joinLink.invalid}
@@ -114,7 +114,7 @@ export function Lobby({ greeting }: LobbyProps) {
                   onSubmit={lobby.joinLink.submit}
                 />
               </div>
-              <LearnLinks className="pt-6" />
+              <LearnLinks className="pt-6 phone:pt-3" />
             </div>
           </PatternFrame>
         )}

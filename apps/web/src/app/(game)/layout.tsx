@@ -12,7 +12,7 @@ export default function GameLayout({ children }: LayoutProps<"/">) {
         <AppHeader />
         <main
           id="main"
-          className="flex min-h-0 flex-1 flex-col items-center justify-center px-4 py-4"
+          className="flex min-h-0 flex-1 flex-col items-center justify-center px-4 py-4 phone:justify-start phone:overflow-y-auto phone:py-1"
         >
           <WelcomeGate>{children}</WelcomeGate>
         </main>

@@ -116,7 +116,7 @@ export function GameView({ game }: GameViewProps) {
   );
 
   return (
-    <div className="relative flex max-h-full min-h-0 w-full max-w-[68rem] flex-1 flex-col items-center gap-2 overflow-hidden px-2 pt-1 pb-4 max-[40rem]:px-0">
+    <div className="relative flex max-h-full min-h-0 w-full max-w-[68rem] flex-1 flex-col items-center gap-2 overflow-hidden px-2 pt-1 pb-4 max-[40rem]:px-0 phone:gap-1 phone:pb-1">
       <h1 ref={headingRef} tabIndex={-1} className="sr-only">
         {tableCopy.tableName(table.id.toString())}
       </h1>
@@ -179,7 +179,7 @@ export function GameView({ game }: GameViewProps) {
           {bottomIndex >= 0 ? seatAt(bottomIndex, "tight") : null}
         </div>
       ) : (
-        <div className="grid min-h-0 w-full max-w-5xl flex-1 grid-cols-[minmax(4.5rem,auto)_minmax(0,1fr)_minmax(4.5rem,auto)] grid-rows-[auto_minmax(0,1fr)_auto] items-center gap-x-2 gap-y-1">
+        <div className="grid min-h-0 w-full max-w-5xl flex-1 grid-cols-[minmax(4.5rem,auto)_minmax(0,1fr)_minmax(4.5rem,auto)] grid-rows-[auto_minmax(0,1fr)_auto] items-center gap-x-2 gap-y-1 phone:grid-cols-[auto_minmax(0,1fr)_auto] phone:grid-rows-2 phone:gap-x-4">
           {layout.map((placement, index) =>
             seats[index] ? (
               <div key={placement.side} className={seatSlotVariants({ side: placement.side })}>
@@ -187,7 +187,9 @@ export function GameView({ game }: GameViewProps) {
               </div>
             ) : null
           )}
-          <div className="col-start-2 row-start-2 flex h-full min-h-0">{board}</div>
+          <div className="col-start-2 row-start-2 flex h-full min-h-0 phone:row-span-2 phone:row-start-1">
+            {board}
+          </div>
         </div>
       )}
       <Dialog open={historyOpen} onOpenChange={setHistoryOpen}>
