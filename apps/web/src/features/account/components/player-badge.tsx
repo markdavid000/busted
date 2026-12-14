@@ -130,8 +130,8 @@ export function PlayerBadge() {
               </ActionButton>
             </div>
           ) : (
-            <div className="flex flex-col items-center gap-6 text-center">
-              <Avatar src={player.avatarSrc} size={112} />
+            <div className="flex flex-col items-center gap-6 text-center phone:gap-3">
+              <Avatar src={player.avatarSrc} size={112} className="phone:size-16" />
               <DialogTitle>{player.name}</DialogTitle>
               <div className="flex flex-wrap justify-center gap-3">
                 <ActionButton tone="green" icon="chat-bubble" onClick={profile.editName}>

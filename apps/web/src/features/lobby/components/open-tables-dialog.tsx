@@ -49,9 +49,9 @@ export function OpenTablesDialog({
             </div>
             {openTables.status === "ready" ? (
               openTables.tables.length === 0 ? (
-                <div className="flex flex-col items-center gap-6 py-4 text-center">
+                <div className="flex flex-col items-center gap-6 py-4 text-center phone:gap-3 phone:py-1">
                   <EmptyTablesArt className="w-full max-w-sm phone:max-w-[11rem]" />
-                  <p className="font-game text-2xl">{lobbyCopy.noOpenTables}</p>
+                  <p className="font-game text-2xl phone:text-lg">{lobbyCopy.noOpenTables}</p>
                   <div className="flex flex-wrap justify-center gap-3">
                     <ActionButton
                       tone="red"

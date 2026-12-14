@@ -18,7 +18,7 @@ export function SignInScene({ next }: SignInSceneProps) {
       <PatternBackdrop className="-z-10 text-pattern opacity-[0.07]" />
       <ScreenControls className="absolute top-4 right-4 phone:hidden" />
       <MenuSheet className="absolute top-2 right-[max(0.75rem,env(safe-area-inset-right))] z-10" />
-      <div className="grid w-full max-w-6xl items-center gap-6 lg:grid-cols-[1.1fr_1fr] lg:gap-10 phone:h-full phone:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] phone:gap-6">
+      <div className="grid w-full max-w-6xl items-center gap-6 lg:grid-cols-[1.1fr_1fr] lg:gap-10 phone:h-full phone:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] phone:gap-5">
         <section
           aria-labelledby="welcome-title"
           className="flex flex-col gap-8 phone:h-full phone:justify-center phone:gap-4"
@@ -32,7 +32,7 @@ export function SignInScene({ next }: SignInSceneProps) {
               >
                 {accountCopy.welcomeTitle}
               </h1>
-              <p className="font-game text-xl sm:text-2xl phone:text-lg">
+              <p className="font-game text-xl sm:text-2xl phone:text-base phone:whitespace-nowrap">
                 {accountCopy.welcomeTagline}
               </p>
             </div>
