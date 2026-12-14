@@ -8,6 +8,7 @@ import { Cowrie } from "@/components/shared/cowrie";
 import { GameIcon } from "@/components/shared/game-icon";
 import { TileLink } from "@/components/shared/tile-link";
 import { cn } from "cn";
+import { PHONE_GAME_QUERY } from "@/config/phone";
 import { useMediaQuery } from "@/hooks/use-media-query";
 import { useSoundOn } from "@/hooks/use-sound-on";
 import { useThemeColors } from "@/hooks/use-theme-colors";
@@ -53,6 +54,7 @@ export function GameView({ game }: GameViewProps) {
   const wide = useMediaQuery(WIDE);
   const small = useMediaQuery(SMALL);
   const phone = useMediaQuery(PHONE_LAYOUT_QUERY);
+  const sideways = useMediaQuery(PHONE_GAME_QUERY);
   const [historyOpen, setHistoryOpen] = useState(false);
   const [cardUp, setCardUp] = useState(false);
   if (game.reveal !== null && !cardUp) setCardUp(true);
@@ -93,6 +95,7 @@ export function GameView({ game }: GameViewProps) {
         holdDice={game.boardRevealed || cardUp}
         size={size}
         bidSide={bidSide}
+        layout={sideways ? "centered" : "stacked"}
       />
     );
   };
@@ -117,11 +120,11 @@ export function GameView({ game }: GameViewProps) {
   );
 
   return (
-    <div className="relative flex max-h-full min-h-0 w-full max-w-[68rem] flex-1 flex-col items-center gap-2 overflow-hidden px-2 pt-1 pb-4 max-[40rem]:px-0 phone:gap-1 phone:pb-1">
+    <div className="relative flex max-h-full min-h-0 w-full max-w-[68rem] flex-1 flex-col items-center gap-2 overflow-hidden px-2 pt-1 pb-4 max-[40rem]:px-0 phone:grid phone:max-w-none phone:grid-cols-[minmax(0,1fr)_18rem] phone:grid-rows-[auto_auto_minmax(0,1fr)] phone:items-start phone:gap-x-4 phone:gap-y-1 phone:pb-1">
       <h1 ref={headingRef} tabIndex={-1} className="sr-only">
         {tableCopy.tableName(table.id.toString())}
       </h1>
-      <div className="flex w-full items-center justify-between gap-3 pb-1 text-sm max-[40rem]:gap-2 min-[68rem]:pr-8">
+      <div className="flex w-full items-center justify-between gap-3 pb-1 text-sm max-[40rem]:gap-2 min-[68rem]:pr-8 phone:col-span-2 phone:pb-0">
         <span className="flex min-w-0 items-center gap-2">
           <RoundBadge
             round={table.round}
@@ -180,7 +183,7 @@ export function GameView({ game }: GameViewProps) {
           {bottomIndex >= 0 ? seatAt(bottomIndex, "tight") : null}
         </div>
       ) : (
-        <div className="grid min-h-0 w-full max-w-5xl flex-1 grid-cols-[minmax(4.5rem,auto)_minmax(0,1fr)_minmax(4.5rem,auto)] grid-rows-[auto_minmax(0,1fr)_auto] items-center gap-x-2 gap-y-1 phone:grid-cols-[auto_minmax(0,1fr)_auto] phone:grid-rows-2 phone:gap-x-4">
+        <div className="grid min-h-0 w-full max-w-5xl flex-1 grid-cols-[minmax(4.5rem,auto)_minmax(0,1fr)_minmax(4.5rem,auto)] grid-rows-[auto_minmax(0,1fr)_auto] items-center gap-x-2 gap-y-1 phone:col-start-1 phone:row-span-2 phone:row-start-2 phone:h-full phone:grid-cols-[auto_minmax(0,1fr)_auto] phone:grid-rows-2 phone:gap-x-4">
           {layout.map((placement, index) =>
             seats[index] ? (
               <div
@@ -190,7 +193,11 @@ export function GameView({ game }: GameViewProps) {
                   phoneSeatSlotVariants({ side: placement.side })
                 )}
               >
-                {seatAt(index, "full", placement.side === "right" ? "left" : "right")}
+                {seatAt(
+                  index,
+                  sideways ? "compact" : "full",
+                  placement.side === "right" ? "left" : "right"
+                )}
               </div>
             ) : null
           )}
@@ -215,8 +222,12 @@ export function GameView({ game }: GameViewProps) {
       <span role="alert" className="sr-only">
         {game.myTurn && game.turnLow ? tableCopy.timeLow : ""}
       </span>
-      <TurnBanner line={table.status === "playing" ? game.line : null} quiet={game.myTurn} />
-      <Appear show={controlsShown}>
+      <TurnBanner
+        line={table.status === "playing" ? game.line : null}
+        quiet={game.myTurn}
+        className="phone:col-start-2 phone:row-start-2"
+      />
+      <Appear show={controlsShown} className="phone:col-start-2 phone:row-start-3 phone:w-72">
         <BidControl
           actionRef={actionRef}
           compact={small || phone}

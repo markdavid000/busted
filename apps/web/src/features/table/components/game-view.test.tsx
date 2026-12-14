@@ -17,15 +17,23 @@ vi.mock("../hooks/use-game-board", () => ({
 }));
 let small = false;
 let phone = false;
+let sideways = false;
 vi.mock("@/hooks/use-media-query", () => ({
   useMediaQuery: (query: string) =>
-    query.includes("40rem") ? phone : query.includes("max-") ? small : wide,
+    query.includes("pointer: coarse")
+      ? sideways
+      : query.includes("40rem")
+        ? phone
+        : query.includes("max-")
+          ? small
+          : wide,
 }));
 
 beforeEach(() => {
   wide = false;
   small = false;
   phone = false;
+  sideways = false;
   waitingForDice = false;
   play.mockClear();
 });
@@ -33,6 +41,16 @@ beforeEach(() => {
 const playing = (buyIn = 0n) => aTable({ status: "playing", buyIn, round: 3 });
 
 describe("GameView", () => {
+  it("gives each seat a compact picture with the name and dice on one line on a phone held sideways", () => {
+    sideways = true;
+    render(<GameView game={gameView({ table: playing() })} />);
+    const seats = screen.getAllByRole("figure");
+    expect(seats.length).toBeGreaterThan(0);
+    for (const seat of seats) {
+      expect(seat.querySelector(".flex.items-center.gap-1\\.5")).not.toBeNull();
+    }
+  });
+
   it("gives a player who is out of dice a way back to the lobby, not a leave that can't work", () => {
     render(
       <GameView

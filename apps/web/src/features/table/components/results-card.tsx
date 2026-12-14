@@ -42,9 +42,9 @@ export function ResultsCard({ game }: ResultsCardProps) {
           ? tableCopy.winner(winnerNames[0] ?? tableCopy.unnamed)
           : tableCopy.winners(winnerNames.join(", "));
   return (
-    <PatternFrame className="w-full max-w-xl">
-      <div className="flex flex-col items-center gap-6 py-2 text-center">
-        <h1 className="text-3xl">{heading}</h1>
+    <PatternFrame className="w-full max-w-xl phone:max-w-3xl" bodyClassName="phone:px-5 phone:py-3">
+      <div className="flex flex-col items-center gap-6 py-2 text-center phone:grid phone:grid-cols-2 phone:content-start phone:items-start phone:gap-x-6 phone:gap-y-3 phone:py-0 phone:text-left">
+        <h1 className="text-3xl phone:col-start-1 phone:text-2xl">{heading}</h1>
         <Appear show={game.left && (goesOn || (end.status === "ready" && winnerNames.length > 0))}>
           <p className="text-base text-muted-foreground">
             {goesOn ? tableCopy.othersPlayOn : tableCopy.youLeftWinner(winnerNames.join(", "))}
@@ -76,7 +76,7 @@ export function ResultsCard({ game }: ResultsCardProps) {
             </CowriePour>
           ) : null}
         </Appear>
-        <section className="flex w-full flex-col gap-3">
+        <section className="flex w-full flex-col gap-3 phone:col-start-2 phone:row-span-4 phone:row-start-1 phone:gap-2">
           <h2 className="font-game text-lg">{tableCopy.finalDice}</h2>
           <ul className="flex flex-col gap-2">
             {game.seats.map((seat) => (
@@ -99,7 +99,7 @@ export function ResultsCard({ game }: ResultsCardProps) {
             </p>
           ) : null}
         </Appear>
-        <div className="flex flex-wrap items-center justify-center gap-3">
+        <div className="flex flex-wrap items-center justify-center gap-3 phone:col-start-1 phone:justify-start phone:gap-2">
           <Appear show={!game.watching && offer !== null && !offer.isPrivate}>
             {offer ? (
               <ActionButton
