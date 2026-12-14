@@ -40,7 +40,7 @@ export function MenuSheet({ className }: MenuSheetProps) {
       </DialogTrigger>
       <DialogContent aria-describedby={undefined}>
         <PatternFrame
-          className="h-full rounded-none border-0"
+          className="min-h-full rounded-none border-0"
           bodyClassName="flex flex-col gap-4 p-4"
         >
           <div className="flex items-center justify-between gap-3">

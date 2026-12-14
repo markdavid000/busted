@@ -98,7 +98,7 @@ export function GameSeat({
             show={isMe && isTurn}
             inline
             pop
-            className="absolute bottom-full left-1/2 z-10 mb-1 -translate-x-1/2"
+            className="absolute bottom-full left-1/2 z-10 mb-1 -translate-x-1/2 phone:hidden"
           >
             <span className="block rounded-full border-2 border-seat-yellow-edge bg-seat-yellow px-3 py-1 font-game text-sm leading-none whitespace-nowrap text-seat-yellow-foreground shadow-[0_3px_0_0_var(--color-seat-yellow-edge)]">
               {tableCopy.yourTurnTag}

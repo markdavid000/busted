@@ -18,15 +18,15 @@ export const seatSlotVariants = cva("", {
 export const phoneSeatSlotVariants = cva("", {
   variants: {
     side: {
-      top: "phone:col-start-1 phone:row-start-1 phone:justify-self-center",
-      left: "phone:col-start-1 phone:row-start-2 phone:justify-self-center",
-      right: "phone:col-start-3 phone:row-start-1 phone:justify-self-center",
-      bottom: "phone:col-start-3 phone:row-start-2 phone:justify-self-center",
+      top: "phone:col-start-1 phone:row-start-1 phone:justify-self-start",
+      left: "phone:col-start-1 phone:row-start-2 phone:justify-self-start",
+      right: "phone:col-start-3 phone:row-start-1 phone:justify-self-start",
+      bottom: "phone:col-start-3 phone:row-start-2 phone:justify-self-start",
     },
   },
 });
 
-export const badgeVariants = cva("inline-flex h-12 items-center rounded-2xl border-2", {
+export const badgeVariants = cva("inline-flex h-12 items-center rounded-2xl border-2 phone:h-10", {
   variants: {
     tone: {
       wooden:

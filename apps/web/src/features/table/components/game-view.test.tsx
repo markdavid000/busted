@@ -41,13 +41,14 @@ beforeEach(() => {
 const playing = (buyIn = 0n) => aTable({ status: "playing", buyIn, round: 3 });
 
 describe("GameView", () => {
-  it("gives each seat a compact picture with the name and dice on one line on a phone held sideways", () => {
+  it("gives each seat a small picture with the name and dice beside it on a phone held sideways", () => {
     sideways = true;
     render(<GameView game={gameView({ table: playing() })} />);
     const seats = screen.getAllByRole("figure");
     expect(seats.length).toBeGreaterThan(0);
     for (const seat of seats) {
-      expect(seat.querySelector(".flex.items-center.gap-1\\.5")).not.toBeNull();
+      expect(seat.className).toContain("flex-row");
+      expect(seat.querySelector(".flex.flex-col.items-start")).not.toBeNull();
     }
   });
 

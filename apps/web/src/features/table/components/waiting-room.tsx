@@ -4,6 +4,8 @@ import { cn } from "cn";
 import { ActionButton } from "@/components/shared/action-button";
 import { Appear } from "@/components/shared/appear";
 import { CountdownBadge } from "@/components/shared/countdown-badge";
+import { MenuSheet } from "@/components/shared/menu-sheet";
+import { PHONE_GAME_QUERY } from "@/config/phone";
 import { useMediaQuery } from "@/hooks/use-media-query";
 import { useThemeColors } from "@/hooks/use-theme-colors";
 import { tableCopy } from "../copy";
@@ -33,6 +35,7 @@ export function WaitingRoom({ room }: WaitingRoomProps) {
   useTipsOnFirstVisit();
   const colors = useThemeColors();
   const phone = useMediaQuery(PHONE_LAYOUT_QUERY);
+  const sideways = useMediaQuery(PHONE_GAME_QUERY);
   const { table, seats } = room;
   const seatCount = table.seatCount;
   const mySeat = Math.max(
@@ -67,7 +70,12 @@ export function WaitingRoom({ room }: WaitingRoomProps) {
               updating={seat.isMe && room.toggling}
             />
             {room.canRemove(seat.player) ? (
-              <span className={cn(compact && "absolute -top-1 left-1")}>
+              <span
+                className={cn(
+                  compact &&
+                    "absolute -top-1 left-1 z-10 phone:-top-2 phone:left-1/2 phone:ml-1 phone:scale-75"
+                )}
+              >
                 <RemoveGuestButton
                   name={seat.name || tableCopy.unnamed}
                   disabled={room.busy}
@@ -102,7 +110,11 @@ export function WaitingRoom({ room }: WaitingRoomProps) {
   };
 
   return (
-    <div className="flex max-h-full min-h-0 w-full max-w-4xl flex-1 flex-col items-center gap-4 overflow-hidden px-2 pt-1 pb-4 max-[40rem]:gap-2 max-[40rem]:px-0 max-[40rem]:pb-2 phone:grid phone:max-w-none phone:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] phone:content-center phone:items-center phone:gap-x-6 phone:gap-y-3 phone:pb-1">
+    <div
+      data-table-screen
+      className="flex max-h-full min-h-0 w-full max-w-4xl flex-1 flex-col items-center gap-4 overflow-hidden px-2 pt-1 pb-4 max-[40rem]:gap-2 max-[40rem]:px-0 max-[40rem]:pb-2 phone:relative phone:grid phone:max-w-none phone:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] phone:content-center phone:items-center phone:gap-x-6 phone:gap-y-3 phone:pb-1"
+    >
+      <MenuSheet className="absolute top-1 right-1 z-10" />
       {phone ? (
         <div className="flex min-h-0 w-full flex-1 flex-col items-center gap-2">
           <div data-testid="opponents" className="flex w-full items-start justify-center gap-2">
@@ -139,7 +151,7 @@ export function WaitingRoom({ room }: WaitingRoomProps) {
                 phoneSeatSlotVariants({ side: placement.side })
               )}
             >
-              {seatAt(index, false)}
+              {seatAt(index, sideways)}
             </div>
           ))}
           <div

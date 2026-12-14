@@ -46,7 +46,7 @@ export function BidControl({
   const label = (working: string) => workingLabel(confirm, working);
   const stepButton = cn(
     "rounded-lg bg-tile font-game text-xl text-tile-foreground disabled:opacity-35",
-    compact ? "size-11" : "size-9 pointer-coarse:size-11"
+    compact ? "size-11 phone:size-9 phone:text-lg" : "size-9 pointer-coarse:size-11"
   );
   const quantity = chosen ? (
     <div
@@ -61,7 +61,10 @@ export function BidControl({
       >
         {tableCopy.fewerMark}
       </button>
-      <span aria-live="polite" className="w-9 text-center font-heading text-2xl">
+      <span
+        aria-live="polite"
+        className="w-9 text-center font-heading text-2xl phone:w-7 phone:text-xl"
+      >
         {chosen.quantity}
       </span>
       <button
@@ -86,13 +89,13 @@ export function BidControl({
           disabled={!choice.faceAvailable(face) || busy}
           onClick={() => choice.setFace(face)}
           className={cn(
-            "rounded-[24%] p-0.5 transition-transform disabled:opacity-30",
+            "rounded-[24%] p-0.5 transition-transform disabled:opacity-30 phone:p-1",
             chosen.face === face
               ? "-translate-y-0.5 ring-3 ring-seat-yellow"
               : "hover:-translate-y-0.5"
           )}
         >
-          <DieFace face={face} className={compact ? "size-8" : "size-9"} />
+          <DieFace face={face} className={compact ? "size-8 phone:size-7" : "size-9"} />
         </button>
       ))}
     </div>
@@ -105,7 +108,7 @@ export function BidControl({
       sound="knock"
       size={compact ? "small" : "medium"}
       ref={actionRef}
-      className="min-w-36 max-[40rem]:min-w-28"
+      className="min-w-36 max-[40rem]:min-w-28 phone:min-w-0 phone:flex-1"
       disabled={busy && !placing}
       working={placing}
       workingLabel={label(tableCopy.placingBid)}
@@ -122,7 +125,7 @@ export function BidControl({
         sound="drum"
         size={compact ? "small" : "medium"}
         ref={chosen ? undefined : actionRef}
-        className="min-w-36 max-[40rem]:min-w-28"
+        className="min-w-36 max-[40rem]:min-w-28 phone:col-span-2 phone:min-w-0 phone:leading-tight phone:whitespace-normal"
         disabled={busy && !calling}
         working={calling}
         workingLabel={label(tableCopy.callingBluff)}
@@ -134,9 +137,9 @@ export function BidControl({
 
   if (compact) {
     return (
-      <section className="flex w-full max-w-xl flex-col items-center gap-2">
+      <section className="flex w-full max-w-xl flex-col items-center gap-2 phone:items-stretch">
         {faces ?? topBid}
-        <div className="flex w-full flex-wrap items-center justify-center gap-2">
+        <div className="flex w-full flex-wrap items-center justify-center gap-2 phone:grid phone:grid-cols-[auto_minmax(0,1fr)]">
           {quantity}
           {raise}
           {call}

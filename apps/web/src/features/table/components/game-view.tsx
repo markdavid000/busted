@@ -8,6 +8,7 @@ import { Cowrie } from "@/components/shared/cowrie";
 import { GameIcon } from "@/components/shared/game-icon";
 import { TileLink } from "@/components/shared/tile-link";
 import { cn } from "cn";
+import { MenuSheet } from "@/components/shared/menu-sheet";
 import { PHONE_GAME_QUERY } from "@/config/phone";
 import { useMediaQuery } from "@/hooks/use-media-query";
 import { useSoundOn } from "@/hooks/use-sound-on";
@@ -95,7 +96,7 @@ export function GameView({ game }: GameViewProps) {
         holdDice={game.boardRevealed || cardUp}
         size={size}
         bidSide={bidSide}
-        layout={sideways ? "centered" : "stacked"}
+        layout={sideways ? "row" : "stacked"}
       />
     );
   };
@@ -120,7 +121,10 @@ export function GameView({ game }: GameViewProps) {
   );
 
   return (
-    <div className="relative flex max-h-full min-h-0 w-full max-w-[68rem] flex-1 flex-col items-center gap-2 overflow-hidden px-2 pt-1 pb-4 max-[40rem]:px-0 phone:grid phone:max-w-none phone:grid-cols-[minmax(0,1fr)_18rem] phone:grid-rows-[auto_auto_minmax(0,1fr)] phone:items-start phone:gap-x-4 phone:gap-y-1 phone:pb-1">
+    <div
+      data-table-screen
+      className="relative flex max-h-full min-h-0 w-full max-w-[68rem] flex-1 flex-col items-center gap-2 overflow-hidden px-2 pt-1 pb-4 max-[40rem]:px-0 phone:grid phone:max-w-none phone:grid-cols-[minmax(0,1fr)_15rem] phone:grid-rows-[auto_auto_minmax(0,1fr)] phone:items-start phone:gap-x-4 phone:gap-y-1 phone:pb-1"
+    >
       <h1 ref={headingRef} tabIndex={-1} className="sr-only">
         {tableCopy.tableName(table.id.toString())}
       </h1>
@@ -164,6 +168,7 @@ export function GameView({ game }: GameViewProps) {
               onLeave={game.leave}
             />
           )}
+          <MenuSheet />
         </span>
       </div>
 
@@ -209,7 +214,7 @@ export function GameView({ game }: GameViewProps) {
       <Dialog open={historyOpen} onOpenChange={setHistoryOpen}>
         <DialogContent>
           <PatternFrame roomy>
-            <div className="flex max-h-[70dvh] flex-col gap-4">
+            <div className="flex max-h-[70dvh] flex-col gap-4 phone:max-h-none">
               <DialogTitle>{tableCopy.history}</DialogTitle>
               <div className="min-h-0 overflow-y-auto pr-1 text-sm">
                 <RoundHistoryList history={history} nameOf={nameOf} />
@@ -227,7 +232,7 @@ export function GameView({ game }: GameViewProps) {
         quiet={game.myTurn}
         className="phone:col-start-2 phone:row-start-2"
       />
-      <Appear show={controlsShown} className="phone:col-start-2 phone:row-start-3 phone:w-72">
+      <Appear show={controlsShown} className="phone:col-start-2 phone:row-start-3 phone:w-60">
         <BidControl
           actionRef={actionRef}
           compact={small || phone}

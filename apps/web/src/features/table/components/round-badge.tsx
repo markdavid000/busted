@@ -47,7 +47,7 @@ function BadgeInside({ round, diceInPlay }: BadgeInsideProps) {
     <>
       <span aria-hidden className="flex flex-col items-center leading-none">
         <span className={badgeLabelVariants()}>{tableCopy.roundLabel}</span>
-        <span className="font-heading text-2xl">{round}</span>
+        <span className="font-heading text-2xl phone:text-xl">{round}</span>
       </span>
       <span aria-hidden className="h-7 w-0.5 rounded-full bg-cowrie/25" />
       <span aria-hidden className="flex items-center gap-1.5 font-game text-lg leading-none">
