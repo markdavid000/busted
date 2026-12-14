@@ -22,7 +22,7 @@ export function WelcomeForm() {
   const helpId = useId();
 
   return (
-    <div className="flex max-h-full w-full max-w-2xl flex-col items-center gap-4 phone:max-w-3xl phone:gap-2">
+    <div className="flex max-h-full w-full max-w-2xl flex-col items-center gap-4 phone:max-w-none">
       <div aria-hidden className="flex items-center justify-center gap-4 sm:gap-8 phone:hidden">
         <AnimatePresence mode="popLayout" initial={false}>
           <motion.div
@@ -44,20 +44,25 @@ export function WelcomeForm() {
         </div>
         <Avatar src={`/avatars/${OPPONENT_FACE}.svg`} size={88} className="ring-4 ring-seat-blue" />
       </div>
-      <PatternFrame className="min-h-0 w-full overflow-y-auto">
+      <PatternFrame
+        className="min-h-0 w-full overflow-y-auto"
+        bodyClassName="phone:px-5 phone:py-3"
+      >
         <form
-          className="flex flex-col gap-5 py-1 phone:gap-3"
+          className="flex flex-col gap-5 py-1 phone:grid phone:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] phone:items-start phone:gap-x-6 phone:gap-y-3 phone:py-0"
           onSubmit={(event) => {
             event.preventDefault();
             welcome.submit();
           }}
         >
-          <div className="flex flex-col gap-1 text-center">
+          <div className="flex flex-col gap-1 text-center phone:col-start-1 phone:row-start-1 phone:text-left">
             <h1 className="text-3xl sm:text-4xl phone:text-2xl">{accountCopy.welcomeHeading}</h1>
-            <p className="text-sm text-muted-foreground sm:text-base">{accountCopy.welcomeIntro}</p>
+            <p className="text-sm text-muted-foreground sm:text-base phone:hidden">
+              {accountCopy.welcomeIntro}
+            </p>
           </div>
 
-          <div className="flex flex-col gap-2">
+          <div className="flex flex-col gap-2 phone:col-start-1 phone:row-start-2 phone:gap-1.5">
             <label htmlFor={nameId} className="font-game text-lg">
               {accountCopy.nicknameLabel}
             </label>
@@ -95,13 +100,13 @@ export function WelcomeForm() {
                 {accountCopy.suggestAnother}
               </ActionButton>
             </div>
-            <p id={helpId} className="text-sm text-muted-foreground">
+            <p id={helpId} className="text-sm text-muted-foreground phone:text-xs">
               {accountCopy.nicknameHelp}
             </p>
           </div>
 
-          <fieldset className="flex flex-col gap-3">
-            <legend className="mb-2 font-game text-lg">{accountCopy.faceLabel}</legend>
+          <fieldset className="flex flex-col gap-3 phone:col-start-2 phone:row-span-2 phone:row-start-1 phone:gap-2">
+            <legend className="mb-2 font-game text-lg phone:mb-1">{accountCopy.faceLabel}</legend>
             <FacePicker
               faces={welcome.faces}
               chosen={welcome.avatar}
@@ -115,6 +120,7 @@ export function WelcomeForm() {
             size="large"
             icon="cowrie"
             sound="shekere"
+            className="phone:col-start-2 phone:row-start-3 phone:w-full"
             disabled={!welcome.canSave}
             working={welcome.working}
             workingLabel={workingLabel(welcome.confirmInWallet, welcome.workingLabel)}
