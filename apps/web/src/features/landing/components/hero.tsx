@@ -21,16 +21,18 @@ export function Hero({ table }: HeroProps) {
     >
       <div className="grid items-center gap-8 lg:grid-cols-[0.85fr_1.15fr] phone:h-full phone:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] phone:gap-4">
         <div className="flex flex-col items-center gap-6 text-center lg:items-start lg:text-left phone:items-start phone:gap-2.5 phone:text-left">
-          <div className="flex items-center gap-5 sm:gap-7 phone:gap-3">
-            <TumblingDie className="size-20 shrink-0 sm:size-24 phone:-m-8 phone:size-28 phone:scale-[0.45]" />
+          <div className="flex items-center gap-5 sm:gap-7 phone:gap-3 phone-upright:gap-3">
+            <TumblingDie className="size-20 shrink-0 sm:size-24 phone:-m-8 phone:size-28 phone:scale-[0.45] phone-upright:-m-7 phone-upright:size-28 phone-upright:scale-50" />
             <h1
               id="hero-title"
-              className="text-6xl drop-shadow-[0_4px_0_var(--color-tile-edge)] sm:text-8xl phone:text-4xl"
+              className="text-6xl drop-shadow-[0_4px_0_var(--color-tile-edge)] sm:text-8xl phone:text-4xl phone-upright:text-5xl"
             >
               {siteConfig.name}
             </h1>
           </div>
-          <p className="font-game text-2xl sm:text-3xl phone:text-base">{landingCopy.tagline}</p>
+          <p className="font-game text-2xl sm:text-3xl phone:text-base phone-upright:text-base phone-upright:whitespace-nowrap">
+            {landingCopy.tagline}
+          </p>
           <p className="max-w-xl text-lg text-muted-foreground phone:hidden">
             {landingCopy.explainer}
           </p>
