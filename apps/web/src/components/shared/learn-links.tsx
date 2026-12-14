@@ -31,7 +31,7 @@ export function LearnLinks({ className, tileSize, withPrivacy = true }: LearnLin
           {sharedCopy.privacy}
         </Link>
       ) : null}
-      <Disclaimer className="basis-full phone:text-left" />
+      <Disclaimer className="basis-full phone:mt-2 phone:text-left phone:text-[0.8125rem] phone:font-semibold phone:text-foreground/85" />
     </nav>
   );
 }
