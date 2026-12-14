@@ -79,7 +79,11 @@ export function BidControl({
     </div>
   ) : null;
   const faces = chosen ? (
-    <div role="group" aria-label={tableCopy.yourBid} className="flex items-center gap-1.5">
+    <div
+      role="group"
+      aria-label={tableCopy.yourBid}
+      className="flex items-center gap-1.5 phone:gap-0.5"
+    >
       {BID_FACES.map((face) => (
         <button
           key={face}
@@ -89,7 +93,7 @@ export function BidControl({
           disabled={!choice.faceAvailable(face) || busy}
           onClick={() => choice.setFace(face)}
           className={cn(
-            "rounded-[24%] p-0.5 transition-transform disabled:opacity-30 phone:p-1",
+            "rounded-[24%] p-0.5 transition-transform disabled:opacity-30",
             chosen.face === face
               ? "-translate-y-0.5 ring-3 ring-seat-yellow"
               : "hover:-translate-y-0.5"

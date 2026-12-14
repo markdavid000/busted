@@ -160,7 +160,12 @@ export function GameSeat({
           )}
         </figcaption>
         {isComputer && !compact ? <ComputerTag /> : null}
-        <span className={cn(compact && "flex h-7 items-center")}>
+        <span
+          className={cn(
+            compact && layout !== "row" && "flex h-7 items-center",
+            layout === "row" && "flex items-center"
+          )}
+        >
           <span className="relative">
             {isActive ? (
               <SeatDice dice={diceShown} ownDice={ownShown} matching={matching} size={size} />

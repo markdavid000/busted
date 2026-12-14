@@ -123,7 +123,7 @@ export function GameView({ game }: GameViewProps) {
   return (
     <div
       data-table-screen
-      className="relative flex max-h-full min-h-0 w-full max-w-[68rem] flex-1 flex-col items-center gap-2 overflow-hidden px-2 pt-1 pb-4 max-[40rem]:px-0 phone:grid phone:max-w-none phone:grid-cols-[minmax(0,1fr)_15rem] phone:grid-rows-[auto_auto_minmax(0,1fr)] phone:items-start phone:gap-x-4 phone:gap-y-1 phone:pb-1"
+      className="relative flex max-h-full min-h-0 w-full max-w-[68rem] flex-1 flex-col items-center gap-2 overflow-hidden px-2 pt-1 pb-4 max-[40rem]:px-0 phone:grid phone:max-w-none phone:grid-cols-[minmax(0,1fr)_15rem] phone:grid-rows-[auto_auto_minmax(0,1fr)] phone:items-start phone:gap-x-4 phone:gap-y-3 phone:pb-1"
     >
       <h1 ref={headingRef} tabIndex={-1} className="sr-only">
         {tableCopy.tableName(table.id.toString())}

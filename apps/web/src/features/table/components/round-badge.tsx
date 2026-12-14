@@ -57,7 +57,7 @@ function BadgeInside({ round, diceInPlay }: BadgeInsideProps) {
         aria-hidden
         className="flex items-center gap-1.5 font-game text-lg leading-none phone:gap-1 phone:text-sm"
       >
-        <HiddenDie className="size-5 text-[0.55rem] phone:size-4 phone:text-[0.5rem]" />
+        <HiddenDie className="size-5 text-[0.55rem] phone:size-3.5 phone:text-[0.45rem]" />
         {diceInPlay}
         <span className="hidden text-xs opacity-80 sm:inline phone:text-[0.65rem]">
           {tableCopy.diceInPlayWord}

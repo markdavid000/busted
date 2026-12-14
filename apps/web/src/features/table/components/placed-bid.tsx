@@ -39,10 +39,10 @@ export function PlacedBid({ bid, bidderName }: PlacedBidProps) {
             </span>
           ) : null}
         </span>
-        <span aria-hidden className="font-heading text-2xl leading-none phone:text-base">
+        <span aria-hidden className="font-heading text-2xl leading-none phone:text-sm">
           {tableCopy.timesMark(bid.quantity)}
         </span>
-        <DieFace face={bid.face} className="size-8 phone:size-6" />
+        <DieFace face={bid.face} className="size-8 phone:size-5" />
       </motion.span>
     </span>
   );
