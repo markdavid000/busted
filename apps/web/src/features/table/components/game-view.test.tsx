@@ -17,15 +17,27 @@ vi.mock("../hooks/use-game-board", () => ({
 }));
 let small = false;
 let phone = false;
+let sideways = false;
+let narrow = false;
 vi.mock("@/hooks/use-media-query", () => ({
   useMediaQuery: (query: string) =>
-    query.includes("40rem") ? phone : query.includes("max-") ? small : wide,
+    query.includes("720px")
+      ? narrow
+      : query.includes("pointer: coarse")
+        ? sideways
+        : query.includes("40rem")
+          ? phone
+          : query.includes("max-")
+            ? small
+            : wide,
 }));
 
 beforeEach(() => {
   wide = false;
   small = false;
   phone = false;
+  sideways = false;
+  narrow = false;
   waitingForDice = false;
   play.mockClear();
 });
@@ -33,6 +45,26 @@ beforeEach(() => {
 const playing = (buyIn = 0n) => aTable({ status: "playing", buyIn, round: 3 });
 
 describe("GameView", () => {
+  it("stacks each seat's picture, name and dice on a narrow phone held sideways, leaving room for the board", () => {
+    sideways = true;
+    narrow = true;
+    render(<GameView game={gameView({ table: playing() })} />);
+    for (const seat of screen.getAllByRole("figure")) {
+      expect(seat.querySelector(".flex.flex-col.items-center")).not.toBeNull();
+    }
+  });
+
+  it("gives each seat a small picture with the name and dice beside it on a phone held sideways", () => {
+    sideways = true;
+    render(<GameView game={gameView({ table: playing() })} />);
+    const seats = screen.getAllByRole("figure");
+    expect(seats.length).toBeGreaterThan(0);
+    for (const seat of seats) {
+      expect(seat.className).toContain("flex-row");
+      expect(seat.querySelector(".flex.flex-col.items-start")).not.toBeNull();
+    }
+  });
+
   it("gives a player who is out of dice a way back to the lobby, not a leave that can't work", () => {
     render(
       <GameView

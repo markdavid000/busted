@@ -84,6 +84,13 @@ describe("Lobby", () => {
     expect(screen.getByRole("navigation", { name: sharedCopy.learnMore })).toBeInTheDocument();
   });
 
+  it("leaves the rules and fairness links to the menu on a phone held sideways", () => {
+    show();
+    expect(screen.getByRole("navigation", { name: sharedCopy.learnMore }).className).toContain(
+      "phone:hidden"
+    );
+  });
+
   it("offers Play the computer beside Quick play", () => {
     show();
     fireEvent.click(screen.getByRole("button", { name: lobbyCopy.playComputer }));

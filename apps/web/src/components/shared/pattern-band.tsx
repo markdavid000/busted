@@ -54,7 +54,12 @@ export function PatternFrame({
   return (
     <div className={cn("overflow-hidden rounded-2xl border-4 border-pattern bg-card", className)}>
       <PatternBand className="h-4 w-full shrink-0" />
-      <div className={cn(roomy ? "px-6 py-8 sm:px-10 sm:py-10" : "p-5", bodyClassName)}>
+      <div
+        className={cn(
+          roomy ? "px-6 py-8 sm:px-10 sm:py-10 phone:px-5 phone:py-4" : "p-5 phone:p-4",
+          bodyClassName
+        )}
+      >
         {children}
       </div>
       <PatternBand className="h-4 w-full shrink-0" />

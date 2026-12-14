@@ -2,6 +2,16 @@
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
+@custom-variant phone {
+  @media (pointer: coarse) and (orientation: landscape) and (max-height: 500px) {
+    @slot;
+  }
+}
+@custom-variant phone-upright {
+  @media (pointer: coarse) and (orientation: portrait) and (max-width: 500px) {
+    @slot;
+  }
+}
 @custom-variant calm {
   @media (prefers-reduced-motion: reduce) {
     @slot;
@@ -211,6 +221,24 @@
   100% {
     transform: rotateX(720deg) rotateY(360deg) rotateZ(180deg);
   }
+}
+
+@keyframes tip-sideways {
+  0%,
+  20% {
+    transform: rotate(0deg);
+  }
+  45%,
+  80% {
+    transform: rotate(-90deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@utility animate-tip-sideways {
+  animation: tip-sideways 2.8s cubic-bezier(0.65, 0, 0.35, 1) infinite;
 }
 
 @utility animate-tumble {

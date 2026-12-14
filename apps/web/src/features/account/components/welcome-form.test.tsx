@@ -47,6 +47,18 @@ describe("WelcomeForm", () => {
     expect(screen.getByRole("button", { name: accountCopy.welcomeSubmit })).toBeEnabled();
   });
 
+  it("puts the name on the left and the faces with the save button on the right on a phone held sideways", () => {
+    render(<WelcomeForm />);
+    expect(screen.getByRole("group", { name: accountCopy.faceLabel }).className).toContain(
+      "phone:col-start-2"
+    );
+    const save = screen
+      .getAllByRole("button")
+      .find((button) => button.getAttribute("type") === "submit");
+    expect(save?.className).toContain("phone:col-start-2");
+    expect(screen.getByText(accountCopy.welcomeIntro).className).toContain("phone:hidden");
+  });
+
   it("offers another name and lets a face be chosen", () => {
     render(<WelcomeForm />);
     fireEvent.click(screen.getByRole("button", { name: accountCopy.suggestAnother }));

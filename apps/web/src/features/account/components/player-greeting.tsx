@@ -6,7 +6,7 @@ import { usePlayer } from "../hooks/use-player";
 export function PlayerGreeting() {
   const player = usePlayer();
   return player.status === "ready" ? (
-    <h1 className="text-center text-3xl">
+    <h1 className="text-center text-3xl phone:text-xl">
       {accountCopy.readyToPlay(player.nickname ?? player.name)}
     </h1>
   ) : (

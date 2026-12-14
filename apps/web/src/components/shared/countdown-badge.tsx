@@ -23,7 +23,7 @@ export function CountdownBadge({ label, remainingMs, icon, className }: Countdow
       role="timer"
       aria-label={`${label} ${time}`}
       className={cn(
-        "relative inline-flex items-center gap-2 rounded-full border-2 border-seat-yellow-edge bg-seat-yellow py-1.5 pr-4 pl-2 text-seat-yellow-foreground",
+        "relative inline-flex items-center gap-2 rounded-full border-2 border-seat-yellow-edge bg-seat-yellow py-1.5 pr-4 pl-2 text-seat-yellow-foreground phone:gap-1 phone:py-1 phone:pr-3",
         "shadow-[inset_0_1px_0_rgb(255_255_255/0.4),0_4px_0_0_var(--color-seat-yellow-edge),0_8px_14px_-6px_rgb(0_0_0/0.4)]",
         className
       )}
@@ -40,12 +40,12 @@ export function CountdownBadge({ label, remainingMs, icon, className }: Countdow
       )}
       {icon}
       <span aria-hidden className="flex flex-col leading-none">
-        <span className="text-[0.65rem] font-bold tracking-wider uppercase opacity-80">
+        <span className="text-[0.65rem] font-bold tracking-wider uppercase opacity-80 phone:text-[0.5rem]">
           {label}
         </span>
         <motion.span
           key={calm ? "still" : tick}
-          className="font-game text-xl tabular-nums"
+          className="font-game text-xl tabular-nums phone:text-sm"
           initial={calm ? false : { scale: 1.08 }}
           animate={{ scale: 1 }}
           transition={{ duration: 0.25, ease: "easeOut" }}

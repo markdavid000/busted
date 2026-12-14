@@ -7,6 +7,9 @@ import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { Cowrie } from "@/components/shared/cowrie";
 import { GameIcon } from "@/components/shared/game-icon";
 import { TileLink } from "@/components/shared/tile-link";
+import { cn } from "cn";
+import { MenuSheet } from "@/components/shared/menu-sheet";
+import { NARROW_PHONE_QUERY, PHONE_GAME_QUERY } from "@/config/phone";
 import { useMediaQuery } from "@/hooks/use-media-query";
 import { useSoundOn } from "@/hooks/use-sound-on";
 import { useThemeColors } from "@/hooks/use-theme-colors";
@@ -34,7 +37,7 @@ import { RoundHistory } from "./round-history";
 import { RoundHistoryList } from "./round-history-list";
 import { TurnBanner } from "./turn-banner";
 import { RevealCard } from "./reveal-card";
-import { seatSlotVariants } from "./table-variants";
+import { phoneSeatSlotVariants, seatSlotVariants } from "./table-variants";
 import { sameAddress } from "@busted/game";
 import { workingLabel } from "@/hooks/use-action";
 import { routes } from "@/config/routes";
@@ -52,6 +55,8 @@ export function GameView({ game }: GameViewProps) {
   const wide = useMediaQuery(WIDE);
   const small = useMediaQuery(SMALL);
   const phone = useMediaQuery(PHONE_LAYOUT_QUERY);
+  const sideways = useMediaQuery(PHONE_GAME_QUERY);
+  const narrow = useMediaQuery(NARROW_PHONE_QUERY);
   const [historyOpen, setHistoryOpen] = useState(false);
   const [cardUp, setCardUp] = useState(false);
   if (game.reveal !== null && !cardUp) setCardUp(true);
@@ -92,6 +97,7 @@ export function GameView({ game }: GameViewProps) {
         holdDice={game.boardRevealed || cardUp}
         size={size}
         bidSide={bidSide}
+        layout={sideways ? (narrow ? "pile" : "row") : "stacked"}
       />
     );
   };
@@ -116,11 +122,14 @@ export function GameView({ game }: GameViewProps) {
   );
 
   return (
-    <div className="relative flex max-h-full min-h-0 w-full max-w-[68rem] flex-1 flex-col items-center gap-2 overflow-hidden px-2 pt-1 pb-4 max-[40rem]:px-0">
+    <div
+      data-table-screen
+      className="relative flex max-h-full min-h-0 w-full max-w-[68rem] flex-1 flex-col items-center gap-2 overflow-hidden px-2 pt-1 pb-4 max-[40rem]:px-0 phone:[container-type:inline-size] phone:grid phone:max-w-none phone:grid-cols-[minmax(0,1fr)_15rem] phone:grid-rows-[auto_auto_minmax(0,1fr)] phone:items-start phone:gap-x-4 phone:gap-y-3 phone:pb-1 phone:@max-[44rem]:grid-cols-[minmax(0,1fr)_13rem]"
+    >
       <h1 ref={headingRef} tabIndex={-1} className="sr-only">
         {tableCopy.tableName(table.id.toString())}
       </h1>
-      <div className="flex w-full items-center justify-between gap-3 pb-1 text-sm max-[40rem]:gap-2 min-[68rem]:pr-8">
+      <div className="flex w-full items-center justify-between gap-3 pb-1 text-sm max-[40rem]:gap-2 min-[68rem]:pr-8 phone:col-span-2 phone:pb-0">
         <span className="flex min-w-0 items-center gap-2">
           <RoundBadge
             round={table.round}
@@ -160,6 +169,7 @@ export function GameView({ game }: GameViewProps) {
               onLeave={game.leave}
             />
           )}
+          <MenuSheet />
         </span>
       </div>
 
@@ -179,21 +189,33 @@ export function GameView({ game }: GameViewProps) {
           {bottomIndex >= 0 ? seatAt(bottomIndex, "tight") : null}
         </div>
       ) : (
-        <div className="grid min-h-0 w-full max-w-5xl flex-1 grid-cols-[minmax(4.5rem,auto)_minmax(0,1fr)_minmax(4.5rem,auto)] grid-rows-[auto_minmax(0,1fr)_auto] items-center gap-x-2 gap-y-1">
+        <div className="grid min-h-0 w-full max-w-5xl flex-1 grid-cols-[minmax(4.5rem,auto)_minmax(0,1fr)_minmax(4.5rem,auto)] grid-rows-[auto_minmax(0,1fr)_auto] items-center gap-x-2 gap-y-1 phone:col-start-1 phone:row-span-2 phone:row-start-2 phone:h-full phone:grid-cols-[auto_minmax(0,1fr)_auto] phone:grid-rows-2 phone:gap-x-4 phone:@max-[44rem]:gap-x-2">
           {layout.map((placement, index) =>
             seats[index] ? (
-              <div key={placement.side} className={seatSlotVariants({ side: placement.side })}>
-                {seatAt(index, "full", placement.side === "right" ? "left" : "right")}
+              <div
+                key={placement.side}
+                className={cn(
+                  seatSlotVariants({ side: placement.side }),
+                  phoneSeatSlotVariants({ side: placement.side })
+                )}
+              >
+                {seatAt(
+                  index,
+                  sideways ? "compact" : "full",
+                  placement.side === "right" ? "left" : "right"
+                )}
               </div>
             ) : null
           )}
-          <div className="col-start-2 row-start-2 flex h-full min-h-0">{board}</div>
+          <div className="col-start-2 row-start-2 flex h-full min-h-0 phone:row-span-2 phone:row-start-1">
+            {board}
+          </div>
         </div>
       )}
       <Dialog open={historyOpen} onOpenChange={setHistoryOpen}>
         <DialogContent>
           <PatternFrame roomy>
-            <div className="flex max-h-[70dvh] flex-col gap-4">
+            <div className="flex max-h-[70dvh] flex-col gap-4 phone:max-h-none">
               <DialogTitle>{tableCopy.history}</DialogTitle>
               <div className="min-h-0 overflow-y-auto pr-1 text-sm">
                 <RoundHistoryList history={history} nameOf={nameOf} />
@@ -206,8 +228,15 @@ export function GameView({ game }: GameViewProps) {
       <span role="alert" className="sr-only">
         {game.myTurn && game.turnLow ? tableCopy.timeLow : ""}
       </span>
-      <TurnBanner line={table.status === "playing" ? game.line : null} quiet={game.myTurn} />
-      <Appear show={controlsShown}>
+      <TurnBanner
+        line={table.status === "playing" ? game.line : null}
+        quiet={game.myTurn}
+        className="phone:col-start-2 phone:row-start-2"
+      />
+      <Appear
+        show={controlsShown}
+        className="phone:col-start-2 phone:row-start-3 phone:w-60 phone:@max-[44rem]:w-52"
+      >
         <BidControl
           actionRef={actionRef}
           compact={small || phone}

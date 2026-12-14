@@ -4,6 +4,8 @@ import { cn } from "cn";
 import { ActionButton } from "@/components/shared/action-button";
 import { Appear } from "@/components/shared/appear";
 import { CountdownBadge } from "@/components/shared/countdown-badge";
+import { MenuSheet } from "@/components/shared/menu-sheet";
+import { PHONE_GAME_QUERY } from "@/config/phone";
 import { useMediaQuery } from "@/hooks/use-media-query";
 import { useThemeColors } from "@/hooks/use-theme-colors";
 import { tableCopy } from "../copy";
@@ -22,7 +24,7 @@ import { RemoveGuestButton } from "./remove-guest-button";
 import { CopyInviteButton } from "./copy-invite-button";
 import { InviteSeat } from "./invite-seat";
 import { SeatBadge } from "./seat-badge";
-import { seatSlotVariants } from "./table-variants";
+import { phoneSeatSlotVariants, seatSlotVariants } from "./table-variants";
 import { workingLabel } from "@/hooks/use-action";
 
 interface WaitingRoomProps {
@@ -33,6 +35,7 @@ export function WaitingRoom({ room }: WaitingRoomProps) {
   useTipsOnFirstVisit();
   const colors = useThemeColors();
   const phone = useMediaQuery(PHONE_LAYOUT_QUERY);
+  const sideways = useMediaQuery(PHONE_GAME_QUERY);
   const { table, seats } = room;
   const seatCount = table.seatCount;
   const mySeat = Math.max(
@@ -67,7 +70,12 @@ export function WaitingRoom({ room }: WaitingRoomProps) {
               updating={seat.isMe && room.toggling}
             />
             {room.canRemove(seat.player) ? (
-              <span className={cn(compact && "absolute -top-1 left-1")}>
+              <span
+                className={cn(
+                  compact &&
+                    "absolute -top-1 left-1 z-10 phone:-top-2 phone:left-1/2 phone:ml-1 phone:scale-75"
+                )}
+              >
                 <RemoveGuestButton
                   name={seat.name || tableCopy.unnamed}
                   disabled={room.busy}
@@ -102,7 +110,11 @@ export function WaitingRoom({ room }: WaitingRoomProps) {
   };
 
   return (
-    <div className="flex max-h-full min-h-0 w-full max-w-4xl flex-1 flex-col items-center gap-4 overflow-hidden px-2 pt-1 pb-4 max-[40rem]:gap-2 max-[40rem]:px-0 max-[40rem]:pb-2">
+    <div
+      data-table-screen
+      className="flex max-h-full min-h-0 w-full max-w-4xl flex-1 flex-col items-center gap-4 overflow-hidden px-2 pt-1 pb-4 max-[40rem]:gap-2 max-[40rem]:px-0 max-[40rem]:pb-2 phone:relative phone:grid phone:max-w-none phone:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] phone:content-center phone:items-center phone:gap-x-6 phone:gap-y-3 phone:overflow-y-auto phone:pb-1"
+    >
+      <MenuSheet className="absolute top-1 right-1 z-10" />
       {phone ? (
         <div className="flex min-h-0 w-full flex-1 flex-col items-center gap-2">
           <div data-testid="opponents" className="flex w-full items-start justify-center gap-2">
@@ -130,15 +142,22 @@ export function WaitingRoom({ room }: WaitingRoomProps) {
           {bottomIndex >= 0 ? seatAt(bottomIndex, false) : null}
         </div>
       ) : (
-        <div className="grid min-h-0 w-full flex-1 grid-cols-[minmax(5rem,auto)_minmax(0,1fr)_minmax(5rem,auto)] grid-rows-[auto_minmax(0,1fr)_auto] items-center gap-3">
+        <div className="grid min-h-0 w-full flex-1 grid-cols-[minmax(5rem,auto)_minmax(0,1fr)_minmax(5rem,auto)] grid-rows-[auto_minmax(0,1fr)_auto] items-center gap-3 phone:col-start-1 phone:row-span-3 phone:row-start-1 phone:h-full phone:grid-cols-[auto_minmax(0,1fr)_auto] phone:grid-rows-2">
           {layout.map((placement, index) => (
-            <div key={placement.side} className={seatSlotVariants({ side: placement.side })}>
-              {seatAt(index, false)}
+            <div
+              key={placement.side}
+              className={cn(
+                seatSlotVariants({ side: placement.side }),
+                phoneSeatSlotVariants({ side: placement.side }),
+                "phone:justify-self-center"
+              )}
+            >
+              {seatAt(index, sideways)}
             </div>
           ))}
           <div
             data-board-space
-            className="[container-type:size] col-start-2 row-start-2 flex h-full min-h-0 items-center justify-center"
+            className="[container-type:size] col-start-2 row-start-2 flex h-full min-h-0 items-center justify-center phone:row-span-2 phone:row-start-1"
           >
             <div className="relative aspect-square w-[min(100cqw,100cqh)]">
               <GameBoard
@@ -153,11 +172,11 @@ export function WaitingRoom({ room }: WaitingRoomProps) {
           </div>
         </div>
       )}
-      <div className="flex flex-wrap items-center justify-center gap-4 max-[40rem]:gap-2">
+      <div className="flex flex-wrap items-center justify-center gap-4 max-[40rem]:gap-2 phone:col-start-2 phone:flex-col phone:gap-2 phone:pr-12">
         <p
           role="status"
           aria-live="polite"
-          className="text-center font-game text-xl max-[40rem]:text-base"
+          className="text-center font-game text-xl max-[40rem]:text-base phone:text-base"
         >
           <Appear show swapKey={room.timeUp ? tableCopy.timeUp : room.line} inline>
             {room.timeUp ? tableCopy.timeUp : room.line}
@@ -167,10 +186,14 @@ export function WaitingRoom({ room }: WaitingRoomProps) {
           <CountdownBadge label={tableCopy.closesIn} remainingMs={room.timeLeft} />
         </Appear>
       </div>
-      <Appear show={room.computerWait !== null} swapKey={room.computerWait ?? ""}>
+      <Appear
+        show={room.computerWait !== null}
+        swapKey={room.computerWait ?? ""}
+        className="phone:col-start-2"
+      >
         <p className="text-center text-sm text-muted-foreground">{room.computerWait}</p>
       </Appear>
-      <div className="flex flex-wrap items-center justify-center gap-3 max-[40rem]:gap-2">
+      <div className="flex flex-wrap items-center justify-center gap-3 max-[40rem]:gap-2 phone:col-start-2 phone:flex-col phone:items-stretch phone:gap-2 phone:[&_button]:w-full">
         <Appear show={waiting && room.role === "guest"}>
           <ActionButton
             tone={room.myReady ? "quiet" : "green"}
