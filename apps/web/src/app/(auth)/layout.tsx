@@ -1,3 +1,4 @@
+import { TurnCard } from "@/components/shared/turn-card";
 import { Providers } from "../providers";
 
 export default function AuthLayout({ children }: LayoutProps<"/">) {
@@ -6,6 +7,7 @@ export default function AuthLayout({ children }: LayoutProps<"/">) {
       <main id="main" className="flex h-dvh flex-col overflow-hidden">
         {children}
       </main>
+      <TurnCard />
     </Providers>
   );
 }

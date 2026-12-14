@@ -1,4 +1,5 @@
 import { AppHeader } from "@/components/layout/app-header";
+import { TurnCard } from "@/components/shared/turn-card";
 import { StreetBackdrop } from "@/components/shared/street-backdrop/street-backdrop";
 import { WelcomeGate } from "@/features/account";
 import { Providers } from "../providers";
@@ -17,6 +18,7 @@ export default function GameLayout({ children }: LayoutProps<"/">) {
           <WelcomeGate>{children}</WelcomeGate>
         </main>
       </div>
+      <TurnCard />
     </Providers>
   );
 }

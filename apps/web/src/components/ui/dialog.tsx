@@ -35,6 +35,8 @@ function DialogContent({
           "data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:slide-in-from-bottom sm:data-[state=open]:slide-in-from-bottom-0 sm:data-[state=open]:zoom-in-95",
           "data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:slide-out-to-bottom sm:data-[state=closed]:slide-out-to-bottom-0 sm:data-[state=closed]:zoom-out-95",
           "calm:data-[state=closed]:slide-out-to-bottom-0 calm:data-[state=open]:slide-in-from-bottom-0",
+          "phone:inset-x-auto phone:top-0 phone:right-0 phone:bottom-0 phone:left-auto phone:max-h-dvh phone:w-[min(24rem,55vw)] phone:max-w-none phone:translate-x-0 phone:translate-y-0 phone:rounded-none phone:rounded-l-2xl phone:pr-[env(safe-area-inset-right)]",
+          "phone:data-[state=closed]:zoom-out-100 phone:data-[state=closed]:slide-out-to-right phone:data-[state=open]:zoom-in-100 phone:data-[state=open]:slide-in-from-right",
           className
         )}
         {...props}
