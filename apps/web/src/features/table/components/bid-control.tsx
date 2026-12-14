@@ -112,7 +112,7 @@ export function BidControl({
       sound="knock"
       size={compact ? "small" : "medium"}
       ref={actionRef}
-      className="min-w-36 max-[40rem]:min-w-28 phone:min-w-0 phone:flex-1"
+      className="min-w-36 max-[40rem]:min-w-28 phone:min-w-0 phone:px-4"
       disabled={busy && !placing}
       working={placing}
       workingLabel={label(tableCopy.placingBid)}
@@ -129,7 +129,7 @@ export function BidControl({
         sound="drum"
         size={compact ? "small" : "medium"}
         ref={chosen ? undefined : actionRef}
-        className="min-w-36 max-[40rem]:min-w-28 phone:col-span-2 phone:min-w-0"
+        className="min-w-36 max-[40rem]:min-w-28 phone:col-span-3 phone:min-w-0"
         disabled={busy && !calling}
         working={calling}
         workingLabel={label(tableCopy.callingBluff)}
@@ -145,7 +145,7 @@ export function BidControl({
     return (
       <section className="flex w-full max-w-xl flex-col items-center gap-2 phone:items-stretch">
         {faces ?? topBid}
-        <div className="flex w-full flex-wrap items-center justify-center gap-2 phone:grid phone:grid-cols-[auto_minmax(0,1fr)]">
+        <div className="flex w-full flex-wrap items-center justify-center gap-2 phone:grid phone:grid-cols-[auto_auto_minmax(0,1fr)]">
           {quantity}
           {raise}
           {call}
