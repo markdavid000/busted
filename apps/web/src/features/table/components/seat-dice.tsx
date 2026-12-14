@@ -19,7 +19,7 @@ interface SeatDiceProps {
 const OWN_DIE_SIZE: Record<SeatSize, string> = {
   full: "size-9",
   tight: "size-8",
-  compact: "size-5",
+  compact: "size-9 phone:size-5 phone-upright:size-5",
 };
 
 export function SeatDice({ dice, ownDice, matching, size }: SeatDiceProps) {

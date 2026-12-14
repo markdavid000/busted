@@ -146,7 +146,7 @@ describe("DemoGame", () => {
     phone = true;
     show("bid1");
     const own = screen.getByRole("img", { name: tableCopy.faceWords[4], hidden: true });
-    expect(own.querySelector(".size-5")).not.toBeNull();
+    expect(own.firstElementChild?.className).toContain("phone:size-5");
     phone = false;
   });
 
