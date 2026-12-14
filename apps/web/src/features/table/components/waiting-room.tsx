@@ -102,7 +102,7 @@ export function WaitingRoom({ room }: WaitingRoomProps) {
   };
 
   return (
-    <div className="flex max-h-full min-h-0 w-full max-w-4xl flex-1 flex-col items-center gap-4 overflow-hidden px-2 pt-1 pb-4 max-[40rem]:gap-2 max-[40rem]:px-0 max-[40rem]:pb-2">
+    <div className="flex max-h-full min-h-0 w-full max-w-4xl flex-1 flex-col items-center gap-4 overflow-hidden px-2 pt-1 pb-4 max-[40rem]:gap-2 max-[40rem]:px-0 max-[40rem]:pb-2 phone:grid phone:max-w-none phone:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] phone:content-center phone:items-center phone:gap-x-6 phone:gap-y-3 phone:pb-1">
       {phone ? (
         <div className="flex min-h-0 w-full flex-1 flex-col items-center gap-2">
           <div data-testid="opponents" className="flex w-full items-start justify-center gap-2">
@@ -130,7 +130,7 @@ export function WaitingRoom({ room }: WaitingRoomProps) {
           {bottomIndex >= 0 ? seatAt(bottomIndex, false) : null}
         </div>
       ) : (
-        <div className="grid min-h-0 w-full flex-1 grid-cols-[minmax(5rem,auto)_minmax(0,1fr)_minmax(5rem,auto)] grid-rows-[auto_minmax(0,1fr)_auto] items-center gap-3">
+        <div className="grid min-h-0 w-full flex-1 grid-cols-[minmax(5rem,auto)_minmax(0,1fr)_minmax(5rem,auto)] grid-rows-[auto_minmax(0,1fr)_auto] items-center gap-3 phone:col-start-1 phone:row-span-3 phone:row-start-1 phone:h-full phone:grid-cols-[auto_minmax(0,1fr)_auto] phone:grid-rows-2">
           {layout.map((placement, index) => (
             <div
               key={placement.side}
@@ -144,7 +144,7 @@ export function WaitingRoom({ room }: WaitingRoomProps) {
           ))}
           <div
             data-board-space
-            className="[container-type:size] col-start-2 row-start-2 flex h-full min-h-0 items-center justify-center"
+            className="[container-type:size] col-start-2 row-start-2 flex h-full min-h-0 items-center justify-center phone:row-span-2 phone:row-start-1"
           >
             <div className="relative aspect-square w-[min(100cqw,100cqh)]">
               <GameBoard
@@ -159,11 +159,11 @@ export function WaitingRoom({ room }: WaitingRoomProps) {
           </div>
         </div>
       )}
-      <div className="flex flex-wrap items-center justify-center gap-4 max-[40rem]:gap-2">
+      <div className="flex flex-wrap items-center justify-center gap-4 max-[40rem]:gap-2 phone:col-start-2 phone:flex-col phone:gap-2">
         <p
           role="status"
           aria-live="polite"
-          className="text-center font-game text-xl max-[40rem]:text-base"
+          className="text-center font-game text-xl max-[40rem]:text-base phone:text-lg"
         >
           <Appear show swapKey={room.timeUp ? tableCopy.timeUp : room.line} inline>
             {room.timeUp ? tableCopy.timeUp : room.line}
@@ -173,10 +173,14 @@ export function WaitingRoom({ room }: WaitingRoomProps) {
           <CountdownBadge label={tableCopy.closesIn} remainingMs={room.timeLeft} />
         </Appear>
       </div>
-      <Appear show={room.computerWait !== null} swapKey={room.computerWait ?? ""}>
+      <Appear
+        show={room.computerWait !== null}
+        swapKey={room.computerWait ?? ""}
+        className="phone:col-start-2"
+      >
         <p className="text-center text-sm text-muted-foreground">{room.computerWait}</p>
       </Appear>
-      <div className="flex flex-wrap items-center justify-center gap-3 max-[40rem]:gap-2">
+      <div className="flex flex-wrap items-center justify-center gap-3 max-[40rem]:gap-2 phone:col-start-2 phone:flex-col phone:items-stretch phone:gap-2 phone:[&_button]:w-full">
         <Appear show={waiting && room.role === "guest"}>
           <ActionButton
             tone={room.myReady ? "quiet" : "green"}
