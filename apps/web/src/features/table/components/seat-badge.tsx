@@ -77,7 +77,12 @@ export function SeatBadge({
         )}
       </span>
       <figcaption aria-hidden className="flex flex-col items-center leading-tight">
-        <span className={cn("font-game", compact ? "max-w-24 truncate text-xs" : "text-base")}>
+        <span
+          className={cn(
+            "font-game",
+            compact ? "max-w-24 truncate text-xs phone:max-w-[6ch]" : "text-base"
+          )}
+        >
           {isMe
             ? tableCopy.you
             : name || (

@@ -148,7 +148,8 @@ export function WaitingRoom({ room }: WaitingRoomProps) {
               key={placement.side}
               className={cn(
                 seatSlotVariants({ side: placement.side }),
-                phoneSeatSlotVariants({ side: placement.side })
+                phoneSeatSlotVariants({ side: placement.side }),
+                "phone:justify-self-center"
               )}
             >
               {seatAt(index, sideways)}
