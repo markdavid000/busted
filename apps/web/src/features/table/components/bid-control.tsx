@@ -46,7 +46,9 @@ export function BidControl({
   const label = (working: string) => workingLabel(confirm, working);
   const stepButton = cn(
     "rounded-lg bg-tile font-game text-xl text-tile-foreground disabled:opacity-35",
-    compact ? "size-11" : "size-9 pointer-coarse:size-11"
+    compact
+      ? "size-11 phone:size-9 phone:text-lg phone:@max-[44rem]:size-8"
+      : "size-9 pointer-coarse:size-11"
   );
   const quantity = chosen ? (
     <div
@@ -61,7 +63,10 @@ export function BidControl({
       >
         {tableCopy.fewerMark}
       </button>
-      <span aria-live="polite" className="w-9 text-center font-heading text-2xl">
+      <span
+        aria-live="polite"
+        className="w-9 text-center font-heading text-2xl phone:w-7 phone:text-xl"
+      >
         {chosen.quantity}
       </span>
       <button
@@ -76,7 +81,11 @@ export function BidControl({
     </div>
   ) : null;
   const faces = chosen ? (
-    <div role="group" aria-label={tableCopy.yourBid} className="flex items-center gap-1.5">
+    <div
+      role="group"
+      aria-label={tableCopy.yourBid}
+      className="flex items-center gap-1.5 phone:gap-0.5"
+    >
       {BID_FACES.map((face) => (
         <button
           key={face}
@@ -92,7 +101,7 @@ export function BidControl({
               : "hover:-translate-y-0.5"
           )}
         >
-          <DieFace face={face} className={compact ? "size-8" : "size-9"} />
+          <DieFace face={face} className={compact ? "size-8 phone:size-7" : "size-9"} />
         </button>
       ))}
     </div>
@@ -105,7 +114,7 @@ export function BidControl({
       sound="knock"
       size={compact ? "small" : "medium"}
       ref={actionRef}
-      className="min-w-36 max-[40rem]:min-w-28"
+      className="min-w-36 max-[40rem]:min-w-28 phone:min-w-0 phone:px-4 phone:@max-[44rem]:px-2.5 phone:@max-[44rem]:text-sm"
       disabled={busy && !placing}
       working={placing}
       workingLabel={label(tableCopy.placingBid)}
@@ -122,21 +131,23 @@ export function BidControl({
         sound="drum"
         size={compact ? "small" : "medium"}
         ref={chosen ? undefined : actionRef}
-        className="min-w-36 max-[40rem]:min-w-28"
+        className="min-w-36 max-[40rem]:min-w-28 phone:col-span-3 phone:min-w-0"
         disabled={busy && !calling}
         working={calling}
         workingLabel={label(tableCopy.callingBluff)}
         onClick={onCall}
       >
-        {tableCopy.callBluffOn(bidderName)}
+        <span className="min-w-0 truncate phone:max-w-[11rem]">
+          {tableCopy.callBluffOn(bidderName)}
+        </span>
       </ActionButton>
     ) : null;
 
   if (compact) {
     return (
-      <section className="flex w-full max-w-xl flex-col items-center gap-2">
+      <section className="flex w-full max-w-xl flex-col items-center gap-2 phone:items-stretch">
         {faces ?? topBid}
-        <div className="flex w-full flex-wrap items-center justify-center gap-2">
+        <div className="flex w-full flex-wrap items-center justify-center gap-2 phone:grid phone:grid-cols-[auto_auto_minmax(0,1fr)]">
           {quantity}
           {raise}
           {call}

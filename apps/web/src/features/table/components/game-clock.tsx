@@ -19,14 +19,14 @@ export function GameClock({ leftMs }: GameClockProps) {
       data-urgent={urgent}
       className={cn(
         badgeVariants({ tone: urgent ? "urgent" : "wooden" }),
-        "flex-col justify-center px-3.5 leading-none max-[40rem]:px-2.5",
+        "flex-col justify-center px-3.5 leading-none max-[40rem]:px-2.5 phone:px-2.5",
         urgent && "animate-pulse calm:animate-none"
       )}
     >
       <span aria-hidden className={badgeLabelVariants()}>
         {tableCopy.timeLabel}
       </span>
-      <span aria-hidden className="font-heading text-xl tabular-nums">
+      <span aria-hidden className="font-heading text-xl tabular-nums phone:text-sm">
         {clock}
       </span>
     </span>

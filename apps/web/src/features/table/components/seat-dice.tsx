@@ -16,6 +16,12 @@ interface SeatDiceProps {
   size: SeatSize;
 }
 
+const OWN_DIE_SIZE: Record<SeatSize, string> = {
+  full: "size-9",
+  tight: "size-8",
+  compact: "size-9 phone:size-5 phone-upright:size-5",
+};
+
 export function SeatDice({ dice, ownDice, matching, size }: SeatDiceProps) {
   if (ownDice === null && size === "compact") {
     return (
@@ -51,7 +57,7 @@ export function SeatDice({ dice, ownDice, matching, size }: SeatDiceProps) {
               matching?.[index] && "-translate-y-1 ring-3 ring-seat-green"
             )}
           >
-            <DieFace face={face} className={size === "tight" ? "size-8" : "size-9"} />
+            <DieFace face={face} className={OWN_DIE_SIZE[size]} />
           </span>
         ))}
       </span>

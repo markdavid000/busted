@@ -40,8 +40,10 @@ export function LeaveGameButton({
         onClick={leave.ask}
         aria-label={tableCopy.leave}
       >
-        <span className="max-[40rem]:hidden">{tableCopy.leave}</span>
-        <span className="max-[23rem]:hidden min-[40rem]:hidden">{tableCopy.leaveShort}</span>
+        <span className="max-[40rem]:hidden phone:hidden">{tableCopy.leave}</span>
+        <span className="max-[23rem]:hidden min-[40rem]:hidden phone:inline">
+          {tableCopy.leaveShort}
+        </span>
       </ActionButton>
       <Dialog open={leave.asking} onOpenChange={leave.setAsking}>
         <DialogContent>

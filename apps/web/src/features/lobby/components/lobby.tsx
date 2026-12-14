@@ -28,8 +28,8 @@ export function Lobby({ greeting }: LobbyProps) {
   const busy = sitDown.working;
 
   return (
-    <div className="mb-24 flex max-h-full min-h-0 w-full max-w-4xl flex-col">
-      <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-1 pb-2">
+    <div className="mb-24 flex max-h-full min-h-0 w-full max-w-4xl flex-col phone:mb-0">
+      <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-1 pb-2 phone:pb-0">
         {lobby.myTableId.status === "failed" ? (
           <ErrorState
             className="justify-center"
@@ -44,12 +44,12 @@ export function Lobby({ greeting }: LobbyProps) {
             <span className="sr-only">{lobbyCopy.findingYourTable}</span>
           </p>
         ) : (
-          <PatternFrame className="w-full">
-            <div className="flex flex-col divide-y-2 divide-dashed divide-tile-edge/30">
-              <div className="flex flex-col gap-8 pb-7">
+          <PatternFrame className="w-full" bodyClassName="phone:px-5 phone:py-3">
+            <div className="flex flex-col divide-y-2 divide-dashed divide-tile-edge/30 phone:grid phone:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)] phone:gap-x-6 phone:gap-y-3 phone:divide-y-0">
+              <div className="flex flex-col gap-8 pb-7 phone:[container-type:inline-size] phone:row-span-2 phone:justify-center phone:gap-3 phone:border-r-2 phone:border-dashed phone:border-tile-edge/30 phone:pr-6 phone:pb-0">
                 {greeting}
                 <div className="flex flex-col gap-3">
-                  <div className="flex flex-wrap justify-center gap-3">
+                  <div className="flex flex-wrap justify-center gap-3 phone:flex-col phone:items-stretch phone:@max-[15rem]:[&_button]:px-2 phone:@max-[15rem]:[&_button]:text-sm phone:@max-[15rem]:[&_img]:size-6">
                     <ActionButton
                       tone="red"
                       size="large"
@@ -82,9 +82,9 @@ export function Lobby({ greeting }: LobbyProps) {
                   </Appear>
                 </div>
               </div>
-              <div className="flex flex-col gap-5 py-6">
+              <div className="flex flex-col gap-5 py-6 phone:[container-type:inline-size] phone:col-start-2 phone:gap-3 phone:py-0">
                 <BuyInPicker value={lobby.buyIn} onChange={lobby.chooseBuyIn} disabled={busy} />
-                <div className="flex flex-wrap gap-3">
+                <div className="flex flex-wrap gap-3 phone:flex-nowrap phone:gap-2 phone:@max-[30rem]:gap-1 phone:[&_button]:px-3 phone:[&_button]:text-sm phone:@max-[30rem]:[&_button]:px-1.5 phone:@max-[30rem]:[&_button]:text-xs phone:@max-[30rem]:[&_img]:size-4">
                   <ActionButton
                     tone="blue"
                     icon="plus"
@@ -105,7 +105,7 @@ export function Lobby({ greeting }: LobbyProps) {
                   />
                 </div>
               </div>
-              <div className="pt-6">
+              <div className="pt-6 phone:col-start-2 phone:pt-0">
                 <JoinLinkForm
                   text={lobby.joinLink.text}
                   invalid={lobby.joinLink.invalid}
@@ -114,7 +114,7 @@ export function Lobby({ greeting }: LobbyProps) {
                   onSubmit={lobby.joinLink.submit}
                 />
               </div>
-              <LearnLinks className="pt-6" />
+              <LearnLinks className="pt-6 phone:hidden" />
             </div>
           </PatternFrame>
         )}

@@ -43,11 +43,13 @@ export function ToastTile({ kind, title, icon, action }: ToastTileProps) {
       )}
     >
       <span aria-hidden className={toneOf({ kind })} />
-      <div className="flex flex-1 flex-col gap-2 p-3">
-        <PatternBand className="h-2 w-full opacity-70" />
-        <div className="flex items-center justify-between gap-3">
+      <div className="flex flex-1 flex-col gap-2 p-3 phone:gap-0 phone:px-2.5 phone:py-1.5 phone-upright:gap-0 phone-upright:px-2.5 phone-upright:py-1.5">
+        <PatternBand className="h-2 w-full opacity-70 phone:hidden phone-upright:hidden" />
+        <div className="flex items-center justify-between gap-3 phone:gap-2 phone-upright:gap-2">
           {icon && <GameIcon name={icon} size={30} />}
-          <p className="flex-1 font-game text-base">{title}</p>
+          <p className="flex-1 font-game text-base phone:text-sm phone:leading-snug phone-upright:text-sm phone-upright:leading-snug">
+            {title}
+          </p>
           {action}
         </div>
       </div>

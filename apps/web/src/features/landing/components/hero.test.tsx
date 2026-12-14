@@ -35,7 +35,23 @@ describe("Hero", () => {
 
   it("points to the rules and to why the game is fair", () => {
     render(<Hero table={<div data-testid="table" />} />);
-    expect(screen.getByText(landingCopy.fair)).toBeInTheDocument();
-    expect(screen.getByRole("navigation", { name: sharedCopy.learnMore })).toBeInTheDocument();
+    expect(screen.getByText(landingCopy.fair, { ignore: ".phone\\:flex" })).toBeInTheDocument();
+    const navs = screen.getAllByRole("navigation", { name: sharedCopy.learnMore });
+    expect(navs.filter((nav) => !nav.className.includes("phone:flex"))).toHaveLength(1);
+  });
+
+  it("keeps the fair line and the learn links beside the Play button on a phone held sideways", () => {
+    render(<Hero table={<div data-testid="table" />} />);
+    const phoneLine = screen.getByText(landingCopy.fair, { selector: ".phone\\:flex" });
+    expect(phoneLine.className).toContain("hidden");
+    const phoneNavs = screen.getAllByRole("navigation", { name: sharedCopy.learnMore });
+    expect(phoneNavs.some((nav) => nav.className.includes("phone:flex"))).toBe(true);
+  });
+
+  it("hides the three move cards on a phone held sideways", () => {
+    render(<Hero table={<div data-testid="table" />} />);
+    expect(screen.getByRole("list", { name: landingCopy.movesLabel }).className).toContain(
+      "phone:hidden"
+    );
   });
 });

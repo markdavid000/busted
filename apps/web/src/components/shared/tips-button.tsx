@@ -4,9 +4,14 @@ import { showTips } from "@/lib/tips-request";
 import { ActionButton } from "./action-button";
 import { sharedCopy } from "./copy";
 
-export function TipsButton() {
+interface TipsButtonProps {
+  className?: string;
+}
+
+export function TipsButton({ className }: TipsButtonProps) {
   return (
     <ActionButton
+      className={className}
       tone="quiet"
       size="small"
       icon="target"
