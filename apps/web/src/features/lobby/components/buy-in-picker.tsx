@@ -24,7 +24,7 @@ export function BuyInPicker({ value, onChange, disabled }: BuyInPickerProps) {
       <legend className="mb-2 font-game text-lg phone:mb-1 phone:text-base">
         {lobbyCopy.buyIn}
       </legend>
-      <div className="flex flex-wrap gap-2 phone:flex-nowrap phone:gap-1.5">
+      <div className="flex flex-wrap gap-2 phone:gap-1.5">
         {BUY_INS.map((buyIn) => {
           const checked = buyIn === value;
           return (
