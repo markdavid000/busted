@@ -1,6 +1,6 @@
 # Let players install Busted like an app
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Technical version:** [ADR-2026-12-14-install-as-an-app.md](ADR-2026-12-14-install-as-an-app.md)
 
 ## What is the problem?

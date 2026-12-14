@@ -2,7 +2,7 @@
 
 ## 1. Scope
 
-Implements [ADR-2026-12-14-phone-game-mode](../adr/ADR-2026-12-14-phone-game-mode.md), accepted on 14 December 2026. Installing as an app is a separate ADR and a separate plan.
+Implements [ADR-2026-12-14-phone-game-mode](../adr/ADR-2026-12-14-phone-game-mode.md), accepted on 14 December 2026. Plan approved by MarkDavid in chat the same day, with the Pidgin "Abeg" opening on the turn card. Installing as an app is a separate ADR and a separate plan.
 
 Every change is behind the `phone` variant (a touchscreen held sideways, under 500 points tall) or the `phone-upright` variant (a touchscreen held upright, under 500 points wide). Desktop and tablets render exactly as before.
 
@@ -64,7 +64,7 @@ In `components/shared/copy.ts`:
 
 | Key         | Text                                                                           |
 | ----------- | ------------------------------------------------------------------------------ |
-| `turnTitle` | Turn your phone sideways                                                       |
+| `turnTitle` | Abeg, turn your phone sideways                                                 |
 | `turnBody`  | The table needs the whole width. Turn your phone and we'll carry on from here. |
 | `menu`      | Menu                                                                           |
 | `closeMenu` | Close the menu                                                                 |
@@ -92,7 +92,7 @@ The sketches are in the ADR's diagram section. The turn card:
 │        │   │ ─►  ┌───────┐   │   phone tips over, on a loop
 │        └───┘     └───────┘   │   (still in calm motion)
 │                              │
-│   Turn your phone sideways   │   Irish Grover
+│ Abeg, turn your phone sideways│   Irish Grover
 │   The table needs the whole  │   Nunito
 │   width. Turn your phone and │
 │   we'll carry on from here.  │

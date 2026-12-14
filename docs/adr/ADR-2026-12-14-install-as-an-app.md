@@ -1,7 +1,7 @@
 # ADR-2026-12-14: Install Busted as an app
 
-- **Status:** Proposed
-- **Approved by:** (name, date; filled in by the maintainer)
+- **Status:** Accepted
+- **Approved by:** MarkDavid, 14th Dec 2026, in chat
 - **Companion:** [ADR-2026-12-14-install-as-an-app-for-dummies.md](ADR-2026-12-14-install-as-an-app-for-dummies.md)
 - **Builds on:** [Phone game mode](ADR-2026-12-14-phone-game-mode.md)
 
