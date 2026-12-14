@@ -44,12 +44,12 @@ export function Lobby({ greeting }: LobbyProps) {
             <span className="sr-only">{lobbyCopy.findingYourTable}</span>
           </p>
         ) : (
-          <PatternFrame className="w-full">
-            <div className="flex flex-col divide-y-2 divide-dashed divide-tile-edge/30">
-              <div className="flex flex-col gap-8 pb-7 phone:gap-3 phone:pb-3">
+          <PatternFrame className="w-full" bodyClassName="phone:px-5 phone:py-3">
+            <div className="flex flex-col divide-y-2 divide-dashed divide-tile-edge/30 phone:grid phone:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)] phone:gap-x-6 phone:gap-y-3 phone:divide-y-0">
+              <div className="flex flex-col gap-8 pb-7 phone:row-span-2 phone:justify-center phone:gap-3 phone:border-r-2 phone:border-dashed phone:border-tile-edge/30 phone:pr-6 phone:pb-0">
                 {greeting}
                 <div className="flex flex-col gap-3">
-                  <div className="flex flex-wrap justify-center gap-3">
+                  <div className="flex flex-wrap justify-center gap-3 phone:flex-col phone:items-stretch">
                     <ActionButton
                       tone="red"
                       size="large"
@@ -82,9 +82,9 @@ export function Lobby({ greeting }: LobbyProps) {
                   </Appear>
                 </div>
               </div>
-              <div className="flex flex-col gap-5 py-6 phone:gap-3 phone:py-3">
+              <div className="flex flex-col gap-5 py-6 phone:col-start-2 phone:gap-3 phone:py-0">
                 <BuyInPicker value={lobby.buyIn} onChange={lobby.chooseBuyIn} disabled={busy} />
-                <div className="flex flex-wrap gap-3">
+                <div className="flex flex-wrap gap-3 phone:flex-nowrap phone:gap-2 phone:[&_button]:px-3 phone:[&_button]:text-sm">
                   <ActionButton
                     tone="blue"
                     icon="plus"
@@ -105,7 +105,7 @@ export function Lobby({ greeting }: LobbyProps) {
                   />
                 </div>
               </div>
-              <div className="pt-6 phone:pt-3">
+              <div className="pt-6 phone:col-start-2 phone:pt-0">
                 <JoinLinkForm
                   text={lobby.joinLink.text}
                   invalid={lobby.joinLink.invalid}
@@ -114,7 +114,7 @@ export function Lobby({ greeting }: LobbyProps) {
                   onSubmit={lobby.joinLink.submit}
                 />
               </div>
-              <LearnLinks className="pt-6 phone:pt-3" />
+              <LearnLinks className="pt-6 phone:hidden" />
             </div>
           </PatternFrame>
         )}

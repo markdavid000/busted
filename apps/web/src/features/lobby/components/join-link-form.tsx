@@ -22,7 +22,7 @@ export function JoinLinkForm({ text, invalid, disabled, onChange, onSubmit }: Jo
         onSubmit();
       }}
     >
-      <label htmlFor={inputId} className="font-game text-lg">
+      <label htmlFor={inputId} className="font-game text-lg phone:text-base">
         {lobbyCopy.joinWithLink}
       </label>
       <div className="flex items-center gap-3">
@@ -34,7 +34,7 @@ export function JoinLinkForm({ text, invalid, disabled, onChange, onSubmit }: Jo
           placeholder={lobbyCopy.joinWithLinkLabel}
           aria-invalid={invalid || undefined}
           onChange={(event) => onChange(event.target.value)}
-          className="min-h-14 min-w-0 flex-1 rounded-xl border-2 border-tile-edge/50 bg-background px-4 py-3 text-lg focus-visible:ring-4 focus-visible:ring-ring/60 focus-visible:outline-none"
+          className="min-h-14 min-w-0 flex-1 rounded-xl border-2 border-tile-edge/50 bg-background px-4 py-3 text-lg focus-visible:ring-4 focus-visible:ring-ring/60 focus-visible:outline-none phone:min-h-11 phone:py-2 phone:text-base"
         />
         <ActionButton type="submit" tone="quiet" icon="zoom" disabled={disabled}>
           {lobbyCopy.findTable}
