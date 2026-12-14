@@ -141,7 +141,7 @@ export function GameSeat({
       </span>
       <span
         className={cn(
-          layout === "row" && "flex flex-col items-start gap-0.5",
+          layout === "row" && "flex flex-col items-start gap-2.5",
           layout === "centered" && "flex items-center gap-1.5",
           layout === "stacked" && "contents"
         )}
