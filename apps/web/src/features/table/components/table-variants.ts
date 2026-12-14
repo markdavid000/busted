@@ -7,11 +7,21 @@ export const screenFrameVariants = cva(
 export const seatSlotVariants = cva("", {
   variants: {
     side: {
-      top: "col-start-2 row-start-1 justify-self-center phone:col-start-1 phone:justify-self-center",
-      left: "col-start-1 row-start-2 justify-self-end phone:justify-self-center",
-      right:
-        "col-start-3 row-start-2 justify-self-start phone:row-start-1 phone:justify-self-center",
-      bottom: "col-start-2 row-start-3 justify-self-center phone:col-start-3 phone:row-start-2",
+      top: "col-start-2 row-start-1 justify-self-center",
+      left: "col-start-1 row-start-2 justify-self-end",
+      right: "col-start-3 row-start-2 justify-self-start",
+      bottom: "col-start-2 row-start-3 justify-self-center",
+    },
+  },
+});
+
+export const phoneSeatSlotVariants = cva("", {
+  variants: {
+    side: {
+      top: "phone:col-start-1 phone:row-start-1 phone:justify-self-center",
+      left: "phone:col-start-1 phone:row-start-2 phone:justify-self-center",
+      right: "phone:col-start-3 phone:row-start-1 phone:justify-self-center",
+      bottom: "phone:col-start-3 phone:row-start-2 phone:justify-self-center",
     },
   },
 });

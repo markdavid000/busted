@@ -23,11 +23,11 @@ export function LearnLinks({ className }: LearnLinksProps) {
       </TileLink>
       <Link
         href={routes.privacy}
-        className="basis-full rounded-md px-2 py-1 text-center text-sm font-bold text-muted-foreground underline underline-offset-4 hover:text-foreground focus-visible:ring-4 focus-visible:ring-ring/60 focus-visible:outline-none"
+        className="basis-full rounded-md px-2 py-1 text-center text-sm font-bold text-muted-foreground underline underline-offset-4 hover:text-foreground focus-visible:ring-4 focus-visible:ring-ring/60 focus-visible:outline-none phone:px-0 phone:text-left"
       >
         {sharedCopy.privacy}
       </Link>
-      <Disclaimer className="basis-full" />
+      <Disclaimer className="basis-full phone:text-left" />
     </nav>
   );
 }

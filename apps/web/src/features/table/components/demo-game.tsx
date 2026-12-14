@@ -72,9 +72,9 @@ export function DemoGame() {
     <div
       role="img"
       aria-label={tableCopy.demoLabel}
-      className="flex w-full max-w-[38rem] flex-col items-center gap-1"
+      className="flex w-full max-w-[38rem] flex-col items-center gap-1 phone:w-[38rem] phone:shrink-0 phone:scale-[0.44]"
     >
-      <div aria-hidden className="flex min-h-12 items-center">
+      <div aria-hidden className="flex min-h-12 items-center phone:hidden">
         <CurrentBid
           bid={current}
           bidderName={latest ? tableCopy.demoNames[LAYOUT[latest.seat]?.side ?? "bottom"] : null}

@@ -7,6 +7,7 @@ import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { Cowrie } from "@/components/shared/cowrie";
 import { GameIcon } from "@/components/shared/game-icon";
 import { TileLink } from "@/components/shared/tile-link";
+import { cn } from "cn";
 import { useMediaQuery } from "@/hooks/use-media-query";
 import { useSoundOn } from "@/hooks/use-sound-on";
 import { useThemeColors } from "@/hooks/use-theme-colors";
@@ -34,7 +35,7 @@ import { RoundHistory } from "./round-history";
 import { RoundHistoryList } from "./round-history-list";
 import { TurnBanner } from "./turn-banner";
 import { RevealCard } from "./reveal-card";
-import { seatSlotVariants } from "./table-variants";
+import { phoneSeatSlotVariants, seatSlotVariants } from "./table-variants";
 import { sameAddress } from "@busted/game";
 import { workingLabel } from "@/hooks/use-action";
 import { routes } from "@/config/routes";
@@ -182,7 +183,13 @@ export function GameView({ game }: GameViewProps) {
         <div className="grid min-h-0 w-full max-w-5xl flex-1 grid-cols-[minmax(4.5rem,auto)_minmax(0,1fr)_minmax(4.5rem,auto)] grid-rows-[auto_minmax(0,1fr)_auto] items-center gap-x-2 gap-y-1 phone:grid-cols-[auto_minmax(0,1fr)_auto] phone:grid-rows-2 phone:gap-x-4">
           {layout.map((placement, index) =>
             seats[index] ? (
-              <div key={placement.side} className={seatSlotVariants({ side: placement.side })}>
+              <div
+                key={placement.side}
+                className={cn(
+                  seatSlotVariants({ side: placement.side }),
+                  phoneSeatSlotVariants({ side: placement.side })
+                )}
+              >
                 {seatAt(index, "full", placement.side === "right" ? "left" : "right")}
               </div>
             ) : null

@@ -22,7 +22,7 @@ import { RemoveGuestButton } from "./remove-guest-button";
 import { CopyInviteButton } from "./copy-invite-button";
 import { InviteSeat } from "./invite-seat";
 import { SeatBadge } from "./seat-badge";
-import { seatSlotVariants } from "./table-variants";
+import { phoneSeatSlotVariants, seatSlotVariants } from "./table-variants";
 import { workingLabel } from "@/hooks/use-action";
 
 interface WaitingRoomProps {
@@ -132,7 +132,13 @@ export function WaitingRoom({ room }: WaitingRoomProps) {
       ) : (
         <div className="grid min-h-0 w-full flex-1 grid-cols-[minmax(5rem,auto)_minmax(0,1fr)_minmax(5rem,auto)] grid-rows-[auto_minmax(0,1fr)_auto] items-center gap-3">
           {layout.map((placement, index) => (
-            <div key={placement.side} className={seatSlotVariants({ side: placement.side })}>
+            <div
+              key={placement.side}
+              className={cn(
+                seatSlotVariants({ side: placement.side }),
+                phoneSeatSlotVariants({ side: placement.side })
+              )}
+            >
               {seatAt(index, false)}
             </div>
           ))}
