@@ -28,7 +28,10 @@ export function SignInPanel({ next }: SignInPanelProps) {
   const busy = !ready || state.kind === "working";
 
   return (
-    <PatternFrame className="w-full max-w-md" bodyClassName="phone:px-5 phone:py-3">
+    <PatternFrame
+      className="w-full max-w-md phone:[container-type:inline-size]"
+      bodyClassName="phone:px-5 phone:py-3 phone:@max-[19rem]:px-3 phone:@max-[19rem]:[&_button]:px-3 phone:@max-[19rem]:[&_button]:text-base"
+    >
       <div className="flex flex-col gap-5 py-2 phone:gap-2.5 phone:py-0">
         <h2 className="text-center text-4xl phone:text-2xl">{accountCopy.signInTitle}</h2>
         <p className="text-center text-base text-muted-foreground phone:text-sm">

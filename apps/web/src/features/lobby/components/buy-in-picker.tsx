@@ -31,7 +31,7 @@ export function BuyInPicker({ value, onChange, disabled }: BuyInPickerProps) {
             <label
               key={buyIn.toString()}
               className={cn(
-                "flex cursor-pointer items-center gap-1.5 rounded-xl border-2 px-3 py-2 font-game text-base transition-[translate,box-shadow] select-none @max-[22rem]:px-2 @max-[22rem]:text-xs phone:min-h-10 phone:gap-1 phone:px-2.5 phone:py-1 phone:text-sm phone:whitespace-nowrap",
+                "flex cursor-pointer items-center gap-1.5 rounded-xl border-2 px-3 py-2 font-game text-base transition-[translate,box-shadow] select-none phone:min-h-10 phone:gap-1 phone:px-2.5 phone:py-1 phone:text-sm phone:whitespace-nowrap phone:@max-[24rem]:px-2 phone:@max-[24rem]:text-xs",
                 "has-focus-visible:ring-4 has-focus-visible:ring-ring/60",
                 checked
                   ? "translate-y-0.5 border-seat-yellow-edge bg-seat-yellow text-seat-yellow-foreground shadow-[0_2px_0_0_var(--color-seat-yellow-edge)]"

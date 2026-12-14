@@ -46,7 +46,9 @@ export function BidControl({
   const label = (working: string) => workingLabel(confirm, working);
   const stepButton = cn(
     "rounded-lg bg-tile font-game text-xl text-tile-foreground disabled:opacity-35",
-    compact ? "size-11 phone:size-9 phone:text-lg" : "size-9 pointer-coarse:size-11"
+    compact
+      ? "size-11 phone:size-9 phone:text-lg phone:@max-[44rem]:size-8"
+      : "size-9 pointer-coarse:size-11"
   );
   const quantity = chosen ? (
     <div
@@ -112,7 +114,7 @@ export function BidControl({
       sound="knock"
       size={compact ? "small" : "medium"}
       ref={actionRef}
-      className="min-w-36 max-[40rem]:min-w-28 phone:min-w-0 phone:px-4"
+      className="min-w-36 max-[40rem]:min-w-28 phone:min-w-0 phone:px-4 phone:@max-[44rem]:px-2.5 phone:@max-[44rem]:text-sm"
       disabled={busy && !placing}
       working={placing}
       workingLabel={label(tableCopy.placingBid)}

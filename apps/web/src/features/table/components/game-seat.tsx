@@ -37,7 +37,7 @@ interface GameSeatProps {
   holdDice: boolean;
   size?: SeatSize;
   bidSide?: BidSide;
-  layout?: "stacked" | "row" | "centered";
+  layout?: "stacked" | "row" | "centered" | "pile";
 }
 
 export function GameSeat({
@@ -88,7 +88,7 @@ export function GameSeat({
       className={cn(
         layout === "row" ? "flex flex-row items-center gap-2" : "flex flex-col gap-1",
         layout === "stacked" && (compact ? "items-start" : "items-center"),
-        layout === "centered" && "items-center",
+        (layout === "centered" || layout === "pile") && "items-center",
         !isActive && "opacity-50 grayscale"
       )}
     >
@@ -126,7 +126,7 @@ export function GameSeat({
               <ComputerTag small />
             </span>
           ) : null}
-          {compact && layout !== "centered"
+          {compact && layout !== "centered" && layout !== "pile"
             ? null
             : bidAppear(
                 cn(
@@ -135,7 +135,7 @@ export function GameSeat({
                 )
               )}
         </span>
-        {compact && layout !== "centered" ? (
+        {compact && layout !== "centered" && layout !== "pile" ? (
           <span className={cn("flex", layout === "stacked" && "w-11")}>{bidAppear()}</span>
         ) : null}
       </span>
@@ -143,13 +143,16 @@ export function GameSeat({
         className={cn(
           layout === "row" && "flex flex-col items-start gap-2.5",
           layout === "centered" && "flex items-center gap-1.5",
+          layout === "pile" && "flex flex-col items-center gap-1",
           layout === "stacked" && "contents"
         )}
       >
         <figcaption
           className={cn(
             "truncate font-game leading-tight",
-            compact ? "max-w-20 text-xs phone:max-w-28" : "max-w-28 text-sm"
+            compact
+              ? "max-w-20 text-xs phone:max-w-28 phone:@max-[44rem]:max-w-16"
+              : "max-w-28 text-sm"
           )}
         >
           {shown || (

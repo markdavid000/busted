@@ -9,7 +9,7 @@ import { GameIcon } from "@/components/shared/game-icon";
 import { TileLink } from "@/components/shared/tile-link";
 import { cn } from "cn";
 import { MenuSheet } from "@/components/shared/menu-sheet";
-import { PHONE_GAME_QUERY } from "@/config/phone";
+import { NARROW_PHONE_QUERY, PHONE_GAME_QUERY } from "@/config/phone";
 import { useMediaQuery } from "@/hooks/use-media-query";
 import { useSoundOn } from "@/hooks/use-sound-on";
 import { useThemeColors } from "@/hooks/use-theme-colors";
@@ -56,6 +56,7 @@ export function GameView({ game }: GameViewProps) {
   const small = useMediaQuery(SMALL);
   const phone = useMediaQuery(PHONE_LAYOUT_QUERY);
   const sideways = useMediaQuery(PHONE_GAME_QUERY);
+  const narrow = useMediaQuery(NARROW_PHONE_QUERY);
   const [historyOpen, setHistoryOpen] = useState(false);
   const [cardUp, setCardUp] = useState(false);
   if (game.reveal !== null && !cardUp) setCardUp(true);
@@ -96,7 +97,7 @@ export function GameView({ game }: GameViewProps) {
         holdDice={game.boardRevealed || cardUp}
         size={size}
         bidSide={bidSide}
-        layout={sideways ? "row" : "stacked"}
+        layout={sideways ? (narrow ? "pile" : "row") : "stacked"}
       />
     );
   };
@@ -123,7 +124,7 @@ export function GameView({ game }: GameViewProps) {
   return (
     <div
       data-table-screen
-      className="relative flex max-h-full min-h-0 w-full max-w-[68rem] flex-1 flex-col items-center gap-2 overflow-hidden px-2 pt-1 pb-4 max-[40rem]:px-0 phone:grid phone:max-w-none phone:grid-cols-[minmax(0,1fr)_15rem] phone:grid-rows-[auto_auto_minmax(0,1fr)] phone:items-start phone:gap-x-4 phone:gap-y-3 phone:pb-1"
+      className="relative flex max-h-full min-h-0 w-full max-w-[68rem] flex-1 flex-col items-center gap-2 overflow-hidden px-2 pt-1 pb-4 max-[40rem]:px-0 phone:[container-type:inline-size] phone:grid phone:max-w-none phone:grid-cols-[minmax(0,1fr)_15rem] phone:grid-rows-[auto_auto_minmax(0,1fr)] phone:items-start phone:gap-x-4 phone:gap-y-3 phone:pb-1 phone:@max-[44rem]:grid-cols-[minmax(0,1fr)_13rem]"
     >
       <h1 ref={headingRef} tabIndex={-1} className="sr-only">
         {tableCopy.tableName(table.id.toString())}
@@ -188,7 +189,7 @@ export function GameView({ game }: GameViewProps) {
           {bottomIndex >= 0 ? seatAt(bottomIndex, "tight") : null}
         </div>
       ) : (
-        <div className="grid min-h-0 w-full max-w-5xl flex-1 grid-cols-[minmax(4.5rem,auto)_minmax(0,1fr)_minmax(4.5rem,auto)] grid-rows-[auto_minmax(0,1fr)_auto] items-center gap-x-2 gap-y-1 phone:col-start-1 phone:row-span-2 phone:row-start-2 phone:h-full phone:grid-cols-[auto_minmax(0,1fr)_auto] phone:grid-rows-2 phone:gap-x-4">
+        <div className="grid min-h-0 w-full max-w-5xl flex-1 grid-cols-[minmax(4.5rem,auto)_minmax(0,1fr)_minmax(4.5rem,auto)] grid-rows-[auto_minmax(0,1fr)_auto] items-center gap-x-2 gap-y-1 phone:col-start-1 phone:row-span-2 phone:row-start-2 phone:h-full phone:grid-cols-[auto_minmax(0,1fr)_auto] phone:grid-rows-2 phone:gap-x-4 phone:@max-[44rem]:gap-x-2">
           {layout.map((placement, index) =>
             seats[index] ? (
               <div
@@ -232,7 +233,10 @@ export function GameView({ game }: GameViewProps) {
         quiet={game.myTurn}
         className="phone:col-start-2 phone:row-start-2"
       />
-      <Appear show={controlsShown} className="phone:col-start-2 phone:row-start-3 phone:w-60">
+      <Appear
+        show={controlsShown}
+        className="phone:col-start-2 phone:row-start-3 phone:w-60 phone:@max-[44rem]:w-52"
+      >
         <BidControl
           actionRef={actionRef}
           compact={small || phone}

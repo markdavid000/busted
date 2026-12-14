@@ -172,11 +172,11 @@ export function WaitingRoom({ room }: WaitingRoomProps) {
           </div>
         </div>
       )}
-      <div className="flex flex-wrap items-center justify-center gap-4 max-[40rem]:gap-2 phone:col-start-2 phone:flex-col phone:gap-2">
+      <div className="flex flex-wrap items-center justify-center gap-4 max-[40rem]:gap-2 phone:col-start-2 phone:flex-col phone:gap-2 phone:pr-12">
         <p
           role="status"
           aria-live="polite"
-          className="text-center font-game text-xl max-[40rem]:text-base phone:text-lg"
+          className="text-center font-game text-xl max-[40rem]:text-base phone:text-base"
         >
           <Appear show swapKey={room.timeUp ? tableCopy.timeUp : room.line} inline>
             {room.timeUp ? tableCopy.timeUp : room.line}
