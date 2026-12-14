@@ -90,7 +90,7 @@ export function DemoGame() {
       </div>
       <div
         aria-hidden
-        className="grid w-full grid-cols-[minmax(4.5rem,auto)_minmax(0,1fr)_minmax(4.5rem,auto)] grid-rows-[auto_minmax(0,1fr)_auto] items-center gap-x-2 gap-y-1 phone:gap-x-11 phone:gap-y-0.5"
+        className="grid w-full grid-cols-[minmax(4.5rem,auto)_minmax(0,1fr)_minmax(4.5rem,auto)] grid-rows-[auto_minmax(0,1fr)_auto] items-center gap-x-2 gap-y-1 phone:gap-x-2 phone:gap-y-0.5"
       >
         {LAYOUT.map((placement, seat) => {
           const bid = [...placed].reverse().find((entry) => entry.seat === seat);
@@ -98,7 +98,10 @@ export function DemoGame() {
           return (
             <div
               key={placement.side}
-              className={seatSlotVariants({ side: placement.side, className: "relative" })}
+              className={seatSlotVariants({
+                side: placement.side,
+                className: placement.side === "left" ? "relative phone:pr-9" : "relative",
+              })}
             >
               <GameSeat
                 name={tableCopy.demoNames[placement.side]}
