@@ -80,7 +80,7 @@ export function SeatBadge({
         <span
           className={cn(
             "font-game",
-            compact ? "max-w-24 truncate text-xs phone:max-w-[6ch]" : "text-base"
+            compact ? "max-w-24 truncate text-xs phone:max-w-28" : "text-base"
           )}
         >
           {isMe

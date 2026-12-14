@@ -34,7 +34,7 @@ export function PlacedBid({ bid, bidderName }: PlacedBidProps) {
             {tableCopy.currentBidIs}
           </span>
           {bidderName ? (
-            <span className="max-w-20 truncate font-game text-xs phone:max-w-[6ch] phone:text-[0.65rem]">
+            <span className="max-w-20 truncate font-game text-xs phone:max-w-24 phone:text-[0.65rem]">
               {bidderName}
             </span>
           ) : null}

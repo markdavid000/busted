@@ -149,7 +149,7 @@ export function GameSeat({
         <figcaption
           className={cn(
             "truncate font-game leading-tight",
-            compact ? "max-w-20 text-xs phone:max-w-[6ch]" : "max-w-28 text-sm"
+            compact ? "max-w-20 text-xs phone:max-w-28" : "max-w-28 text-sm"
           )}
         >
           {shown || (

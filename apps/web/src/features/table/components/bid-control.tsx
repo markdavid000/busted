@@ -125,13 +125,15 @@ export function BidControl({
         sound="drum"
         size={compact ? "small" : "medium"}
         ref={chosen ? undefined : actionRef}
-        className="min-w-36 max-[40rem]:min-w-28 phone:col-span-2 phone:min-w-0 phone:leading-tight phone:whitespace-normal"
+        className="min-w-36 max-[40rem]:min-w-28 phone:col-span-2 phone:min-w-0"
         disabled={busy && !calling}
         working={calling}
         workingLabel={label(tableCopy.callingBluff)}
         onClick={onCall}
       >
-        {tableCopy.callBluffOn(bidderName)}
+        <span className="min-w-0 truncate phone:max-w-[11rem]">
+          {tableCopy.callBluffOn(bidderName)}
+        </span>
       </ActionButton>
     ) : null;
 
