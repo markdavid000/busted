@@ -1,7 +1,7 @@
 # ADR-2026-12-14: Phone game mode
 
-- **Status:** Proposed
-- **Approved by:** (name, date; filled in by the maintainer)
+- **Status:** Accepted
+- **Approved by:** MarkDavid, 14th Dec 2026, in chat; the rotate card moved to start at sign-in
 - **Companion:** [ADR-2026-12-14-phone-game-mode-for-dummies.md](ADR-2026-12-14-phone-game-mode-for-dummies.md)
 - **Builds on:** [Look, feel and sound](ADR-2026-11-11-look-feel-and-sound.md)
 
@@ -46,7 +46,11 @@ One custom Tailwind variant, `phone`, already added on this branch:
 
 A mouse or trackpad never matches `pointer: coarse`, and no desktop or tablet screen held sideways is under 500 points tall, so desktop and tablets keep today's layout exactly.
 
-A phone held upright gets a full-screen "Turn your phone sideways" card on the lobby, waiting room and game table, where the game needs the width. Landing, sign-in, welcome and the learn pages keep working upright, using the same compact phone layout.
+The landing page and the learn pages (how to play, why it's fair, privacy) keep working with the phone upright, so anyone can read about Busted before playing. From sign-in onward (sign-in, refresh, welcome, lobby, waiting room, game table, history), a phone held upright gets a full-screen **turn card**: a branded panel in the game's own look (the adire pattern frame, a wooden tile, a phone that tips over into landscape, and a short, warm line of copy), asking the player to turn the phone sideways. It disappears the moment the phone turns. It is shown by a second variant, `phone-upright`:
+
+```css
+@media (pointer: coarse) and (orientation: portrait) and (max-width: 500px);
+```
 
 ### How it is built
 

@@ -1,6 +1,6 @@
 # Make Busted feel like a mobile game on phones
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Technical version:** [ADR-2026-12-14-phone-game-mode.md](ADR-2026-12-14-phone-game-mode.md)
 
 ## What is the problem?
@@ -13,7 +13,7 @@ When someone holds a phone sideways, every screen switches to a game-style layou
 
 Computers and tablets keep exactly the layout they have now. The new layout switches on only for a touch screen held sideways and shorter than 500 points, and no computer or tablet matches that.
 
-If the phone is held upright on the lobby, waiting room or game table, a card asks the player to turn it sideways.
+The front page still works with the phone upright, so anyone can read about Busted first. From the sign-in screen onward, if the phone is upright, a card in Busted's own style (the patterned frame, the wooden look, a little phone tipping sideways) asks the player to turn it.
 
 ## What changes for people?
 
