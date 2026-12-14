@@ -17,33 +17,37 @@ export function Hero({ table }: HeroProps) {
   return (
     <section
       aria-labelledby="hero-title"
-      className="mx-auto my-auto flex w-full max-w-6xl flex-col gap-8 px-4 py-6 phone:my-0 phone:h-full phone:max-w-none phone:justify-center phone:gap-0 phone:py-2 phone:pr-[max(4.5rem,env(safe-area-inset-right))] phone:pl-[max(1rem,env(safe-area-inset-left))]"
+      className="mx-auto my-auto flex w-full max-w-6xl flex-col gap-8 px-4 py-6 phone:my-0 phone:h-full phone:max-w-none phone:justify-center phone:gap-0 phone:py-2 phone:pr-[calc(max(0.75rem,env(safe-area-inset-right))+3.5rem)] phone:pl-[max(1rem,env(safe-area-inset-left))]"
     >
-      <div className="grid items-center gap-8 lg:grid-cols-[0.85fr_1.15fr] phone:h-full phone:grid-cols-[minmax(0,1fr)_auto] phone:gap-4">
+      <div className="grid items-center gap-8 lg:grid-cols-[0.85fr_1.15fr] phone:h-full phone:grid-cols-[minmax(0,0.72fr)_minmax(0,1fr)] phone:gap-4">
         <div className="flex flex-col items-center gap-6 text-center lg:items-start lg:text-left phone:items-start phone:gap-2.5 phone:text-left">
           <div className="flex items-center gap-5 sm:gap-7 phone:gap-3">
-            <TumblingDie className="size-20 shrink-0 sm:size-24 phone:-m-7 phone:size-28 phone:scale-50" />
+            <TumblingDie className="size-20 shrink-0 sm:size-24 phone:-m-8 phone:size-28 phone:scale-[0.45]" />
             <h1
               id="hero-title"
-              className="text-6xl drop-shadow-[0_4px_0_var(--color-tile-edge)] sm:text-8xl phone:text-5xl"
+              className="text-6xl drop-shadow-[0_4px_0_var(--color-tile-edge)] sm:text-8xl phone:text-4xl"
             >
               {siteConfig.name}
             </h1>
           </div>
-          <p className="font-game text-2xl sm:text-3xl phone:text-lg">{landingCopy.tagline}</p>
+          <p className="font-game text-2xl sm:text-3xl phone:text-base">{landingCopy.tagline}</p>
           <p className="max-w-xl text-lg text-muted-foreground phone:hidden">
             {landingCopy.explainer}
           </p>
-          <p className="hidden items-center gap-1.5 text-sm phone:flex">
+          <p className="hidden items-center gap-1.5 text-xs phone:flex">
             <GameIcon name="lock" size={20} />
             {landingCopy.fair}
           </p>
           <TileLink href={routes.play} tone="red" size="large" icon="play">
             {landingCopy.play}
           </TileLink>
-          <LearnLinks className="hidden phone:flex phone:justify-start phone:gap-2" />
+          <LearnLinks
+            tileSize="small"
+            withPrivacy={false}
+            className="hidden phone:flex phone:justify-start phone:gap-2"
+          />
         </div>
-        <div className="flex justify-center phone:h-full phone:w-[17rem] phone:items-center phone:overflow-hidden">
+        <div className="flex justify-center phone:h-full phone:min-w-0 phone:items-center">
           {table}
         </div>
       </div>

@@ -37,6 +37,7 @@ interface GameSeatProps {
   holdDice: boolean;
   size?: SeatSize;
   bidSide?: BidSide;
+  layout?: "stacked" | "row" | "centered";
 }
 
 export function GameSeat({
@@ -54,6 +55,7 @@ export function GameSeat({
   holdDice,
   size = "full",
   bidSide = "right",
+  layout = "stacked",
 }: GameSeatProps) {
   const { diceShown, ownShown, lost, lostSeen } = useHeldDice(dice, ownDice, holdDice);
   const compact = size === "compact";
@@ -84,8 +86,9 @@ export function GameSeat({
         .filter(Boolean)
         .join(", ")}
       className={cn(
-        "flex flex-col gap-1",
-        compact ? "items-start" : "items-center",
+        layout === "row" ? "flex flex-row items-center gap-2" : "flex flex-col gap-1",
+        layout === "stacked" && (compact ? "items-start" : "items-center"),
+        layout === "centered" && "items-center",
         !isActive && "opacity-50 grayscale"
       )}
     >
@@ -123,7 +126,7 @@ export function GameSeat({
               <ComputerTag small />
             </span>
           ) : null}
-          {compact
+          {compact && layout !== "centered"
             ? null
             : bidAppear(
                 cn(
@@ -132,30 +135,40 @@ export function GameSeat({
                 )
               )}
         </span>
-        {compact ? <span className="flex w-11">{bidAppear()}</span> : null}
+        {compact && layout !== "centered" ? (
+          <span className={cn("flex", layout === "stacked" && "w-11")}>{bidAppear()}</span>
+        ) : null}
       </span>
-      <figcaption
+      <span
         className={cn(
-          "truncate font-game leading-tight",
-          compact ? "max-w-20 text-xs" : "max-w-28 text-sm"
+          layout === "row" && "flex flex-col items-start gap-0.5",
+          layout === "centered" && "flex items-center gap-1.5",
+          layout === "stacked" && "contents"
         )}
       >
-        {shown || (
-          <span
-            data-name-loading
-            className="inline-block h-[1em] w-16 animate-pulse rounded bg-muted align-middle calm:animate-none"
-          />
-        )}
-      </figcaption>
-      {isComputer && !compact ? <ComputerTag /> : null}
-      <span className={cn(compact && "flex h-7 items-center")}>
-        <span className="relative">
-          {isActive ? (
-            <SeatDice dice={diceShown} ownDice={ownShown} matching={matching} size={size} />
-          ) : null}
-          <AnimatePresence>
-            {lost > 0 ? <LostDie key={lost} onDone={lostSeen} /> : null}
-          </AnimatePresence>
+        <figcaption
+          className={cn(
+            "truncate font-game leading-tight",
+            compact ? "max-w-20 text-xs" : "max-w-28 text-sm"
+          )}
+        >
+          {shown || (
+            <span
+              data-name-loading
+              className="inline-block h-[1em] w-16 animate-pulse rounded bg-muted align-middle calm:animate-none"
+            />
+          )}
+        </figcaption>
+        {isComputer && !compact ? <ComputerTag /> : null}
+        <span className={cn(compact && "flex h-7 items-center")}>
+          <span className="relative">
+            {isActive ? (
+              <SeatDice dice={diceShown} ownDice={ownShown} matching={matching} size={size} />
+            ) : null}
+            <AnimatePresence>
+              {lost > 0 ? <LostDie key={lost} onDone={lostSeen} /> : null}
+            </AnimatePresence>
+          </span>
         </span>
       </span>
     </figure>
