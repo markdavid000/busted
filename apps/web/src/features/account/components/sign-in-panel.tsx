@@ -28,13 +28,13 @@ export function SignInPanel({ next }: SignInPanelProps) {
   const busy = !ready || state.kind === "working";
 
   return (
-    <PatternFrame className="w-full max-w-md">
-      <div className="flex flex-col gap-5 py-2 phone:gap-2 phone:py-0">
+    <PatternFrame className="w-full max-w-md" bodyClassName="phone:px-5 phone:py-3">
+      <div className="flex flex-col gap-5 py-2 phone:gap-2.5 phone:py-0">
         <h2 className="text-center text-4xl phone:text-2xl">{accountCopy.signInTitle}</h2>
         <p className="text-center text-base text-muted-foreground phone:text-sm">
           {accountCopy.signInIntro}
         </p>
-        <div className="flex flex-col gap-4 phone:gap-2" aria-busy={busy}>
+        <div className="flex flex-col gap-4 phone:gap-2.5" aria-busy={busy}>
           {METHODS.map(({ method, label, tone, icon }) => (
             <ActionButton
               key={method}
@@ -63,11 +63,11 @@ export function SignInPanel({ next }: SignInPanelProps) {
         </div>
         <Link
           href={routes.privacy}
-          className="self-center rounded-md px-2 py-1 text-sm font-bold text-muted-foreground underline underline-offset-4 hover:text-foreground focus-visible:ring-4 focus-visible:ring-ring/60 focus-visible:outline-none"
+          className="self-center rounded-md px-2 py-1 text-sm font-bold text-muted-foreground underline underline-offset-4 hover:text-foreground focus-visible:ring-4 focus-visible:ring-ring/60 focus-visible:outline-none phone:hidden"
         >
           {accountCopy.privacy}
         </Link>
-        <Disclaimer />
+        <Disclaimer className="phone:hidden" />
         {state.kind === "working" && state.method === "returning" && (
           <p role="status" className="text-center font-game text-lg">
             {accountCopy.signingIn}
