@@ -30,7 +30,7 @@ export function Hero({ table }: HeroProps) {
               {siteConfig.name}
             </h1>
           </div>
-          <p className="font-game text-2xl sm:text-3xl phone:text-base phone-upright:text-base phone-upright:whitespace-nowrap">
+          <p className="font-game text-2xl sm:text-3xl phone:text-base phone-upright:text-lg phone-upright:whitespace-nowrap">
             {landingCopy.tagline}
           </p>
           <p className="max-w-xl text-lg text-muted-foreground phone:hidden">
