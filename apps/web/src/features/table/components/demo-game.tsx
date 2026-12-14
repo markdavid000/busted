@@ -2,7 +2,7 @@
 
 import type { Bid, Face } from "@busted/game";
 import { AnimatePresence, motion } from "motion/react";
-import { PHONE_GAME_QUERY } from "@/config/phone";
+import { PHONE_GAME_QUERY, PHONE_UPRIGHT_QUERY } from "@/config/phone";
 import { useCalmMotion } from "@/hooks/use-calm-motion";
 import { useMediaQuery } from "@/hooks/use-media-query";
 import { useThemeColors } from "@/hooks/use-theme-colors";
@@ -46,6 +46,13 @@ function counts(face: Face): boolean {
   return face === FIVES || face === 1;
 }
 
+const SLOT_SPACE: Record<string, string> = {
+  left: "relative phone:pr-9 phone-upright:pr-9",
+  right: "relative phone-upright:pr-9",
+  top: "relative",
+  bottom: "relative",
+};
+
 function phoneSeatLayout(phone: boolean, side: string) {
   if (!phone) return "stacked";
   return side === "top" || side === "bottom" ? "row" : "centered";
@@ -62,7 +69,9 @@ export function DemoGame() {
   });
   const colors = useThemeColors();
   const calm = useCalmMotion();
-  const phone = useMediaQuery(PHONE_GAME_QUERY);
+  const sideways = useMediaQuery(PHONE_GAME_QUERY);
+  const upright = useMediaQuery(PHONE_UPRIGHT_QUERY);
+  const phone = sideways || upright;
   const open = step === "reveal" || step === "result";
   const placed = BIDS.filter((bid) => reached(step, bid.step));
   const latest = placed.at(-1);
@@ -80,7 +89,7 @@ export function DemoGame() {
     <div
       role="img"
       aria-label={tableCopy.demoLabel}
-      className="flex w-full max-w-[38rem] flex-col items-center gap-1 phone:max-w-none"
+      className="flex w-full max-w-[38rem] flex-col items-center gap-1 phone:pointer-events-none phone:max-w-none phone-upright:pointer-events-none"
     >
       <div aria-hidden className="flex min-h-12 items-center phone:hidden">
         <CurrentBid
@@ -90,7 +99,7 @@ export function DemoGame() {
       </div>
       <div
         aria-hidden
-        className="grid w-full grid-cols-[minmax(4.5rem,auto)_minmax(0,1fr)_minmax(4.5rem,auto)] grid-rows-[auto_minmax(0,1fr)_auto] items-center gap-x-2 gap-y-1 phone:gap-x-2 phone:gap-y-0.5"
+        className="grid w-full grid-cols-[minmax(4.5rem,auto)_minmax(0,1fr)_minmax(4.5rem,auto)] grid-rows-[auto_minmax(0,1fr)_auto] items-center gap-x-2 gap-y-1 phone:gap-x-2 phone:gap-y-0.5 phone-upright:gap-x-2 phone-upright:gap-y-0.5"
       >
         {LAYOUT.map((placement, seat) => {
           const bid = [...placed].reverse().find((entry) => entry.seat === seat);
@@ -100,7 +109,7 @@ export function DemoGame() {
               key={placement.side}
               className={seatSlotVariants({
                 side: placement.side,
-                className: placement.side === "left" ? "relative phone:pr-9" : "relative",
+                className: SLOT_SPACE[placement.side],
               })}
             >
               <GameSeat
@@ -126,7 +135,7 @@ export function DemoGame() {
                     initial={calm ? { opacity: 0 } : { opacity: 0, scale: 0.6, y: 8 }}
                     animate={{ opacity: 1, scale: 1, y: 0 }}
                     exit={{ opacity: 0 }}
-                    className="absolute top-0 left-full z-20 ml-2 rounded-2xl border-2 border-seat-red-edge bg-seat-red px-3 py-1.5 font-game text-lg leading-none whitespace-nowrap text-seat-foreground shadow-[0_3px_0_0_var(--color-seat-red-edge)] phone:top-1/2 phone:-translate-y-1/2 phone:px-2.5 phone:py-1 phone:text-base"
+                    className="absolute top-0 left-full z-20 ml-2 rounded-2xl border-2 border-seat-red-edge bg-seat-red px-3 py-1.5 font-game text-lg leading-none whitespace-nowrap text-seat-foreground shadow-[0_3px_0_0_var(--color-seat-red-edge)] phone:top-1/2 phone:-translate-y-1/2 phone:px-2.5 phone:py-1 phone:text-base phone-upright:top-1/2 phone-upright:-translate-y-1/2 phone-upright:px-2.5 phone-upright:py-1 phone-upright:text-base"
                   >
                     {tableCopy.demoCall}
                   </motion.span>
@@ -162,7 +171,7 @@ export function DemoGame() {
                 initial={calm ? { opacity: 0 } : { opacity: 0, scale: 0.7 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0 }}
-                className="pointer-events-none absolute top-1/2 left-1/2 z-10 w-max max-w-[70%] -translate-x-1/2 -translate-y-1/2 rounded-xl border-2 border-tile-edge bg-tile px-4 py-2 text-center font-game text-lg leading-tight text-tile-foreground shadow-[0_4px_0_0_var(--color-tile-edge)] phone:max-w-[95%] phone:px-3 phone:py-1.5 phone:text-base"
+                className="pointer-events-none absolute top-1/2 left-1/2 z-10 w-max max-w-[70%] -translate-x-1/2 -translate-y-1/2 rounded-xl border-2 border-tile-edge bg-tile px-4 py-2 text-center font-game text-lg leading-tight text-tile-foreground shadow-[0_4px_0_0_var(--color-tile-edge)] phone:max-w-[95%] phone:px-3 phone:py-1.5 phone:text-base phone-upright:max-w-[95%] phone-upright:px-3 phone-upright:py-1.5 phone-upright:text-base"
               >
                 {tableCopy.demoResult}
               </motion.span>

@@ -17,7 +17,7 @@ export function Hero({ table }: HeroProps) {
   return (
     <section
       aria-labelledby="hero-title"
-      className="mx-auto my-auto flex w-full max-w-6xl flex-col gap-8 px-4 py-6 phone:my-0 phone:h-full phone:max-w-none phone:justify-center phone:gap-0 phone:py-2 phone:pr-[max(0.75rem,env(safe-area-inset-right))] phone:pl-[max(1rem,env(safe-area-inset-left))]"
+      className="mx-auto my-auto flex w-full max-w-6xl flex-col gap-8 px-4 py-6 phone:my-0 phone:h-full phone:max-w-none phone:justify-center phone:gap-0 phone:py-2 phone:pr-[max(0.75rem,env(safe-area-inset-right))] phone:pl-[max(1rem,env(safe-area-inset-left))] phone-upright:pt-16"
     >
       <div className="grid items-center gap-8 lg:grid-cols-[0.85fr_1.15fr] phone:h-full phone:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] phone:gap-4">
         <div className="flex flex-col items-center gap-6 text-center lg:items-start lg:text-left phone:items-start phone:gap-2.5 phone:text-left">
@@ -65,7 +65,7 @@ export function Hero({ table }: HeroProps) {
           </li>
         ))}
       </ul>
-      <div className="sticky bottom-3 z-20 mx-auto flex w-fit max-w-full flex-col items-center gap-3 rounded-2xl border-2 border-tile-edge/30 bg-background/85 px-5 py-3 shadow-[0_10px_30px_-12px_rgb(0_0_0/0.5)] backdrop-blur-sm phone:hidden">
+      <div className="sticky bottom-3 z-20 mx-auto flex w-fit max-w-full flex-col items-center gap-3 rounded-2xl border-2 border-tile-edge/30 bg-background/85 px-5 py-3 shadow-[0_10px_30px_-12px_rgb(0_0_0/0.5)] backdrop-blur-sm phone:hidden phone-upright:static phone-upright:w-full">
         <p className="flex items-center justify-center gap-2 text-center text-lg">
           <GameIcon name="lock" size={28} />
           {landingCopy.fair}

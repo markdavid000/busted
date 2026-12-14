@@ -30,7 +30,10 @@ export function MenuSheet({ className }: MenuSheetProps) {
           size="small"
           icon="setting"
           aria-label={sharedCopy.menu}
-          className={cn("hidden size-11 px-0 phone:inline-flex", className)}
+          className={cn(
+            "hidden size-11 px-0 phone:inline-flex phone-upright:inline-flex",
+            className
+          )}
         >
           <span className="sr-only">{sharedCopy.menu}</span>
         </ActionButton>
