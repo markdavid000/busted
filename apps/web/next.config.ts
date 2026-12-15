@@ -10,6 +10,7 @@ const nextConfig: NextConfig = {
   },
   experimental: {
     inlineCss: true,
+    agentUpgrade: false,
   },
   turbopack: {
     rules: {

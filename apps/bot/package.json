@@ -17,7 +17,7 @@
     "@busted/contracts": "workspace:*",
     "@busted/game": "workspace:*",
     "@zama-fhe/sdk": "3.9.2",
-    "viem": "2.57.17"
+    "viem": "2.58.13"
   },
   "devDependencies": {
     "@types/node": "24.19.2",
