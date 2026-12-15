@@ -1,7 +1,7 @@
 # ADR-2026-12-15: Switch off Next.js agent upgrade reminders
 
-- **Status:** Proposed
-- **Approved by:** (name, date; filled in by the maintainer)
+- **Status:** Accepted
+- **Approved by:** MarkDavid, 15th Dec 2026, in chat
 - **Companion:** [ADR-2026-12-15-next-agent-upgrade-off-for-dummies.md](ADR-2026-12-15-next-agent-upgrade-off-for-dummies.md)
 
 ## Context

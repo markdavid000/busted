@@ -1,6 +1,6 @@
 # Switch off Next.js's upgrade reminders, in plain English
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Technical version:** [ADR-2026-12-15-next-agent-upgrade-off.md](ADR-2026-12-15-next-agent-upgrade-off.md)
 
 ## What is the problem?
