@@ -150,6 +150,15 @@ describe("DemoGame", () => {
     phone = false;
   });
 
+  it("keeps room for the right-hand player's bid bubble on a phone held sideways, so it never runs off the screen", () => {
+    show("bid1");
+    const right = screen.getByRole("figure", {
+      name: new RegExp(tableCopy.demoNames.right),
+      hidden: true,
+    });
+    expect(right.parentElement?.className).toContain("phone:pr-9");
+  });
+
   it("raises the bid each turn, then you call the bluff", () => {
     const { unmount } = show("bid3");
     expect(screen.getAllByText(/4/).length).toBeGreaterThan(0);
