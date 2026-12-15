@@ -48,7 +48,7 @@ function counts(face: Face): boolean {
 
 const SLOT_SPACE: Record<string, string> = {
   left: "relative phone:pr-9 phone-upright:pr-9",
-  right: "relative phone-upright:pr-9",
+  right: "relative phone:pr-9 phone-upright:pr-9",
   top: "relative",
   bottom: "relative",
 };
