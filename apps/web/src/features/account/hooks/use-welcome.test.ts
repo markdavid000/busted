@@ -85,10 +85,12 @@ describe("useWelcome", () => {
     beforeEach(() => {
       vi.useFakeTimers();
       takenNames = ["Brave Otter"];
+      vi.spyOn(Math, "random").mockReturnValue(0.5);
     });
 
     afterEach(() => {
       vi.useRealTimers();
+      vi.restoreAllMocks();
     });
 
     it("checks the name once the player stops typing, then says it's taken", () => {
