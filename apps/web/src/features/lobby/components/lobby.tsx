@@ -44,7 +44,7 @@ export function Lobby({ greeting }: LobbyProps) {
             <span className="sr-only">{lobbyCopy.findingYourTable}</span>
           </p>
         ) : (
-          <PatternFrame className="w-full" bodyClassName="phone:px-5 phone:py-3">
+          <PatternFrame className="w-full phone:shrink-0" bodyClassName="phone:px-5 phone:py-3">
             <div className="flex flex-col divide-y-2 divide-dashed divide-tile-edge/30 phone:grid phone:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)] phone:gap-x-6 phone:gap-y-3 phone:divide-y-0">
               <div className="flex flex-col gap-8 pb-7 phone:[container-type:inline-size] phone:row-span-2 phone:justify-center phone:gap-3 phone:border-r-2 phone:border-dashed phone:border-tile-edge/30 phone:pr-6 phone:pb-0">
                 {greeting}
