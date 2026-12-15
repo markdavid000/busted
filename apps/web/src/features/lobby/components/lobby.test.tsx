@@ -91,6 +91,14 @@ describe("Lobby", () => {
     );
   });
 
+  it("keeps the whole lobby card on a phone held sideways so a short screen scrolls instead of cutting it off", () => {
+    show();
+    const card = screen
+      .getByRole("button", { name: lobbyCopy.quickPlay })
+      .closest(".border-pattern");
+    expect(card?.className).toContain("phone:shrink-0");
+  });
+
   it("offers Play the computer beside Quick play", () => {
     show();
     fireEvent.click(screen.getByRole("button", { name: lobbyCopy.playComputer }));
