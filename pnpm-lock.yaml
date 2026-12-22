@@ -79,7 +79,7 @@ importers:
         version: link:../../packages/game
       '@zama-fhe/sdk':
         specifier: 3.9.2
-        version: 3.9.2(@tanstack/query-core@5.108.7)(ethers@6.17.0(bufferutil@4.2.0)(utf-8-validate@5.0.10))(typescript@5.9.3)(viem@2.58.13(bufferutil@4.2.0)(typescript@5.9.3)(utf-8-validate@5.0.10)(zod@4.6.7))
+        version: 3.9.2(@tanstack/query-core@5.108.7)(ethers@6.18.0(bufferutil@4.2.0)(utf-8-validate@5.0.10))(typescript@5.9.3)(viem@2.58.13(bufferutil@4.2.0)(typescript@5.9.3)(utf-8-validate@5.0.10)(zod@4.6.7))
       viem:
         specifier: 2.58.13
         version: 2.58.13(bufferutil@4.2.0)(typescript@5.9.3)(utf-8-validate@5.0.10)(zod@4.6.7)
@@ -128,10 +128,10 @@ importers:
         version: 5.108.7(@types/react@19.3.3)(react@19.3.1)
       '@zama-fhe/react-sdk':
         specifier: 3.9.2
-        version: 3.9.2(ee2a528a6c8a1ef6c74d0b38346a37dd)
+        version: 3.9.2(075841c6ea4b1cfbaddc9605ef966563)
       '@zama-fhe/sdk':
         specifier: 3.9.2
-        version: 3.9.2(@tanstack/query-core@5.108.7)(ethers@6.17.0(bufferutil@4.2.0)(utf-8-validate@5.0.10))(typescript@5.9.3)(viem@2.58.13(bufferutil@4.2.0)(typescript@5.9.3)(utf-8-validate@5.0.10)(zod@3.25.76))
+        version: 3.9.2(@tanstack/query-core@5.108.7)(ethers@6.18.0(bufferutil@4.2.0)(utf-8-validate@5.0.10))(typescript@5.9.3)(viem@2.58.13(bufferutil@4.2.0)(typescript@5.9.3)(utf-8-validate@5.0.10)(zod@3.25.76))
       cannon-es:
         specifier: 0.20.0
         version: 0.20.0
@@ -250,16 +250,16 @@ importers:
     devDependencies:
       '@fhevm/hardhat-plugin':
         specifier: 0.4.2
-        version: 0.4.2(@fhevm/mock-utils@0.4.2(@zama-fhe/relayer-sdk@0.4.1(bufferutil@4.2.0)(utf-8-validate@5.0.10))(ethers@6.17.0(bufferutil@4.2.0)(utf-8-validate@5.0.10))(typescript@5.9.3))(@fhevm/solidity@0.11.1)(@nomicfoundation/hardhat-ethers@3.1.4(ethers@6.17.0(bufferutil@4.2.0)(utf-8-validate@5.0.10))(hardhat@2.29.1(bufferutil@4.2.0)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@24.19.2)(typescript@5.9.3))(typescript@5.9.3)(utf-8-validate@5.0.10))(supports-color@8.1.1))(@zama-fhe/relayer-sdk@0.4.1(bufferutil@4.2.0)(utf-8-validate@5.0.10))(encrypted-types@0.0.4)(ethers@6.17.0(bufferutil@4.2.0)(utf-8-validate@5.0.10))(hardhat@2.29.1(bufferutil@4.2.0)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@24.19.2)(typescript@5.9.3))(typescript@5.9.3)(utf-8-validate@5.0.10))(supports-color@8.1.1)
+        version: 0.4.2(@fhevm/mock-utils@0.4.2(@zama-fhe/relayer-sdk@0.4.1(bufferutil@4.2.0)(utf-8-validate@5.0.10))(ethers@6.18.0(bufferutil@4.2.0)(utf-8-validate@5.0.10))(typescript@5.9.3))(@fhevm/solidity@0.11.1)(@nomicfoundation/hardhat-ethers@3.1.4(ethers@6.18.0(bufferutil@4.2.0)(utf-8-validate@5.0.10))(hardhat@2.29.1(bufferutil@4.2.0)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@24.19.2)(typescript@5.9.3))(typescript@5.9.3)(utf-8-validate@5.0.10))(supports-color@8.1.1))(@zama-fhe/relayer-sdk@0.4.1(bufferutil@4.2.0)(utf-8-validate@5.0.10))(encrypted-types@0.0.4)(ethers@6.18.0(bufferutil@4.2.0)(utf-8-validate@5.0.10))(hardhat@2.29.1(bufferutil@4.2.0)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@24.19.2)(typescript@5.9.3))(typescript@5.9.3)(utf-8-validate@5.0.10))(supports-color@8.1.1)
       '@fhevm/mock-utils':
         specifier: 0.4.2
-        version: 0.4.2(@zama-fhe/relayer-sdk@0.4.1(bufferutil@4.2.0)(utf-8-validate@5.0.10))(ethers@6.17.0(bufferutil@4.2.0)(utf-8-validate@5.0.10))(typescript@5.9.3)
+        version: 0.4.2(@zama-fhe/relayer-sdk@0.4.1(bufferutil@4.2.0)(utf-8-validate@5.0.10))(ethers@6.18.0(bufferutil@4.2.0)(utf-8-validate@5.0.10))(typescript@5.9.3)
       '@nomicfoundation/hardhat-chai-matchers':
         specifier: 2.1.2
-        version: 2.1.2(@nomicfoundation/hardhat-ethers@3.1.4(ethers@6.17.0(bufferutil@4.2.0)(utf-8-validate@5.0.10))(hardhat@2.29.1(bufferutil@4.2.0)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@24.19.2)(typescript@5.9.3))(typescript@5.9.3)(utf-8-validate@5.0.10))(supports-color@8.1.1))(chai@4.5.0)(ethers@6.17.0(bufferutil@4.2.0)(utf-8-validate@5.0.10))(hardhat@2.29.1(bufferutil@4.2.0)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@24.19.2)(typescript@5.9.3))(typescript@5.9.3)(utf-8-validate@5.0.10))
+        version: 2.1.2(@nomicfoundation/hardhat-ethers@3.1.4(ethers@6.18.0(bufferutil@4.2.0)(utf-8-validate@5.0.10))(hardhat@2.29.1(bufferutil@4.2.0)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@24.19.2)(typescript@5.9.3))(typescript@5.9.3)(utf-8-validate@5.0.10))(supports-color@8.1.1))(chai@4.5.0)(ethers@6.18.0(bufferutil@4.2.0)(utf-8-validate@5.0.10))(hardhat@2.29.1(bufferutil@4.2.0)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@24.19.2)(typescript@5.9.3))(typescript@5.9.3)(utf-8-validate@5.0.10))
       '@nomicfoundation/hardhat-ethers':
         specifier: 3.1.4
-        version: 3.1.4(ethers@6.17.0(bufferutil@4.2.0)(utf-8-validate@5.0.10))(hardhat@2.29.1(bufferutil@4.2.0)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@24.19.2)(typescript@5.9.3))(typescript@5.9.3)(utf-8-validate@5.0.10))(supports-color@8.1.1)
+        version: 3.1.4(ethers@6.18.0(bufferutil@4.2.0)(utf-8-validate@5.0.10))(hardhat@2.29.1(bufferutil@4.2.0)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@24.19.2)(typescript@5.9.3))(typescript@5.9.3)(utf-8-validate@5.0.10))(supports-color@8.1.1)
       '@nomicfoundation/hardhat-network-helpers':
         specifier: 1.1.2
         version: 1.1.2(hardhat@2.29.1(bufferutil@4.2.0)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@24.19.2)(typescript@5.9.3))(typescript@5.9.3)(utf-8-validate@5.0.10))
@@ -268,13 +268,13 @@ importers:
         version: 2.1.4(hardhat@2.29.1(bufferutil@4.2.0)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@24.19.2)(typescript@5.9.3))(typescript@5.9.3)(utf-8-validate@5.0.10))(supports-color@8.1.1)
       '@openzeppelin/hardhat-upgrades':
         specifier: 3.9.1
-        version: 3.9.1(@nomicfoundation/hardhat-ethers@3.1.4(ethers@6.17.0(bufferutil@4.2.0)(utf-8-validate@5.0.10))(hardhat@2.29.1(bufferutil@4.2.0)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@24.19.2)(typescript@5.9.3))(typescript@5.9.3)(utf-8-validate@5.0.10))(supports-color@8.1.1))(@nomicfoundation/hardhat-verify@2.1.4(hardhat@2.29.1(bufferutil@4.2.0)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@24.19.2)(typescript@5.9.3))(typescript@5.9.3)(utf-8-validate@5.0.10))(supports-color@8.1.1))(ethers@6.17.0(bufferutil@4.2.0)(utf-8-validate@5.0.10))(hardhat@2.29.1(bufferutil@4.2.0)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@24.19.2)(typescript@5.9.3))(typescript@5.9.3)(utf-8-validate@5.0.10))(supports-color@8.1.1)
+        version: 3.9.1(@nomicfoundation/hardhat-ethers@3.1.4(ethers@6.18.0(bufferutil@4.2.0)(utf-8-validate@5.0.10))(hardhat@2.29.1(bufferutil@4.2.0)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@24.19.2)(typescript@5.9.3))(typescript@5.9.3)(utf-8-validate@5.0.10))(supports-color@8.1.1))(@nomicfoundation/hardhat-verify@2.1.4(hardhat@2.29.1(bufferutil@4.2.0)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@24.19.2)(typescript@5.9.3))(typescript@5.9.3)(utf-8-validate@5.0.10))(supports-color@8.1.1))(ethers@6.18.0(bufferutil@4.2.0)(utf-8-validate@5.0.10))(hardhat@2.29.1(bufferutil@4.2.0)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@24.19.2)(typescript@5.9.3))(typescript@5.9.3)(utf-8-validate@5.0.10))(supports-color@8.1.1)
       '@typechain/ethers-v6':
         specifier: 0.5.1
-        version: 0.5.1(ethers@6.17.0(bufferutil@4.2.0)(utf-8-validate@5.0.10))(typechain@8.3.2(supports-color@8.1.1)(typescript@5.9.3))(typescript@5.9.3)
+        version: 0.5.1(ethers@6.18.0(bufferutil@4.2.0)(utf-8-validate@5.0.10))(typechain@8.3.2(supports-color@8.1.1)(typescript@5.9.3))(typescript@5.9.3)
       '@typechain/hardhat':
         specifier: 9.1.0
-        version: 9.1.0(@typechain/ethers-v6@0.5.1(ethers@6.17.0(bufferutil@4.2.0)(utf-8-validate@5.0.10))(typechain@8.3.2(supports-color@8.1.1)(typescript@5.9.3))(typescript@5.9.3))(ethers@6.17.0(bufferutil@4.2.0)(utf-8-validate@5.0.10))(hardhat@2.29.1(bufferutil@4.2.0)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@24.19.2)(typescript@5.9.3))(typescript@5.9.3)(utf-8-validate@5.0.10))(typechain@8.3.2(supports-color@8.1.1)(typescript@5.9.3))
+        version: 9.1.0(@typechain/ethers-v6@0.5.1(ethers@6.18.0(bufferutil@4.2.0)(utf-8-validate@5.0.10))(typechain@8.3.2(supports-color@8.1.1)(typescript@5.9.3))(typescript@5.9.3))(ethers@6.18.0(bufferutil@4.2.0)(utf-8-validate@5.0.10))(hardhat@2.29.1(bufferutil@4.2.0)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@24.19.2)(typescript@5.9.3))(typescript@5.9.3)(utf-8-validate@5.0.10))(typechain@8.3.2(supports-color@8.1.1)(typescript@5.9.3))
       '@types/chai':
         specifier: 4.3.20
         version: 4.3.20
@@ -297,8 +297,8 @@ importers:
         specifier: 9.39.5
         version: 9.39.5(jiti@2.7.0)(supports-color@8.1.1)
       ethers:
-        specifier: 6.17.0
-        version: 6.17.0(bufferutil@4.2.0)(utf-8-validate@5.0.10)
+        specifier: 6.18.0
+        version: 6.18.0(bufferutil@4.2.0)(utf-8-validate@5.0.10)
       hardhat:
         specifier: 2.29.1
         version: 2.29.1(bufferutil@4.2.0)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@24.19.2)(typescript@5.9.3))(typescript@5.9.3)(utf-8-validate@5.0.10)
@@ -5277,8 +5277,8 @@ packages:
     resolution: {integrity: sha512-SDl5kKrQAudFBUe5OJM9Ac6WmMyYmXX/6sTmLZ3ffG2eY6ZIGBes3pEDxNN6V72WyOw4CPD5RomKdsa8DAAwLg==}
     engines: {node: '>=10.0.0'}
 
-  ethers@6.17.0:
-    resolution: {integrity: sha512-BpyrpIPJ3ydEVow8zGaz1DuPS7YU8DcWxuBnY9a0UA/lvAPwrMr+EPXsfrul628SRaekPNeIM4UFh/91GWZang==}
+  ethers@6.18.0:
+    resolution: {integrity: sha512-8h6PNqxNls7A0cUxA3hjJrAYj01L/BKYueh4GHHS2nFB1NeNuMkf+9pBNoNsE84i/Tf5xqHy9SMn66A08zmlrQ==}
     engines: {node: '>=14.0.0'}
 
   ethjs-unit@0.1.6:
@@ -7865,6 +7865,7 @@ packages:
 
   tw-animate-css@1.4.0:
     resolution: {integrity: sha512-7bziOlRqH0hJx80h/3mbicLW7o8qLsH5+RaLR2t+OHM3D0JlWGODQKQ4cxbK7WlvmUxpcj6Kgu6EKqjrGFe3QQ==}
+    deprecated: Versions prior to 1.5.0 are no longer maintained. Please update to version 1.5.0+
 
   type-check@0.3.2:
     resolution: {integrity: sha512-ZCmOJdvOWDBYJlzAoFkC+Q0+bUyEOS1ltgp1MGU03fqHG+dbi9tBFU2Rd9QKiDZFAYrhPh2JUf7rZRIuHRKtOg==}
@@ -9485,17 +9486,17 @@ snapshots:
     optionalDependencies:
       '@noble/hashes': 2.0.1
 
-  '@fhevm/hardhat-plugin@0.4.2(@fhevm/mock-utils@0.4.2(@zama-fhe/relayer-sdk@0.4.1(bufferutil@4.2.0)(utf-8-validate@5.0.10))(ethers@6.17.0(bufferutil@4.2.0)(utf-8-validate@5.0.10))(typescript@5.9.3))(@fhevm/solidity@0.11.1)(@nomicfoundation/hardhat-ethers@3.1.4(ethers@6.17.0(bufferutil@4.2.0)(utf-8-validate@5.0.10))(hardhat@2.29.1(bufferutil@4.2.0)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@24.19.2)(typescript@5.9.3))(typescript@5.9.3)(utf-8-validate@5.0.10))(supports-color@8.1.1))(@zama-fhe/relayer-sdk@0.4.1(bufferutil@4.2.0)(utf-8-validate@5.0.10))(encrypted-types@0.0.4)(ethers@6.17.0(bufferutil@4.2.0)(utf-8-validate@5.0.10))(hardhat@2.29.1(bufferutil@4.2.0)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@24.19.2)(typescript@5.9.3))(typescript@5.9.3)(utf-8-validate@5.0.10))(supports-color@8.1.1)':
+  '@fhevm/hardhat-plugin@0.4.2(@fhevm/mock-utils@0.4.2(@zama-fhe/relayer-sdk@0.4.1(bufferutil@4.2.0)(utf-8-validate@5.0.10))(ethers@6.18.0(bufferutil@4.2.0)(utf-8-validate@5.0.10))(typescript@5.9.3))(@fhevm/solidity@0.11.1)(@nomicfoundation/hardhat-ethers@3.1.4(ethers@6.18.0(bufferutil@4.2.0)(utf-8-validate@5.0.10))(hardhat@2.29.1(bufferutil@4.2.0)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@24.19.2)(typescript@5.9.3))(typescript@5.9.3)(utf-8-validate@5.0.10))(supports-color@8.1.1))(@zama-fhe/relayer-sdk@0.4.1(bufferutil@4.2.0)(utf-8-validate@5.0.10))(encrypted-types@0.0.4)(ethers@6.18.0(bufferutil@4.2.0)(utf-8-validate@5.0.10))(hardhat@2.29.1(bufferutil@4.2.0)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@24.19.2)(typescript@5.9.3))(typescript@5.9.3)(utf-8-validate@5.0.10))(supports-color@8.1.1)':
     dependencies:
       '@fhevm/host-contracts': 0.10.0
-      '@fhevm/mock-utils': 0.4.2(@zama-fhe/relayer-sdk@0.4.1(bufferutil@4.2.0)(utf-8-validate@5.0.10))(ethers@6.17.0(bufferutil@4.2.0)(utf-8-validate@5.0.10))(typescript@5.9.3)
+      '@fhevm/mock-utils': 0.4.2(@zama-fhe/relayer-sdk@0.4.1(bufferutil@4.2.0)(utf-8-validate@5.0.10))(ethers@6.18.0(bufferutil@4.2.0)(utf-8-validate@5.0.10))(typescript@5.9.3)
       '@fhevm/solidity': 0.11.1
-      '@nomicfoundation/hardhat-ethers': 3.1.4(ethers@6.17.0(bufferutil@4.2.0)(utf-8-validate@5.0.10))(hardhat@2.29.1(bufferutil@4.2.0)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@24.19.2)(typescript@5.9.3))(typescript@5.9.3)(utf-8-validate@5.0.10))(supports-color@8.1.1)
+      '@nomicfoundation/hardhat-ethers': 3.1.4(ethers@6.18.0(bufferutil@4.2.0)(utf-8-validate@5.0.10))(hardhat@2.29.1(bufferutil@4.2.0)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@24.19.2)(typescript@5.9.3))(typescript@5.9.3)(utf-8-validate@5.0.10))(supports-color@8.1.1)
       '@zama-fhe/relayer-sdk': 0.4.1(bufferutil@4.2.0)(utf-8-validate@5.0.10)
       debug: 4.4.3(supports-color@8.1.1)
       dotenv: 16.6.1
       encrypted-types: 0.0.4
-      ethers: 6.17.0(bufferutil@4.2.0)(utf-8-validate@5.0.10)
+      ethers: 6.18.0(bufferutil@4.2.0)(utf-8-validate@5.0.10)
       hardhat: 2.29.1(bufferutil@4.2.0)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@24.19.2)(typescript@5.9.3))(typescript@5.9.3)(utf-8-validate@5.0.10)
       picocolors: 1.1.1
       resolve: 1.22.14
@@ -9509,30 +9510,30 @@ snapshots:
       solidity-comments-darwin-arm64: 0.1.1
       solidity-comments-linux-x64-gnu: 0.1.1
 
-  '@fhevm/mock-utils@0.4.2(@zama-fhe/relayer-sdk@0.4.1(bufferutil@4.2.0)(utf-8-validate@5.0.10))(ethers@6.17.0(bufferutil@4.2.0)(utf-8-validate@5.0.10))(typescript@5.9.3)':
+  '@fhevm/mock-utils@0.4.2(@zama-fhe/relayer-sdk@0.4.1(bufferutil@4.2.0)(utf-8-validate@5.0.10))(ethers@6.18.0(bufferutil@4.2.0)(utf-8-validate@5.0.10))(typescript@5.9.3)':
     dependencies:
       '@zama-fhe/relayer-sdk': 0.4.1(bufferutil@4.2.0)(utf-8-validate@5.0.10)
-      ethers: 6.17.0(bufferutil@4.2.0)(utf-8-validate@5.0.10)
+      ethers: 6.18.0(bufferutil@4.2.0)(utf-8-validate@5.0.10)
     optionalDependencies:
       typescript: 5.9.3
 
-  '@fhevm/sdk@0.13.9(ethers@6.17.0(bufferutil@4.2.0)(utf-8-validate@5.0.10))(typescript@5.9.3)(viem@2.58.13(bufferutil@4.2.0)(typescript@5.9.3)(utf-8-validate@5.0.10)(zod@3.25.76))':
+  '@fhevm/sdk@0.13.9(ethers@6.18.0(bufferutil@4.2.0)(utf-8-validate@5.0.10))(typescript@5.9.3)(viem@2.58.13(bufferutil@4.2.0)(typescript@5.9.3)(utf-8-validate@5.0.10)(zod@3.25.76))':
     dependencies:
       '@noble/curves': 2.0.1
       '@noble/hashes': 2.0.1
       wasm-feature-detect: 1.9.0
     optionalDependencies:
-      ethers: 6.17.0(bufferutil@4.2.0)(utf-8-validate@5.0.10)
+      ethers: 6.18.0(bufferutil@4.2.0)(utf-8-validate@5.0.10)
       typescript: 5.9.3
       viem: 2.58.13(bufferutil@4.2.0)(typescript@5.9.3)(utf-8-validate@5.0.10)(zod@3.25.76)
 
-  '@fhevm/sdk@0.13.9(ethers@6.17.0(bufferutil@4.2.0)(utf-8-validate@5.0.10))(typescript@5.9.3)(viem@2.58.13(bufferutil@4.2.0)(typescript@5.9.3)(utf-8-validate@5.0.10)(zod@4.6.7))':
+  '@fhevm/sdk@0.13.9(ethers@6.18.0(bufferutil@4.2.0)(utf-8-validate@5.0.10))(typescript@5.9.3)(viem@2.58.13(bufferutil@4.2.0)(typescript@5.9.3)(utf-8-validate@5.0.10)(zod@4.6.7))':
     dependencies:
       '@noble/curves': 2.0.1
       '@noble/hashes': 2.0.1
       wasm-feature-detect: 1.9.0
     optionalDependencies:
-      ethers: 6.17.0(bufferutil@4.2.0)(utf-8-validate@5.0.10)
+      ethers: 6.18.0(bufferutil@4.2.0)(utf-8-validate@5.0.10)
       typescript: 5.9.3
       viem: 2.58.13(bufferutil@4.2.0)(typescript@5.9.3)(utf-8-validate@5.0.10)(zod@4.6.7)
 
@@ -9956,21 +9957,21 @@ snapshots:
       '@nomicfoundation/edr-linux-x64-musl': 0.12.0-next.23
       '@nomicfoundation/edr-win32-x64-msvc': 0.12.0-next.23
 
-  '@nomicfoundation/hardhat-chai-matchers@2.1.2(@nomicfoundation/hardhat-ethers@3.1.4(ethers@6.17.0(bufferutil@4.2.0)(utf-8-validate@5.0.10))(hardhat@2.29.1(bufferutil@4.2.0)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@24.19.2)(typescript@5.9.3))(typescript@5.9.3)(utf-8-validate@5.0.10))(supports-color@8.1.1))(chai@4.5.0)(ethers@6.17.0(bufferutil@4.2.0)(utf-8-validate@5.0.10))(hardhat@2.29.1(bufferutil@4.2.0)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@24.19.2)(typescript@5.9.3))(typescript@5.9.3)(utf-8-validate@5.0.10))':
+  '@nomicfoundation/hardhat-chai-matchers@2.1.2(@nomicfoundation/hardhat-ethers@3.1.4(ethers@6.18.0(bufferutil@4.2.0)(utf-8-validate@5.0.10))(hardhat@2.29.1(bufferutil@4.2.0)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@24.19.2)(typescript@5.9.3))(typescript@5.9.3)(utf-8-validate@5.0.10))(supports-color@8.1.1))(chai@4.5.0)(ethers@6.18.0(bufferutil@4.2.0)(utf-8-validate@5.0.10))(hardhat@2.29.1(bufferutil@4.2.0)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@24.19.2)(typescript@5.9.3))(typescript@5.9.3)(utf-8-validate@5.0.10))':
     dependencies:
-      '@nomicfoundation/hardhat-ethers': 3.1.4(ethers@6.17.0(bufferutil@4.2.0)(utf-8-validate@5.0.10))(hardhat@2.29.1(bufferutil@4.2.0)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@24.19.2)(typescript@5.9.3))(typescript@5.9.3)(utf-8-validate@5.0.10))(supports-color@8.1.1)
+      '@nomicfoundation/hardhat-ethers': 3.1.4(ethers@6.18.0(bufferutil@4.2.0)(utf-8-validate@5.0.10))(hardhat@2.29.1(bufferutil@4.2.0)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@24.19.2)(typescript@5.9.3))(typescript@5.9.3)(utf-8-validate@5.0.10))(supports-color@8.1.1)
       '@types/chai-as-promised': 7.1.8
       chai: 4.5.0
       chai-as-promised: 7.1.2(chai@4.5.0)
       deep-eql: 4.1.4
-      ethers: 6.17.0(bufferutil@4.2.0)(utf-8-validate@5.0.10)
+      ethers: 6.18.0(bufferutil@4.2.0)(utf-8-validate@5.0.10)
       hardhat: 2.29.1(bufferutil@4.2.0)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@24.19.2)(typescript@5.9.3))(typescript@5.9.3)(utf-8-validate@5.0.10)
       ordinal: 1.0.3
 
-  '@nomicfoundation/hardhat-ethers@3.1.4(ethers@6.17.0(bufferutil@4.2.0)(utf-8-validate@5.0.10))(hardhat@2.29.1(bufferutil@4.2.0)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@24.19.2)(typescript@5.9.3))(typescript@5.9.3)(utf-8-validate@5.0.10))(supports-color@8.1.1)':
+  '@nomicfoundation/hardhat-ethers@3.1.4(ethers@6.18.0(bufferutil@4.2.0)(utf-8-validate@5.0.10))(hardhat@2.29.1(bufferutil@4.2.0)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@24.19.2)(typescript@5.9.3))(typescript@5.9.3)(utf-8-validate@5.0.10))(supports-color@8.1.1)':
     dependencies:
       debug: 4.4.3(supports-color@8.1.1)
-      ethers: 6.17.0(bufferutil@4.2.0)(utf-8-validate@5.0.10)
+      ethers: 6.18.0(bufferutil@4.2.0)(utf-8-validate@5.0.10)
       hardhat: 2.29.1(bufferutil@4.2.0)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@24.19.2)(typescript@5.9.3))(typescript@5.9.3)(utf-8-validate@5.0.10)
       lodash.isequal: 4.5.0
     transitivePeerDependencies:
@@ -10078,9 +10079,9 @@ snapshots:
       - encoding
       - supports-color
 
-  '@openzeppelin/hardhat-upgrades@3.9.1(@nomicfoundation/hardhat-ethers@3.1.4(ethers@6.17.0(bufferutil@4.2.0)(utf-8-validate@5.0.10))(hardhat@2.29.1(bufferutil@4.2.0)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@24.19.2)(typescript@5.9.3))(typescript@5.9.3)(utf-8-validate@5.0.10))(supports-color@8.1.1))(@nomicfoundation/hardhat-verify@2.1.4(hardhat@2.29.1(bufferutil@4.2.0)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@24.19.2)(typescript@5.9.3))(typescript@5.9.3)(utf-8-validate@5.0.10))(supports-color@8.1.1))(ethers@6.17.0(bufferutil@4.2.0)(utf-8-validate@5.0.10))(hardhat@2.29.1(bufferutil@4.2.0)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@24.19.2)(typescript@5.9.3))(typescript@5.9.3)(utf-8-validate@5.0.10))(supports-color@8.1.1)':
+  '@openzeppelin/hardhat-upgrades@3.9.1(@nomicfoundation/hardhat-ethers@3.1.4(ethers@6.18.0(bufferutil@4.2.0)(utf-8-validate@5.0.10))(hardhat@2.29.1(bufferutil@4.2.0)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@24.19.2)(typescript@5.9.3))(typescript@5.9.3)(utf-8-validate@5.0.10))(supports-color@8.1.1))(@nomicfoundation/hardhat-verify@2.1.4(hardhat@2.29.1(bufferutil@4.2.0)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@24.19.2)(typescript@5.9.3))(typescript@5.9.3)(utf-8-validate@5.0.10))(supports-color@8.1.1))(ethers@6.18.0(bufferutil@4.2.0)(utf-8-validate@5.0.10))(hardhat@2.29.1(bufferutil@4.2.0)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@24.19.2)(typescript@5.9.3))(typescript@5.9.3)(utf-8-validate@5.0.10))(supports-color@8.1.1)':
     dependencies:
-      '@nomicfoundation/hardhat-ethers': 3.1.4(ethers@6.17.0(bufferutil@4.2.0)(utf-8-validate@5.0.10))(hardhat@2.29.1(bufferutil@4.2.0)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@24.19.2)(typescript@5.9.3))(typescript@5.9.3)(utf-8-validate@5.0.10))(supports-color@8.1.1)
+      '@nomicfoundation/hardhat-ethers': 3.1.4(ethers@6.18.0(bufferutil@4.2.0)(utf-8-validate@5.0.10))(hardhat@2.29.1(bufferutil@4.2.0)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@24.19.2)(typescript@5.9.3))(typescript@5.9.3)(utf-8-validate@5.0.10))(supports-color@8.1.1)
       '@openzeppelin/defender-sdk-base-client': 2.7.1(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
       '@openzeppelin/defender-sdk-deploy-client': 2.7.1(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
       '@openzeppelin/defender-sdk-network-client': 2.7.1(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
@@ -10088,7 +10089,7 @@ snapshots:
       chalk: 4.1.2
       debug: 4.4.3(supports-color@8.1.1)
       ethereumjs-util: 7.1.5
-      ethers: 6.17.0(bufferutil@4.2.0)(utf-8-validate@5.0.10)
+      ethers: 6.18.0(bufferutil@4.2.0)(utf-8-validate@5.0.10)
       hardhat: 2.29.1(bufferutil@4.2.0)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@24.19.2)(typescript@5.9.3))(typescript@5.9.3)(utf-8-validate@5.0.10)
       proper-lockfile: 4.1.2
       undici: 6.29.2
@@ -12436,18 +12437,18 @@ snapshots:
       tslib: 2.9.1
     optional: true
 
-  '@typechain/ethers-v6@0.5.1(ethers@6.17.0(bufferutil@4.2.0)(utf-8-validate@5.0.10))(typechain@8.3.2(supports-color@8.1.1)(typescript@5.9.3))(typescript@5.9.3)':
+  '@typechain/ethers-v6@0.5.1(ethers@6.18.0(bufferutil@4.2.0)(utf-8-validate@5.0.10))(typechain@8.3.2(supports-color@8.1.1)(typescript@5.9.3))(typescript@5.9.3)':
     dependencies:
-      ethers: 6.17.0(bufferutil@4.2.0)(utf-8-validate@5.0.10)
+      ethers: 6.18.0(bufferutil@4.2.0)(utf-8-validate@5.0.10)
       lodash: 4.18.1
       ts-essentials: 7.0.3(typescript@5.9.3)
       typechain: 8.3.2(supports-color@8.1.1)(typescript@5.9.3)
       typescript: 5.9.3
 
-  '@typechain/hardhat@9.1.0(@typechain/ethers-v6@0.5.1(ethers@6.17.0(bufferutil@4.2.0)(utf-8-validate@5.0.10))(typechain@8.3.2(supports-color@8.1.1)(typescript@5.9.3))(typescript@5.9.3))(ethers@6.17.0(bufferutil@4.2.0)(utf-8-validate@5.0.10))(hardhat@2.29.1(bufferutil@4.2.0)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@24.19.2)(typescript@5.9.3))(typescript@5.9.3)(utf-8-validate@5.0.10))(typechain@8.3.2(supports-color@8.1.1)(typescript@5.9.3))':
+  '@typechain/hardhat@9.1.0(@typechain/ethers-v6@0.5.1(ethers@6.18.0(bufferutil@4.2.0)(utf-8-validate@5.0.10))(typechain@8.3.2(supports-color@8.1.1)(typescript@5.9.3))(typescript@5.9.3))(ethers@6.18.0(bufferutil@4.2.0)(utf-8-validate@5.0.10))(hardhat@2.29.1(bufferutil@4.2.0)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@24.19.2)(typescript@5.9.3))(typescript@5.9.3)(utf-8-validate@5.0.10))(typechain@8.3.2(supports-color@8.1.1)(typescript@5.9.3))':
     dependencies:
-      '@typechain/ethers-v6': 0.5.1(ethers@6.17.0(bufferutil@4.2.0)(utf-8-validate@5.0.10))(typechain@8.3.2(supports-color@8.1.1)(typescript@5.9.3))(typescript@5.9.3)
-      ethers: 6.17.0(bufferutil@4.2.0)(utf-8-validate@5.0.10)
+      '@typechain/ethers-v6': 0.5.1(ethers@6.18.0(bufferutil@4.2.0)(utf-8-validate@5.0.10))(typechain@8.3.2(supports-color@8.1.1)(typescript@5.9.3))(typescript@5.9.3)
+      ethers: 6.18.0(bufferutil@4.2.0)(utf-8-validate@5.0.10)
       fs-extra: 9.1.0
       hardhat: 2.29.1(bufferutil@4.2.0)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@24.19.2)(typescript@5.9.3))(typescript@5.9.3)(utf-8-validate@5.0.10)
       typechain: 8.3.2(supports-color@8.1.1)(typescript@5.9.3)
@@ -13368,10 +13369,10 @@ snapshots:
       - typescript
       - utf-8-validate
 
-  '@zama-fhe/react-sdk@3.9.2(ee2a528a6c8a1ef6c74d0b38346a37dd)':
+  '@zama-fhe/react-sdk@3.9.2(075841c6ea4b1cfbaddc9605ef966563)':
     dependencies:
       '@tanstack/react-query': 5.108.7(@types/react@19.3.3)(react@19.3.1)
-      '@zama-fhe/sdk': 3.9.2(@tanstack/query-core@5.108.7)(ethers@6.17.0(bufferutil@4.2.0)(utf-8-validate@5.0.10))(typescript@5.9.3)(viem@2.58.13(bufferutil@4.2.0)(typescript@5.9.3)(utf-8-validate@5.0.10)(zod@3.25.76))
+      '@zama-fhe/sdk': 3.9.2(@tanstack/query-core@5.108.7)(ethers@6.18.0(bufferutil@4.2.0)(utf-8-validate@5.0.10))(typescript@5.9.3)(viem@2.58.13(bufferutil@4.2.0)(typescript@5.9.3)(utf-8-validate@5.0.10)(zod@3.25.76))
       react: 19.3.1
       viem: 2.58.13(bufferutil@4.2.0)(typescript@5.9.3)(utf-8-validate@5.0.10)(zod@3.25.76)
     optionalDependencies:
@@ -13380,7 +13381,7 @@ snapshots:
   '@zama-fhe/relayer-sdk@0.4.1(bufferutil@4.2.0)(utf-8-validate@5.0.10)':
     dependencies:
       commander: 14.0.3
-      ethers: 6.17.0(bufferutil@4.2.0)(utf-8-validate@5.0.10)
+      ethers: 6.18.0(bufferutil@4.2.0)(utf-8-validate@5.0.10)
       fetch-retry: 6.0.0
       keccak: 3.0.4
       node-tfhe: 1.4.0-alpha.3
@@ -13392,24 +13393,24 @@ snapshots:
       - bufferutil
       - utf-8-validate
 
-  '@zama-fhe/sdk@3.9.2(@tanstack/query-core@5.108.7)(ethers@6.17.0(bufferutil@4.2.0)(utf-8-validate@5.0.10))(typescript@5.9.3)(viem@2.58.13(bufferutil@4.2.0)(typescript@5.9.3)(utf-8-validate@5.0.10)(zod@3.25.76))':
+  '@zama-fhe/sdk@3.9.2(@tanstack/query-core@5.108.7)(ethers@6.18.0(bufferutil@4.2.0)(utf-8-validate@5.0.10))(typescript@5.9.3)(viem@2.58.13(bufferutil@4.2.0)(typescript@5.9.3)(utf-8-validate@5.0.10)(zod@3.25.76))':
     dependencies:
-      '@fhevm/sdk': 0.13.9(ethers@6.17.0(bufferutil@4.2.0)(utf-8-validate@5.0.10))(typescript@5.9.3)(viem@2.58.13(bufferutil@4.2.0)(typescript@5.9.3)(utf-8-validate@5.0.10)(zod@3.25.76))
+      '@fhevm/sdk': 0.13.9(ethers@6.18.0(bufferutil@4.2.0)(utf-8-validate@5.0.10))(typescript@5.9.3)(viem@2.58.13(bufferutil@4.2.0)(typescript@5.9.3)(utf-8-validate@5.0.10)(zod@3.25.76))
       zod: 4.6.7
     optionalDependencies:
       '@tanstack/query-core': 5.108.7
-      ethers: 6.17.0(bufferutil@4.2.0)(utf-8-validate@5.0.10)
+      ethers: 6.18.0(bufferutil@4.2.0)(utf-8-validate@5.0.10)
       viem: 2.58.13(bufferutil@4.2.0)(typescript@5.9.3)(utf-8-validate@5.0.10)(zod@3.25.76)
     transitivePeerDependencies:
       - typescript
 
-  '@zama-fhe/sdk@3.9.2(@tanstack/query-core@5.108.7)(ethers@6.17.0(bufferutil@4.2.0)(utf-8-validate@5.0.10))(typescript@5.9.3)(viem@2.58.13(bufferutil@4.2.0)(typescript@5.9.3)(utf-8-validate@5.0.10)(zod@4.6.7))':
+  '@zama-fhe/sdk@3.9.2(@tanstack/query-core@5.108.7)(ethers@6.18.0(bufferutil@4.2.0)(utf-8-validate@5.0.10))(typescript@5.9.3)(viem@2.58.13(bufferutil@4.2.0)(typescript@5.9.3)(utf-8-validate@5.0.10)(zod@4.6.7))':
     dependencies:
-      '@fhevm/sdk': 0.13.9(ethers@6.17.0(bufferutil@4.2.0)(utf-8-validate@5.0.10))(typescript@5.9.3)(viem@2.58.13(bufferutil@4.2.0)(typescript@5.9.3)(utf-8-validate@5.0.10)(zod@4.6.7))
+      '@fhevm/sdk': 0.13.9(ethers@6.18.0(bufferutil@4.2.0)(utf-8-validate@5.0.10))(typescript@5.9.3)(viem@2.58.13(bufferutil@4.2.0)(typescript@5.9.3)(utf-8-validate@5.0.10)(zod@4.6.7))
       zod: 4.6.7
     optionalDependencies:
       '@tanstack/query-core': 5.108.7
-      ethers: 6.17.0(bufferutil@4.2.0)(utf-8-validate@5.0.10)
+      ethers: 6.18.0(bufferutil@4.2.0)(utf-8-validate@5.0.10)
       viem: 2.58.13(bufferutil@4.2.0)(typescript@5.9.3)(utf-8-validate@5.0.10)(zod@4.6.7)
     transitivePeerDependencies:
       - typescript
@@ -14784,7 +14785,7 @@ snapshots:
 
   ethereum-bloom-filters@1.2.0:
     dependencies:
-      '@noble/hashes': 1.8.0
+      '@noble/hashes': 1.8.2
 
   ethereum-cryptography@0.1.3:
     dependencies:
@@ -14826,7 +14827,7 @@ snapshots:
       ethereum-cryptography: 0.1.3
       rlp: 2.2.7
 
-  ethers@6.17.0(bufferutil@4.2.0)(utf-8-validate@5.0.10):
+  ethers@6.18.0(bufferutil@4.2.0)(utf-8-validate@5.0.10):
     dependencies:
       '@adraffy/ens-normalize': 1.11.1
       '@noble/curves': 1.2.0
@@ -14834,7 +14835,7 @@ snapshots:
       '@types/node': 22.7.5
       aes-js: 4.0.0-beta.5
       tslib: 2.7.0
-      ws: 8.23.2(bufferutil@4.2.0)(utf-8-validate@5.0.10)
+      ws: 8.23.1(bufferutil@4.2.0)(utf-8-validate@5.0.10)
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
@@ -16215,7 +16216,7 @@ snapshots:
       '@adraffy/ens-normalize': 1.11.1
       '@noble/ciphers': 1.3.0
       '@noble/curves': 1.9.1
-      '@noble/hashes': 1.8.0
+      '@noble/hashes': 1.8.2
       '@scure/bip32': 1.7.0
       '@scure/bip39': 1.6.0
       abitype: 1.2.3(typescript@5.9.3)(zod@3.25.76)
@@ -16230,7 +16231,7 @@ snapshots:
       '@adraffy/ens-normalize': 1.11.1
       '@noble/ciphers': 1.3.0
       '@noble/curves': 1.9.1
-      '@noble/hashes': 1.8.0
+      '@noble/hashes': 1.8.2
       '@scure/bip32': 1.7.0
       '@scure/bip39': 1.6.0
       abitype: 1.2.3(typescript@5.9.3)(zod@4.6.7)

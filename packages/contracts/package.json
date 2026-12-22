@@ -43,7 +43,7 @@
     "chai": "4.5.0",
     "cross-env": "10.1.0",
     "eslint": "9.39.5",
-    "ethers": "6.17.0",
+    "ethers": "6.18.0",
     "hardhat": "2.29.1",
     "hardhat-gas-reporter": "2.3.0",
     "rimraf": "6.1.4",
